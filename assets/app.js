@@ -22,6 +22,76 @@ const TYPE_ICON = {
   optical: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-linecap="round"/></svg>',
 };
 
+/* ---------- i18n ---------- */
+const I18N = {
+  en: {
+    'nav.aset': 'Assets', 'nav.lokasi': 'Storage locations', 'nav.backup': 'Backup 3-2-1', 'nav.arsip': 'Archive', 'nav.pengaturan': 'Settings', 'nav.sampah': 'Trash',
+    'group.lokasi': 'Locations', 'group.pengaturan': 'Settings', 'group.sampah': 'Trash',
+    'brand.workspace': 'Workspace', 'brand.pribadi': 'Personal', 'lang.label': 'Language',
+    'aset.nama': 'Asset name', 'aset.salinan': 'Copies', 'aset.penyimpanan': 'Storage', 'aset.tag': 'Tags', 'aset.aksi': 'Actions', 'aset.pilih': 'Select',
+    'kpi.total': 'Total assets', 'kpi.patuh': '3-2-1 compliant', 'kpi.belum': 'Incomplete', 'kpi.salinan': 'Total copies',
+    'filter.cari': 'Search name, tag, location…', 'filter.tag': 'All tags', 'filter.penyimpanan': 'All storage', 'filter.salinan': 'All copies',
+    'action.detail': 'Detail', 'action.arsip': 'Archive', 'action.hapus': 'Delete', 'action.pulihkan': 'Restore', 'action.ubah': 'Edit', 'action.tutup': 'Close', 'action.simpan': 'Save', 'action.batal': 'Cancel', 'action.ekspor': 'Export', 'action.impor': 'Import',
+    'empty.aset': 'No assets yet. Add the first one.', 'empty.tidakCocok': 'No assets match your search or filters.', 'empty.arsip': 'No archive yet.', 'empty.sampah': 'No items in trash.',
+    'title.aset': 'Assets & locations', 'sub.aset': 'One name, many storage locations. Click a name for details.',
+    'title.lokasi': 'Storage locations', 'sub.lokasi': 'Manage storage locations here once, then pick from the dropdown when adding an asset.',
+    'title.backup': 'Backup 3-2-1', 'sub.backup': 'Assets that do not yet have 3 copies across 2 media + 1 offsite.',
+    'title.arsip': 'Archive', 'sub.arsip': 'Assets that are no longer active.',
+    'title.sampah': 'Trash', 'sub.sampah': 'Deleted assets and locations. Automatically purged after 30 days.',
+    'title.pengaturan': 'Settings', 'sub.pengaturan': 'Data, export, import.',
+  },
+  id: {
+    'nav.aset': 'Aset', 'nav.lokasi': 'Lokasi penyimpanan', 'nav.backup': 'Backup 3-2-1', 'nav.arsip': 'Arsip', 'nav.pengaturan': 'Pengaturan', 'nav.sampah': 'Tempat sampah',
+    'group.lokasi': 'Lokasi', 'group.pengaturan': 'Pengaturan', 'group.sampah': 'Sampah',
+    'brand.workspace': 'Ruang kerja', 'brand.pribadi': 'Pribadi', 'lang.label': 'Bahasa',
+    'aset.nama': 'Nama aset', 'aset.salinan': 'Salinan', 'aset.penyimpanan': 'Penyimpanan', 'aset.tag': 'Tag', 'aset.aksi': 'Aksi', 'aset.pilih': 'Pilih',
+    'kpi.total': 'Total aset', 'kpi.patuh': 'Patuh 3-2-1', 'kpi.belum': 'Belum lengkap', 'kpi.salinan': 'Salinan total',
+    'filter.cari': 'Cari nama, tag, lokasi…', 'filter.tag': 'Semua tag', 'filter.penyimpanan': 'Semua penyimpanan', 'filter.salinan': 'Semua salinan',
+    'action.detail': 'Detail', 'action.arsip': 'Arsip', 'action.hapus': 'Hapus', 'action.pulihkan': 'Pulihkan', 'action.ubah': 'Ubah', 'action.tutup': 'Tutup', 'action.simpan': 'Simpan', 'action.batal': 'Batal', 'action.ekspor': 'Ekspor', 'action.impor': 'Impor',
+    'empty.aset': 'Belum ada aset. Tambahkan yang pertama.', 'empty.tidakCocok': 'Tidak ada aset yang cocok dengan pencarian atau filter.', 'empty.arsip': 'Belum ada arsip.', 'empty.sampah': 'Belum ada item di tempat sampah.',
+    'title.aset': 'Aset & lokasi', 'sub.aset': 'Satu nama, banyak lokasi penyimpanan. Klik nama untuk melihat detail.',
+    'title.lokasi': 'Lokasi penyimpanan', 'sub.lokasi': 'Kelola tempat penyimpanan sekali di sini, lalu pilih dari dropdown saat menambah aset.',
+    'title.backup': 'Backup 3-2-1', 'sub.backup': 'Aset yang belum memiliki 3 salinan di 2 media + 1 offsite.',
+    'title.arsip': 'Arsip', 'sub.arsip': 'Aset yang tidak lagi aktif.',
+    'title.sampah': 'Tempat sampah', 'sub.sampah': 'Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.',
+    'title.pengaturan': 'Pengaturan', 'sub.pengaturan': 'Data, ekspor, impor.',
+  },
+  zh: {
+    'nav.aset': '资产', 'nav.lokasi': '存储位置', 'nav.backup': '备份 3-2-1', 'nav.arsip': '归档', 'nav.pengaturan': '设置', 'nav.sampah': '回收站',
+    'group.lokasi': '位置', 'group.pengaturan': '设置', 'group.sampah': '回收站',
+    'brand.workspace': '工作区', 'brand.pribadi': '个人', 'lang.label': '语言',
+    'aset.nama': '资产名称', 'aset.salinan': '副本', 'aset.penyimpanan': '存储', 'aset.tag': '标签', 'aset.aksi': '操作', 'aset.pilih': '选择',
+    'kpi.total': '资产总数', 'kpi.patuh': '符合 3-2-1', 'kpi.belum': '未完成', 'kpi.salinan': '副本总数',
+    'filter.cari': '搜索名称、标签、位置…', 'filter.tag': '所有标签', 'filter.penyimpanan': '所有存储', 'filter.salinan': '所有副本',
+    'action.detail': '详情', 'action.arsip': '归档', 'action.hapus': '删除', 'action.pulihkan': '恢复', 'action.ubah': '编辑', 'action.tutup': '关闭', 'action.simpan': '保存', 'action.batal': '取消', 'action.ekspor': '导出', 'action.impor': '导入',
+    'empty.aset': '暂无资产。请添加第一个。', 'empty.tidakCocok': '没有匹配的资产。', 'empty.arsip': '暂无归档。', 'empty.sampah': '回收站为空。',
+    'title.aset': '资产与位置', 'sub.aset': '一个名称，多个存储位置。点击名称查看详情。',
+    'title.lokasi': '存储位置', 'sub.lokasi': '在这里一次性管理存储位置，添加资产时从下拉列表中选择。',
+    'title.backup': '备份 3-2-1', 'sub.backup': '尚未拥有 3 份副本（2 种介质 + 1 份异地）的资产。',
+    'title.arsip': '归档', 'sub.arsip': '不再使用的资产。',
+    'title.sampah': '回收站', 'sub.sampah': '已删除的资产和位置。30 天后自动清空。',
+    'title.pengaturan': '设置', 'sub.pengaturan': '数据、导出、导入。',
+  },
+};
+let lang = 'id';
+try { const saved = localStorage.getItem('vault.lang'); if (I18N[saved]) lang = saved; } catch (e) {}
+function t(key) { const d = I18N[lang] || I18N.id; return d[key] || I18N.id[key] || key; }
+function applyLang() {
+  document.documentElement.setAttribute('lang', lang === 'id' ? 'id' : lang === 'zh' ? 'zh-CN' : 'en');
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+  const sel = $('#langSelect');
+  if (sel) sel.value = lang;
+}
+function setLang(next) {
+  if (!I18N[next]) return;
+  lang = next;
+  try { localStorage.setItem('vault.lang', next); } catch (e) {}
+  applyLang();
+  if (typeof refreshCurrent === 'function') refreshCurrent();
+  if (typeof renderLocations === 'function' && currentView === 'storage') renderLocations();
+}
+
 function uid() { return 'a_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
 function sid() { return 's_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
 function now() { return new Date().toISOString(); }
@@ -1420,6 +1490,14 @@ if (darkModeToggle) darkModeToggle.addEventListener('change', () => {
   try { localStorage.setItem('vault.theme', darkMode ? 'dark' : 'light'); } catch (e) {}
   applyTheme(darkMode);
 });
+
+/* ---------- language ---------- */
+const langSelect = $('#langSelect');
+if (langSelect) {
+  langSelect.value = lang;
+  langSelect.addEventListener('change', () => setLang(langSelect.value));
+}
+applyLang();
 
 /* ---------- init ---------- */
 route();

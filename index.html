@@ -28,38 +28,46 @@
       </button>
     </div>
     <div class="switcher">
-      <span class="switcher-scope">Ruang kerja</span>
-      <strong class="switcher-name">Pribadi</strong>
+      <span class="switcher-scope" data-i18n="brand.workspace">Ruang kerja</span>
+      <strong class="switcher-name" data-i18n="brand.pribadi">Pribadi</strong>
     </div>
     <nav class="nav" aria-label="Utama">
-      <span class="group-label">Lokasi</span>
+      <span class="group-label" data-i18n="group.lokasi">Lokasi</span>
       <a class="nav-item" href="#/bookmarks" data-view="bookmarks" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16l-7-4-7 4V4z" stroke-linejoin="round"/></svg>
-        <span class="nav-label">Aset</span>
+        <span class="nav-label" data-i18n="nav.aset">Aset</span>
       </a>
       <a class="nav-item" href="#/storage" data-view="storage">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-        <span class="nav-label">Lokasi penyimpanan</span>
+        <span class="nav-label" data-i18n="nav.lokasi">Lokasi penyimpanan</span>
       </a>
       <a class="nav-item" href="#/backup" data-view="backup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12a8 8 0 0 1 16 0M4 12v4h4M20 12v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="nav-label">Backup 3-2-1</span>
+        <span class="nav-label" data-i18n="nav.backup">Backup 3-2-1</span>
       </a>
       <a class="nav-item" href="#/archive" data-view="archive">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M5 7v12h14V7M10 11h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="nav-label">Arsip</span>
+        <span class="nav-label" data-i18n="nav.arsip">Arsip</span>
       </a>
-      <span class="group-label">Pengaturan</span>
+      <span class="group-label" data-i18n="group.pengaturan">Pengaturan</span>
       <a class="nav-item" href="#/settings" data-view="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linejoin="round"/></svg>
-        <span class="nav-label">Pengaturan</span>
+        <span class="nav-label" data-i18n="nav.pengaturan">Pengaturan</span>
       </a>
-      <span class="group-label">Sampah</span>
+      <span class="group-label" data-i18n="group.sampah">Sampah</span>
       <a class="nav-item" href="#/trash" data-view="trash">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M10 11v6M14 11v6"/></svg>
-        <span class="nav-label">Tempat sampah</span>
+        <span class="nav-label" data-i18n="nav.sampah">Tempat sampah</span>
       </a>
     </nav>
+    <div class="lang-switcher">
+      <label class="lang-label" for="langSelect" data-i18n="lang.label">Bahasa</label>
+      <select id="langSelect" class="input lang-select" aria-label="Bahasa">
+        <option value="id">Indonesia</option>
+        <option value="en">English</option>
+        <option value="zh">简体中文</option>
+      </select>
+    </div>
   </aside>
 
   <main class="canvas">
@@ -69,41 +77,41 @@
     <section class="view" id="view-bookmarks" hidden>
       <div class="title-row">
         <div>
-          <h1>Aset & lokasi</h1>
-          <p class="sub">Satu nama, banyak lokasi penyimpanan. Klik nama untuk melihat detail.</p>
+          <h1 data-i18n="title.aset">Aset & lokasi</h1>
+          <p class="sub" data-i18n="sub.aset">Satu nama, banyak lokasi penyimpanan. Klik nama untuk melihat detail.</p>
         </div>
         <button class="btn primary" id="addBtn" type="button">+ Tambah aset</button>
       </div>
 
       <div class="kpis" role="group" aria-label="Ringkasan">
         <div class="kpi">
-          <div class="kpi-label">Total aset</div>
+          <div class="kpi-label" data-i18n="kpi.total">Total aset</div>
           <div class="kpi-value" id="kpiTotal">0</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Patuh 3-2-1</div>
+          <div class="kpi-label" data-i18n="kpi.patuh">Patuh 3-2-1</div>
           <div class="kpi-value" id="kpiOk">0</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Belum lengkap</div>
+          <div class="kpi-label" data-i18n="kpi.belum">Belum lengkap</div>
           <div class="kpi-value" id="kpiPartial">0</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Salinan total</div>
+          <div class="kpi-label" data-i18n="kpi.salinan">Salinan total</div>
           <div class="kpi-value" id="kpiCopies">0</div>
         </div>
       </div>
 
       <div class="filters">
-        <input class="input" id="searchInput" type="search" placeholder="Cari nama, tag, lokasi…" style="max-width:320px;flex:1;">
-        <select class="input" id="tagFilter" style="max-width:160px;">
-          <option value="">Semua tag</option>
+        <input class="input" id="searchInput" type="search" data-i18n-ph="filter.cari" placeholder="Cari nama, tag, lokasi…" style="max-width:320px;flex:1;">
+        <select class="input" id="tagFilter" style="max-width:160px;" data-i18n-ph="filter.tag">
+          <option value="" data-i18n="filter.tag">Semua tag</option>
         </select>
-        <select class="input" id="storageFilter" aria-label="Filter penyimpanan" style="max-width:240px;">
-          <option value="">Semua penyimpanan</option>
+        <select class="input" id="storageFilter" aria-label="Filter penyimpanan" style="max-width:240px;" data-i18n-ph="filter.penyimpanan">
+          <option value="" data-i18n="filter.penyimpanan">Semua penyimpanan</option>
         </select>
-        <select class="input" id="copyFilter" aria-label="Filter salinan" style="max-width:150px;">
-          <option value="">Semua salinan</option>
+        <select class="input" id="copyFilter" aria-label="Filter salinan" style="max-width:150px;" data-i18n-ph="filter.salinan">
+          <option value="" data-i18n="filter.salinan">Semua salinan</option>
           <option value="0">0 salinan</option>
           <option value="1">1 salinan</option>
           <option value="2">2 salinan</option>
@@ -124,11 +132,11 @@
             <thead>
               <tr>
                 <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="bookmarks" aria-label="Pilih semua aset"></th>
-                <th data-sort="title" aria-sort="none">Nama aset<span class="sort-ind" aria-hidden="true"></span></th>
-                <th data-sort="copies" aria-sort="none">Salinan<span class="sort-ind" aria-hidden="true"></span></th>
-                <th data-sort="storage" aria-sort="none">Penyimpanan<span class="sort-ind" aria-hidden="true"></span></th>
-                <th data-sort="tags" aria-sort="none">Tag<span class="sort-ind" aria-hidden="true"></span></th>
-                <th class="n">Aksi</th>
+                <th data-sort="title" aria-sort="none"><span class="th-label" data-i18n="aset.nama">Nama aset</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="copies" aria-sort="none"><span class="th-label" data-i18n="aset.salinan">Salinan</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="storage" aria-sort="none"><span class="th-label" data-i18n="aset.penyimpanan">Penyimpanan</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="tags" aria-sort="none"><span class="th-label" data-i18n="aset.tag">Tag</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th class="n" data-i18n="aset.aksi">Aksi</th>
               </tr>
             </thead>
             <tbody id="assetRows"></tbody>
@@ -143,8 +151,8 @@
     <section class="view" id="view-storage" hidden>
       <div class="title-row">
         <div>
-          <h1>Lokasi penyimpanan</h1>
-          <p class="sub">Kelola tempat penyimpanan sekali di sini, lalu pilih dari dropdown saat menambah aset.</p>
+          <h1 data-i18n="title.lokasi">Lokasi penyimpanan</h1>
+          <p class="sub" data-i18n="sub.lokasi">Kelola tempat penyimpanan sekali di sini, lalu pilih dari dropdown saat menambah aset.</p>
         </div>
         <button class="btn primary" id="addStorageBtn" type="button">+ Tambah lokasi</button>
       </div>
@@ -236,8 +244,8 @@
     <section class="view" id="view-backup" hidden>
       <div class="title-row">
         <div>
-          <h1>Backup 3-2-1</h1>
-          <p class="sub">Aset yang belum memiliki 3 salinan di 2 media + 1 offsite.</p>
+          <h1 data-i18n="title.backup">Backup 3-2-1</h1>
+          <p class="sub" data-i18n="sub.backup">Aset yang belum memiliki 3 salinan di 2 media + 1 offsite.</p>
         </div>
       </div>
       <div class="backup-summary" id="backupSummary" hidden></div>
@@ -255,8 +263,8 @@
     <section class="view" id="view-archive" hidden>
       <div class="title-row">
         <div>
-          <h1>Arsip</h1>
-          <p class="sub">Aset yang tidak lagi aktif.</p>
+          <h1 data-i18n="title.arsip">Arsip</h1>
+          <p class="sub" data-i18n="sub.arsip">Aset yang tidak lagi aktif.</p>
         </div>
       </div>
       <div class="panel">
@@ -288,8 +296,8 @@
     <section class="view" id="view-trash" hidden>
       <div class="title-row">
         <div>
-          <h1>Tempat sampah</h1>
-          <p class="sub">Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.</p>
+          <h1 data-i18n="title.sampah">Tempat sampah</h1>
+          <p class="sub" data-i18n="sub.sampah">Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.</p>
         </div>
         <button class="btn danger" id="emptyTrashBtn" type="button">Hapus semua permanen</button>
       </div>
@@ -321,8 +329,8 @@
     <section class="view" id="view-settings" hidden>
       <div class="title-row">
         <div>
-          <h1>Pengaturan</h1>
-          <p class="sub">Data, ekspor, impor.</p>
+          <h1 data-i18n="title.pengaturan">Pengaturan</h1>
+          <p class="sub" data-i18n="sub.pengaturan">Data, ekspor, impor.</p>
         </div>
       </div>
       <div class="grid" style="grid-template-columns:1fr;">
