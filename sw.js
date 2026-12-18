@@ -1,4 +1,4 @@
-const CACHE = 'vault-v18';
+const CACHE = 'vault-v19';
 const ASSETS = [
   './',
   'index.html',

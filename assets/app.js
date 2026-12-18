@@ -1128,6 +1128,11 @@ document.addEventListener('click', (e) => {
       refreshCurrent();
     }
   }
+  if (action === 'backup-filter') {
+    const k = btn.dataset.k;
+    backupFilter = backupFilter === k ? null : k;
+    renderBackup();
+  }
   if (action === 'delete') {
     const a = data.assets.find(x => x.id === btn.dataset.id);
     if (a && confirm(`Hapus aset "${a.title}"? Item akan masuk tempat sampah.`)) {
@@ -1242,12 +1247,13 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- backup 3-2-1 view ---------- */
+let backupFilter = null; // '0' | '1' | '2' | null
 function renderBackup() {
-  const incomplete = data.assets.filter(a => !a.archived && !compliance(a).ok);
+  const incompleteAll = data.assets.filter(a => !a.archived && !compliance(a).ok);
   const list = $('#backupList');
   const summary = $('#backupSummary');
   if (!summary) return;
-  if (incomplete.length === 0) {
+  if (incompleteAll.length === 0) {
     list.innerHTML = '';
     $('#emptyBackup').hidden = false;
     summary.hidden = true;
@@ -1257,16 +1263,29 @@ function renderBackup() {
   $('#emptyBackup').hidden = true;
 
   // summary counts
-  const noCopies = incomplete.filter(a => compliance(a).n === 0).length;
-  const partial2 = incomplete.filter(a => compliance(a).n === 2).length;
-  const rest = incomplete.filter(a => compliance(a).n === 1).length;
+  const noCopies = incompleteAll.filter(a => compliance(a).n === 0).length;
+  const partial2 = incompleteAll.filter(a => compliance(a).n === 2).length;
+  const rest = incompleteAll.filter(a => compliance(a).n === 1).length;
+  const items = [
+    { k: '0', n: noCopies, l: 'tanpa salinan' },
+    { k: '1', n: rest, l: '1 salinan' },
+    { k: '2', n: partial2, l: '2 salinan' },
+  ];
   summary.hidden = false;
-  summary.innerHTML = `
-    <div class="backup-summary-item" data-k="0"><span class="sum-n">${noCopies}</span><span class="sum-l">tanpa salinan</span></div>
-    <div class="backup-summary-item" data-k="1"><span class="sum-n">${rest}</span><span class="sum-l">1 salinan</span></div>
-    <div class="backup-summary-item" data-k="2"><span class="sum-n">${partial2}</span><span class="sum-l">2 salinan</span></div>
-    <span class="sum-total">${incomplete.length} aset belum lengkap</span>
-  `;
+  summary.innerHTML = items.map(it => `
+    <button type="button" class="backup-summary-item" data-action="backup-filter" data-k="${it.k}" aria-pressed="${backupFilter === it.k}" ${it.n === 0 ? 'disabled' : ''}>
+      <span class="sum-n">${it.n}</span><span class="sum-l">${it.l}</span>
+    </button>
+  `).join('') + `<span class="sum-total">${incompleteAll.length} aset belum lengkap</span>`;
+
+  let incomplete = incompleteAll;
+  if (backupFilter !== null) {
+    incomplete = incompleteAll.filter(a => String(compliance(a).n) === backupFilter);
+  }
+  if (incomplete.length === 0) {
+    list.innerHTML = `<p class="sub" style="padding:16px;">Tidak ada aset dengan kategori ini.</p>`;
+    return;
+  }
 
   list.innerHTML = incomplete.map(a => {
     const c = compliance(a);
@@ -1282,7 +1301,7 @@ function renderBackup() {
           <div class="check ${c.media >= 2 ? 'ok' : ''}"><span class="dot"></span> ${c.media} media berbeda</div>
           <div class="check ${c.hasOffsite ? 'ok' : ''}"><span class="dot"></span> ${c.hasOffsite ? 'Offsite ada' : 'Tanpa offsite'}</div>
         </div>
-        <div style="margin-top:12px;">
+        <div style="margin-top:10px;">
           ${c.rows.length === 0 ? '<p class="sub">Belum ada salinan.</p>' : c.rows.map(({ storage: s, role, path }) => `
             <div class="copy-row">
               <div class="copy-name">
