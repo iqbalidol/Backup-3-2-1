@@ -567,7 +567,7 @@ function renderTrash() {
       <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
       <td class="n" data-label="Aksi">
         <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">Pulihkan</button>
-        <button class="action-btn danger" data-action="permanent" data-id="${e.id}" type="button">Hapus permanen</button>
+        <button class="action-btn danger" data-action="permanent" data-kind="${e.kind}" data-id="${e.id}" type="button">Hapus permanen</button>
       </td>
     </tr>`;
   }).join('');
@@ -981,8 +981,10 @@ document.addEventListener('click', (e) => {
     }
   }
   if (action === 'permanent') {
-    if (!confirm('Hapus semua item di tempat sampah? Ini tidak dapat dibatalkan.')) return;
-    data.trash = [];
+    const entry = data.trash.find(x => x.id === btn.dataset.id && (!btn.dataset.kind || x.kind === btn.dataset.kind));
+    if (!entry) return;
+    if (!confirm('Hapus permanen item ini? Tindakan ini tidak dapat dibatalkan.')) return;
+    data.trash = data.trash.filter(x => !(x.id === btn.dataset.id && (!btn.dataset.kind || x.kind === btn.dataset.kind)));
     save();
     refreshCurrent();
   }
