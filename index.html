@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Catat di mana file Anda disimpan. Kelola lokasi penyimpanan sekali, lalu pilih dari dropdown saat menambah aset. Strategi backup 3-2-1.">
+<title>Vault - Backup 3-2-1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore -->
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-name">Vault</span>
+      <button class="btn ghost sidebar-close" id="sidebarClose" type="button">Tutup</button>
+    </div>
+    <div class="switcher">
+      <span class="switcher-scope">Ruang kerja</span>
+      <strong class="switcher-name">Pribadi</strong>
+    </div>
+    <nav class="nav" aria-label="Utama">
+      <span class="group-label">Lokasi</span>
+      <a class="nav-item" href="#/bookmarks" data-view="bookmarks" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16l-7-4-7 4V4z" stroke-linejoin="round"/></svg>
+        Aset
+      </a>
+      <a class="nav-item" href="#/storage" data-view="storage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+        Lokasi penyimpanan
+      </a>
+      <a class="nav-item" href="#/backup" data-view="backup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12a8 8 0 0 1 16 0M4 12v4h4M20 12v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Backup 3-2-1
+      </a>
+      <a class="nav-item" href="#/archive" data-view="archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M5 7v12h14V7M10 11h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Arsip
+      </a>
+      <span class="group-label">Pengaturan</span>
+      <a class="nav-item" href="#/settings" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linejoin="round"/></svg>
+        Pengaturan
+      </a>
+    </nav>
+    <div class="bottom">
+      <button class="btn sidebar-action" id="exportBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Ekspor data
+      </button>
+      <button class="btn sidebar-action" id="importBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Impor data
+      </button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </aside>
+
+  <main class="canvas">
+    <button class="btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">Menu</button>
+
+    <!-- ASETS VIEW -->
+    <section class="view" id="view-bookmarks" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Aset & lokasi</h1>
+          <p class="sub">Satu nama, banyak lokasi penyimpanan. Klik nama untuk melihat detail.</p>
+        </div>
+        <button class="btn primary" id="addBtn" type="button">+ Tambah aset</button>
+      </div>
+
+      <div class="kpis" role="group" aria-label="Ringkasan">
+        <div class="kpi">
+          <div class="kpi-label">Total aset</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Patuh 3-2-1</div>
+          <div class="kpi-value" id="kpiOk">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Belum lengkap</div>
+          <div class="kpi-value" id="kpiPartial">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Salinan total</div>
+          <div class="kpi-value" id="kpiCopies">0</div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input class="input" id="searchInput" type="search" placeholder="Cari nama, tag, lokasi…" style="max-width:320px;flex:1;">
+        <select class="input" id="tagFilter" style="max-width:160px;">
+          <option value="">Semua tag</option>
+        </select>
+        <div class="spacer"></div>
+        <span class="stamp" id="resultCount"></span>
+      </div>
+
+      <div class="panel">
+        <header>
+          <h2>Aset aktif</h2>
+          <span class="meta" id="activeMeta"></span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama aset</th>
+                <th>Salinan</th>
+                <th>Lokasi penyimpanan</th>
+                <th>Tag</th>
+                <th class="n">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="assetRows"></tbody>
+          </table>
+        </div>
+        <div id="emptyAssets" class="empty" hidden>Belum ada aset. Tambahkan yang pertama.</div>
+      </div>
+    </section>
+
+    <!-- STORAGE VIEW -->
+    <section class="view" id="view-storage" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Lokasi penyimpanan</h1>
+          <p class="sub">Kelola tempat penyimpanan sekali di sini, lalu pilih dari dropdown saat menambah aset.</p>
+        </div>
+        <button class="btn primary" id="addStorageBtn" type="button">+ Tambah lokasi</button>
+      </div>
+
+      <div class="kpis" role="group" aria-label="Ringkasan lokasi">
+        <div class="kpi">
+          <div class="kpi-label">Total lokasi</div>
+          <div class="kpi-value" id="locTotal">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Cloud drive</div>
+          <div class="kpi-value" id="locCloud">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">HDD</div>
+          <div class="kpi-value" id="locHdd">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">SSD</div>
+          <div class="kpi-value" id="locSsd">0</div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input class="input" id="locSearch" type="search" placeholder="Cari nama atau path…" style="max-width:320px;flex:1;">
+        <select class="input" id="locTypeFilter" style="max-width:170px;">
+          <option value="">Semua tipe</option>
+          <option value="cloud">Cloud drive</option>
+          <option value="hdd">HDD</option>
+          <option value="ssd">SSD</option>
+          <option value="other">Lainnya</option>
+        </select>
+        <div class="spacer"></div>
+        <span class="stamp" id="locResultCount"></span>
+      </div>
+
+      <div class="panel">
+        <header>
+          <h2>Daftar lokasi penyimpanan</h2>
+          <span class="meta" id="locMeta"></span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Penyimpanan</th>
+                <th>Tipe</th>
+                <th>Path umum</th>
+                <th>Dipakai oleh</th>
+                <th class="n">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="locRows"></tbody>
+          </table>
+        </div>
+        <div id="emptyLocations" class="empty" hidden>Belum ada lokasi penyimpanan. Tambahkan yang pertama.</div>
+      </div>
+    </section>
+
+    <!-- BACKUP VIEW -->
+    <section class="view" id="view-backup" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Backup 3-2-1</h1>
+          <p class="sub">Aset yang belum memiliki 3 salinan di 2 media + 1 offsite.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <header>
+          <h2>Status backup</h2>
+          <span class="meta">Klik aset untuk melihat & menambah lokasi</span>
+        </header>
+        <div id="backupList"></div>
+        <div id="emptyBackup" class="empty" hidden>Semua aset sudah patuh 3-2-1.</div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE VIEW -->
+    <section class="view" id="view-archive" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Arsip</h1>
+          <p class="sub">Aset yang tidak lagi aktif.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <header>
+          <h2>Aset terarsip</h2>
+          <span class="meta" id="archiveMeta"></span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama aset</th>
+                <th>Salinan</th>
+                <th>Lokasi</th>
+                <th class="n">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="archiveRows"></tbody>
+          </table>
+        </div>
+        <div id="emptyArchive" class="empty" hidden>Belum ada arsip.</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section class="view" id="view-settings" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Pengaturan</h1>
+          <p class="sub">Data, ekspor, impor.</p>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr;">
+        <div class="panel">
+          <header><h2>Data</h2></header>
+          <div class="rows">
+            <div class="row">
+              <div style="flex:1;">
+                <div style="font-weight:500;">Ekspor semua data</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Unduh salinan JSON (aset + lokasi penyimpanan).</div>
+              </div>
+              <button class="btn" id="exportBtn2" type="button">Ekspor</button>
+            </div>
+            <div class="row">
+              <div style="flex:1;">
+                <div style="font-weight:500;">Impor data</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Ganti data dengan file JSON.</div>
+              </div>
+              <button class="btn" id="importBtn2" type="button">Impor</button>
+            </div>
+            <div class="row">
+              <div style="flex:1;">
+                <div style="font-weight:500;">Hapus semua data</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Tindakan ini tidak dapat dibatalkan.</div>
+              </div>
+              <button class="btn" id="clearBtn" type="button" style="color:var(--negative);border-color:var(--negative);">Hapus</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <header><h2>Tentang</h2></header>
+          <p style="color:var(--muted);font-size:var(--fs-body);line-height:1.5;">
+            Vault mencatat di mana file dan folder Anda disimpan. Lokasi penyimpanan dikelola sekali di halaman
+            Lokasi penyimpanan, lalu aset cukup memilih lokasi dari dropdown. Setiap salinan punya peran
+            primary, secondary, atau offsite untuk strategi backup 3-2-1.
+          </p>
+          <p class="sub" style="margin-top:8px;color:var(--faint);">Data disimpan lokal di perangkat ini. Tidak ada server.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ADD/EDIT ASSET MODAL -->
+<div class="modal-backdrop" id="assetModalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
+    <header>
+      <h2 id="assetModalTitle">Tambah aset</h2>
+      <button class="btn ghost" id="assetModalClose" type="button" aria-label="Tutup">Tutup</button>
+    </header>
+    <form id="assetForm">
+      <div class="field">
+        <label for="aTitle">Nama aset</label>
+        <input class="input" id="aTitle" required placeholder="Mis. Foto liburan Bali 2024">
+      </div>
+      <div class="field">
+        <label for="aTags">Tag (pisahkan dengan koma)</label>
+        <input class="input" id="aTags" placeholder="foto, 2024, pribadi">
+      </div>
+      <div class="field">
+        <label for="aNotes">Catatan</label>
+        <textarea class="input" id="aNotes" rows="2" placeholder="Detail tambahan…"></textarea>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0;">
+      <p style="font-weight:500;font-size:var(--fs-body);">Lokasi penyimpanan</p>
+      <div id="aCopies" class="copies-list"></div>
+      <p id="aNoStorage" class="sub" hidden>Belum ada lokasi penyimpanan. <a href="#/storage" id="aGoStorage" style="text-decoration:underline;">Tambah di halaman Lokasi penyimpanan</a>.</p>
+      <div class="copy-add-row">
+        <select class="input" id="aLocationSelect" aria-label="Pilih lokasi penyimpanan"></select>
+        <select class="input role-select" id="aRoleSelect" aria-label="Peran backup">
+          <option value="primary">Primary</option>
+          <option value="secondary">Secondary</option>
+          <option value="offsite">Offsite</option>
+        </select>
+        <input class="input" id="aCopyPath" placeholder="Path folder/file" aria-label="Path spesifik">
+        <button type="button" class="btn" id="aAddCopyBtn">Tambah</button>
+      </div>
+      <p class="sub" style="margin-top:-4px;">Path spesifik adalah folder atau file aset ini di penyimpanan terpilih.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn" id="assetModalCancel">Batal</button>
+        <button type="submit" class="btn primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" style="width:min(640px,100%);">
+    <header>
+      <h2 id="detailTitle">Detail aset</h2>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="btn ghost" id="detailEdit" type="button">Ubah aset</button>
+        <button class="btn ghost" id="detailClose" type="button" aria-label="Tutup">Tutup</button>
+      </div>
+    </header>
+    <div id="detailBody"></div>
+    <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0;">
+    <p style="font-weight:500;font-size:var(--fs-body);margin-bottom:2px;">Tambah salinan</p>
+    <p class="sub">Pilih penyimpanan, lalu isi path spesifik folder atau file aset ini.</p>
+    <form id="attachForm" class="copy-add-row">
+      <select class="input" id="lLocation" aria-label="Pilih lokasi penyimpanan"></select>
+      <select class="input role-select" id="lRole" aria-label="Peran backup">
+        <option value="primary">Primary</option>
+        <option value="secondary">Secondary</option>
+        <option value="offsite">Offsite</option>
+      </select>
+      <input class="input" id="lPath" placeholder="Path folder/file" aria-label="Path spesifik">
+      <button type="submit" class="btn primary">+ Tambah</button>
+    </form>
+    <p id="lNoStorage" class="sub" hidden>Belum ada lokasi penyimpanan. <a href="#/storage" id="lGoStorage" style="text-decoration:underline;">Kelola di halaman Lokasi penyimpanan</a>.</p>
+  </div>
+</div>
+
+<!-- STORAGE MODAL -->
+<div class="modal-backdrop" id="storageModalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="storageModalTitle">
+    <header>
+      <h2 id="storageModalTitle">Tambah lokasi penyimpanan</h2>
+      <button class="btn ghost" id="storageModalClose" type="button" aria-label="Tutup">Tutup</button>
+    </header>
+    <form id="storageForm">
+      <div class="field">
+        <label for="smName">Nama penyimpanan</label>
+        <input class="input" id="smName" required placeholder="Google Drive, Samsung T7 1TB, WD Blue 1TB…">
+      </div>
+      <div class="field">
+        <label for="smType">Tipe penyimpanan</label>
+        <select class="input" id="smType" required>
+          <option value="cloud">Cloud drive</option>
+          <option value="hdd">HDD</option>
+          <option value="ssd">SSD</option>
+          <option value="other">Lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="smPath">Path umum penyimpanan</label>
+        <input class="input" id="smPath" required placeholder="E:\ atau https://drive.google.com">
+        <p class="hint">Path umum atau link penyimpanan. Path spesifik folder atau file tiap aset diisi saat menambah salinan.</p>
+      </div>
+      <div class="field">
+        <label for="smNote">Catatan</label>
+        <textarea class="input" id="smNote" rows="2" placeholder="Opsional"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn" id="storageModalCancel">Batal</button>
+        <button type="submit" class="btn primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>

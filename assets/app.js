@@ -1,0 +1,996 @@
+/* Vault app logic - v4: storage keeps the general path, each asset copy keeps its specific path */
+const STORAGE_KEY = 'vault.v4';
+const LEGACY_V3_KEY = 'vault.v3';
+const LEGACY_V2_KEY = 'vault.v2';
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+const TYPES = ['cloud', 'hdd', 'ssd', 'other'];
+const ROLES = ['primary', 'secondary', 'offsite'];
+const TYPE_LABEL = { cloud: 'Cloud drive', hdd: 'HDD', ssd: 'SSD', other: 'Lainnya' };
+const ROLE_LABEL = { primary: 'Primary', secondary: 'Secondary', offsite: 'Offsite' };
+const TYPE_ICON = {
+  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18z" stroke-linejoin="round"/></svg>',
+  hdd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 15h.01M11 15h6" stroke-linecap="round"/></svg>',
+  ssd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg>',
+  other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5" stroke-linecap="round"/></svg>',
+};
+
+function uid() { return 'a_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+function sid() { return 's_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+function now() { return new Date().toISOString(); }
+
+/* ---------- state ---------- */
+let data = load();
+let editingId = null;
+let editingStorageId = null;
+let detailId = null;
+let currentView = 'bookmarks';
+let formCopies = [];
+
+function emptyState() { return { version: 4, storage: [], assets: [] }; }
+
+function load() {
+  try {
+    const raw4 = localStorage.getItem(STORAGE_KEY);
+    if (raw4) return normalizeState(JSON.parse(raw4));
+    const raw3 = localStorage.getItem(LEGACY_V3_KEY);
+    if (raw3) {
+      const migrated = migrateV3(JSON.parse(raw3));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    const raw2 = localStorage.getItem(LEGACY_V2_KEY);
+    if (raw2) {
+      const migrated = migrateV2(JSON.parse(raw2));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+  } catch (e) {}
+  const seed = seedData();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+  return seed;
+}
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+
+function generalPath(type, path) {
+  const p = String(path || '').trim();
+  if (!p) return '';
+  if (type === 'cloud') {
+    try { return new URL(p).origin; } catch (e) { return p; }
+  }
+  const m = /^([A-Za-z]:\\)/.exec(p);
+  if (m) return m[1];
+  return p;
+}
+
+function seedData() {
+  const t = now();
+  const storage = [
+    { id: 's_gdrive', name: 'Google Drive', type: 'cloud', path: 'https://drive.google.com', note: 'Folder foto keluarga.', createdAt: t, updatedAt: t },
+    { id: 's_t7', name: 'Samsung T7 1TB', type: 'ssd', path: 'D:\\Backup', note: 'SSD eksternal di meja kerja.', createdAt: t, updatedAt: t },
+    { id: 's_onedrive', name: 'OneDrive', type: 'cloud', path: 'https://onedrive.live.com', note: 'Sinkron otomatis dari laptop.', createdAt: t, updatedAt: t },
+    { id: 's_wd_docs', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\', note: 'HDD internal.', createdAt: t, updatedAt: t },
+    { id: 's_gdrive_kerja', name: 'Google Drive Kerja', type: 'cloud', path: 'https://drive.google.com', note: 'Akun kantor.', createdAt: t, updatedAt: t },
+    { id: 's_crucial', name: 'Crucial MX500', type: 'ssd', path: 'F:\\Projects', note: '', createdAt: t, updatedAt: t },
+    { id: 's_wd_iso', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\ISO', note: 'Image installer.', createdAt: t, updatedAt: t },
+    { id: 's_samsung980', name: 'Samsung 980', type: 'ssd', path: 'D:\\Media', note: '', createdAt: t, updatedAt: t },
+    { id: 's_dropbox', name: 'Dropbox', type: 'cloud', path: 'https://www.dropbox.com', note: '', createdAt: t, updatedAt: t },
+    { id: 's_seagate', name: 'Seagate 500GB', type: 'hdd', path: 'G:\\', note: 'Drive lama, jarang dinyalakan.', createdAt: t, updatedAt: t },
+  ];
+  const asset = (title, tags, notes, archived, copies) => ({
+    id: uid(), title, tags, notes, archived, createdAt: t, updatedAt: t,
+    copies: copies.map(([locationId, role, path]) => ({ locationId, role, path })),
+  });
+  const assets = [
+    asset('Foto liburan Bali 2024', ['foto', '2024', 'liburan'], 'Album utama, 1.240 foto.', false, [['s_gdrive', 'primary', 'https://drive.google.com/drive/folders/1aBc...'], ['s_t7', 'secondary', 'D:\\Backup\\Foto\\Bali2024'], ['s_onedrive', 'offsite', 'https://onedrive.live.com/redir?resid=FOTO2024']]),
+    asset('Dokumen kerja 2024', ['kerja', 'dokumen'], 'Kontrak, invoice, laporan.', false, [['s_wd_docs', 'primary', 'E:\\Docs\\2024'], ['s_gdrive_kerja', 'secondary', 'https://drive.google.com/drive/folders/1XyZ...']]),
+    asset('Arsip proyek web', ['proyek', 'web'], 'Repo dan aset lama.', false, [['s_crucial', 'primary', 'F:\\Projects\\web-archive']]),
+    asset('Installer Windows 11', ['iso', 'system'], 'ISO resmi.', false, [['s_wd_iso', 'primary', 'E:\\ISO\\Win11.iso']]),
+    asset('Koleksi musik', ['musik', 'media'], '', false, [['s_samsung980', 'primary', 'D:\\Media\\Music'], ['s_dropbox', 'offsite', 'https://www.dropbox.com/home/Music']]),
+    asset('Backup lama 2022', ['lama'], 'Akan dihapus.', true, [['s_seagate', 'primary', 'G:\\Old\\2022']]),
+  ];
+  return { version: 4, storage, assets };
+}
+
+function migrateV2(arr) {
+  const t = now();
+  const storage = [];
+  const byKey = new Map();
+  const assets = [];
+  for (const a of (Array.isArray(arr) ? arr : [])) {
+    if (!a || typeof a !== 'object') continue;
+    const copies = [];
+    const seen = new Set();
+    for (const l of (Array.isArray(a.locations) ? a.locations : [])) {
+      if (!l || typeof l !== 'object') continue;
+      const type = TYPES.includes(l.type) ? l.type : 'other';
+      const name = String(l.provider || '').trim() || TYPE_LABEL[type];
+      const oldPath = String(l.path || '').trim();
+      const general = generalPath(type, oldPath);
+      const key = `${type}|${name.toLowerCase()}|${general.toLowerCase()}`;
+      let s = byKey.get(key);
+      if (!s) {
+        s = { id: sid(), name, type, path: general, note: '', createdAt: t, updatedAt: t };
+        byKey.set(key, s);
+        storage.push(s);
+      }
+      if (seen.has(s.id)) continue;
+      seen.add(s.id);
+      copies.push({ locationId: s.id, role: ROLES.includes(l.role) ? l.role : 'primary', path: oldPath });
+    }
+    assets.push({
+      id: String(a.id || uid()),
+      title: String(a.title || '').trim() || 'Tanpa judul',
+      tags: Array.isArray(a.tags) ? a.tags.map(x => String(x).trim()).filter(Boolean) : [],
+      notes: String(a.notes || ''),
+      archived: !!a.archived,
+      createdAt: a.createdAt || t,
+      updatedAt: a.updatedAt || t,
+      copies,
+    });
+  }
+  return { version: 4, storage, assets };
+}
+
+function normalizeState(obj, opts = {}) {
+  if (Array.isArray(obj)) return migrateV2(obj);
+  const t = now();
+  const st = obj && typeof obj === 'object' ? obj : {};
+  const legacy = !!opts.legacy;
+  const storageIds = new Set();
+  const oldPathById = new Map();
+  const storage = (Array.isArray(st.storage) ? st.storage : []).filter(s => s && typeof s === 'object').map(s => {
+    let id = String(s.id || '');
+    if (!id || storageIds.has(id)) id = sid();
+    storageIds.add(id);
+    const type = TYPES.includes(s.type) ? s.type : 'other';
+    const oldPath = String(s.path || '').trim();
+    oldPathById.set(id, oldPath);
+    return {
+      id,
+      name: String(s.name || '').trim() || 'Tanpa nama',
+      type,
+      path: legacy ? generalPath(type, oldPath) : oldPath,
+      note: String(s.note || '').trim(),
+      createdAt: s.createdAt || t,
+      updatedAt: s.updatedAt || t,
+    };
+  });
+  const assetIds = new Set();
+  const assets = (Array.isArray(st.assets) ? st.assets : []).filter(a => a && typeof a === 'object').map(a => {
+    let id = String(a.id || '');
+    if (!id || assetIds.has(id)) id = uid();
+    assetIds.add(id);
+    const copies = [];
+    const seen = new Set();
+    for (const c of (Array.isArray(a.copies) ? a.copies : [])) {
+      if (!c || typeof c !== 'object') continue;
+      const locationId = String(c.locationId || '');
+      if (!storageIds.has(locationId) || seen.has(locationId)) continue;
+      seen.add(locationId);
+      const copyPath = String(c.path ?? '').trim() || (legacy ? (oldPathById.get(locationId) || '') : '');
+      copies.push({ locationId, role: ROLES.includes(c.role) ? c.role : 'primary', path: copyPath });
+    }
+    return {
+      id,
+      title: String(a.title || '').trim() || 'Tanpa judul',
+      tags: Array.isArray(a.tags) ? a.tags.map(x => String(x).trim()).filter(Boolean) : [],
+      notes: String(a.notes || ''),
+      archived: !!a.archived,
+      createdAt: a.createdAt || t,
+      updatedAt: a.updatedAt || t,
+      copies,
+    };
+  });
+  return { version: 4, storage, assets };
+}
+
+function migrateV3(obj) {
+  return normalizeState(obj, { legacy: true });
+}
+
+function getStorage(id) { return data.storage.find(s => s.id === id) || null; }
+
+/* ---------- helpers ---------- */
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function typeIcon(type) {
+  return `<span class="type-ic" aria-hidden="true">${TYPE_ICON[type] || TYPE_ICON.other}</span>`;
+}
+function typeBadge(type) {
+  return `<span class="type-badge ${TYPES.includes(type) ? type : 'other'}">${escapeHtml(TYPE_LABEL[type] || type)}</span>`;
+}
+function tagsHtml(tags) {
+  return (tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+}
+function parseTags(value) {
+  const list = Array.isArray(value) ? value : String(value || '').split(',');
+  return [...new Set(list.map(s => String(s).trim()).filter(Boolean))];
+}
+function copyStatus(n) {
+  if (n >= 3) return { cls: 'pos', text: n + ' salinan' };
+  if (n === 2) return { cls: 'warn', text: n + ' salinan' };
+  return { cls: 'neg', text: n + ' salinan' };
+}
+function assetCopies(a) {
+  return (a.copies || []).map(c => ({
+    locationId: c.locationId,
+    role: ROLES.includes(c.role) ? c.role : 'primary',
+    path: String(c.path || '').trim(),
+    storage: getStorage(c.locationId),
+  })).filter(x => x.storage);
+}
+function compliance(a) {
+  const rows = assetCopies(a);
+  const n = rows.length;
+  const media = new Set(rows.map(r => r.storage.type)).size;
+  const hasOffsite = rows.some(r => r.role === 'offsite');
+  return { rows, n, media, hasOffsite, ok: n >= 3 && media >= 2 && hasOffsite };
+}
+function locationsSummary(a) {
+  const types = [...new Set(assetCopies(a).map(r => TYPE_LABEL[r.storage.type] || r.storage.type))];
+  return types.join(', ') || '-';
+}
+function roleSelectHtml(role, attrs, label) {
+  return `<select class="input role-select" ${attrs} aria-label="${escapeHtml(label)}">
+    ${ROLES.map(r => `<option value="${r}" ${role === r ? 'selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}
+  </select>`;
+}
+function fillStorageSelect(sel, excludeIds) {
+  if (!sel) return false;
+  if (data.storage.length === 0) {
+    sel.innerHTML = '';
+    sel.disabled = true;
+    return false;
+  }
+  const avail = data.storage.filter(s => !excludeIds.has(s.id));
+  if (avail.length === 0) {
+    sel.innerHTML = '<option value="">Semua lokasi sudah dipilih</option>';
+    sel.disabled = true;
+    return false;
+  }
+  sel.innerHTML = avail.map(s => {
+    const meta = [TYPE_LABEL[s.type] || s.type, s.path].filter(Boolean).join(' · ');
+    return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}${meta ? ' · ' + escapeHtml(meta) : ''}</option>`;
+  }).join('');
+  sel.disabled = false;
+  return true;
+}
+
+/* ---------- routing ---------- */
+function setView(view) {
+  currentView = view;
+  $$('.view').forEach(v => { v.hidden = true; });
+  const el = $('#view-' + view);
+  if (el) el.hidden = false;
+  $$('.nav-item[data-view]').forEach(a => {
+    a.setAttribute('aria-current', a.dataset.view === view ? 'page' : 'false');
+  });
+  if (view === 'bookmarks') renderAssets();
+  else if (view === 'storage') renderLocations();
+  else if (view === 'archive') renderArchive();
+  else if (view === 'backup') renderBackup();
+  $('#sidebar').classList.remove('open');
+}
+function route() {
+  const hash = location.hash.replace(/^#\/?/, '') || 'bookmarks';
+  const view = ['bookmarks', 'storage', 'backup', 'archive', 'settings'].includes(hash) ? hash : 'bookmarks';
+  setView(view);
+}
+window.addEventListener('hashchange', route);
+
+function refreshCurrent() {
+  if (currentView === 'bookmarks') renderAssets();
+  else if (currentView === 'storage') renderLocations();
+  else if (currentView === 'archive') renderArchive();
+  else if (currentView === 'backup') renderBackup();
+}
+
+/* ---------- assets view ---------- */
+function renderKpis() {
+  const active = data.assets.filter(a => !a.archived);
+  const copies = active.reduce((s, a) => s + assetCopies(a).length, 0);
+  const ok = active.filter(a => compliance(a).ok).length;
+  $('#kpiTotal').textContent = active.length;
+  $('#kpiOk').textContent = ok;
+  $('#kpiPartial').textContent = active.length - ok;
+  $('#kpiCopies').textContent = copies;
+}
+
+function getFilteredAssets() {
+  const q = ($('#searchInput')?.value || '').trim().toLowerCase();
+  const tag = ($('#tagFilter')?.value || '');
+  return data.assets.filter(a => {
+    if (a.archived) return false;
+    if (tag && !(a.tags || []).includes(tag)) return false;
+    if (q) {
+      const locs = assetCopies(a).map(r => `${r.storage.name} ${r.storage.path} ${r.path} ${TYPE_LABEL[r.storage.type]} ${r.storage.note}`);
+      const hay = [a.title, (a.tags || []).join(' '), a.notes, locs.join(' ')].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderAssets() {
+  renderKpis();
+  const rows = getFilteredAssets();
+  const tbody = $('#assetRows');
+  tbody.innerHTML = rows.map(a => {
+    const c = compliance(a);
+    const st = copyStatus(c.n);
+    return `
+    <tr>
+      <td data-label="Nama aset">
+        <button class="card-link" data-action="detail" data-id="${a.id}" type="button" style="font-weight:500;">${escapeHtml(a.title)}</button>
+        ${a.notes ? `<span class="sub">${escapeHtml(a.notes)}</span>` : ''}
+      </td>
+      <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
+      <td data-label="Lokasi"><span class="sub" style="color:var(--muted);">${escapeHtml(locationsSummary(a))}</span></td>
+      <td data-label="Tag">${tagsHtml(a.tags)}</td>
+      <td class="n" data-label="Aksi">
+        <button class="action-btn" data-action="detail" data-id="${a.id}" type="button">Detail</button>
+        <button class="action-btn" data-action="archive" data-id="${a.id}" type="button">Arsip</button>
+        <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">Hapus</button>
+      </td>
+    </tr>
+  `;
+  }).join('');
+  const activeCount = data.assets.filter(a => !a.archived).length;
+  const empty = $('#emptyAssets');
+  empty.hidden = rows.length > 0;
+  empty.textContent = activeCount === 0 ? 'Belum ada aset. Tambahkan yang pertama.' : 'Tidak ada aset yang cocok dengan pencarian.';
+  $('#resultCount').textContent = rows.length + ' aset';
+  $('#activeMeta').textContent = activeCount + ' aktif';
+  populateTagFilter();
+}
+
+function populateTagFilter() {
+  const sel = $('#tagFilter');
+  if (!sel) return;
+  const tags = [...new Set(data.assets.flatMap(a => a.tags || []))].sort();
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Semua tag</option>' + tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  if (tags.includes(current)) sel.value = current;
+}
+
+function renderArchive() {
+  const rows = data.assets.filter(a => a.archived);
+  const tbody = $('#archiveRows');
+  tbody.innerHTML = rows.map(a => {
+    const c = compliance(a);
+    const st = copyStatus(c.n);
+    return `
+    <tr>
+      <td data-label="Nama aset"><span style="font-weight:500;">${escapeHtml(a.title)}</span></td>
+      <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
+      <td data-label="Lokasi"><span class="sub" style="color:var(--muted);">${escapeHtml(locationsSummary(a))}</span></td>
+      <td class="n" data-label="Aksi">
+        <button class="action-btn" data-action="restore" data-id="${a.id}" type="button">Pulihkan</button>
+        <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">Hapus</button>
+      </td>
+    </tr>
+  `;
+  }).join('');
+  const empty = $('#emptyArchive');
+  empty.hidden = rows.length > 0;
+  $('#archiveMeta').textContent = rows.length + ' terarsip';
+}
+
+/* ---------- storage view ---------- */
+function usageOf(storageId) {
+  return data.assets.filter(a => (a.copies || []).some(c => c.locationId === storageId));
+}
+
+function renderLocations() {
+  const list = data.storage;
+  $('#locTotal').textContent = list.length;
+  $('#locCloud').textContent = list.filter(s => s.type === 'cloud').length;
+  $('#locHdd').textContent = list.filter(s => s.type === 'hdd').length;
+  $('#locSsd').textContent = list.filter(s => s.type === 'ssd').length;
+
+  const q = ($('#locSearch')?.value || '').trim().toLowerCase();
+  const type = $('#locTypeFilter')?.value || '';
+  const rows = list.filter(s => {
+    if (type && s.type !== type) return false;
+    if (q) {
+      const hay = [s.name, s.path, TYPE_LABEL[s.type], s.note].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = $('#locRows');
+  tbody.innerHTML = rows.map(s => {
+    const used = usageOf(s.id);
+    const allNames = used.map(a => a.title + (a.archived ? ' (arsip)' : ''));
+    const names = used.slice(0, 2).map((a, i) => allNames[i]).join(', ') + (used.length > 2 ? `, +${used.length - 2} lainnya` : '');
+    return `
+    <tr>
+      <td data-label="Penyimpanan">
+        <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
+        ${s.note ? `<span class="sub">${escapeHtml(s.note)}</span>` : ''}
+      </td>
+      <td data-label="Tipe">${typeBadge(s.type)}</td>
+      <td data-label="Path umum"><span class="path-cell" title="${escapeHtml(s.path)}">${escapeHtml(s.path) || '-'}</span></td>
+      <td data-label="Dipakai oleh">
+        ${used.length
+          ? `<div style="min-width:0;"><span style="font-weight:500;">${used.length} aset</span><span class="sub" title="${escapeHtml(allNames.join(', '))}">${escapeHtml(names)}</span></div>`
+          : '<span class="sub">Belum dipakai</span>'}
+      </td>
+      <td class="n" data-label="Aksi">
+        <button class="action-btn" data-action="editstorage" data-id="${s.id}" type="button">Ubah</button>
+        <button class="action-btn danger" data-action="delstorage" data-id="${s.id}" type="button">Hapus</button>
+      </td>
+    </tr>
+  `;
+  }).join('');
+  const empty = $('#emptyLocations');
+  empty.hidden = rows.length > 0;
+  empty.textContent = list.length === 0 ? 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.' : 'Tidak ada lokasi yang cocok dengan pencarian.';
+  $('#locResultCount').textContent = rows.length + ' lokasi';
+  const usedCount = list.filter(s => usageOf(s.id).length > 0).length;
+  $('#locMeta').textContent = `${list.length} lokasi · ${usedCount} dipakai`;
+}
+
+/* ---------- storage modal ---------- */
+function openStorageModal(id = null) {
+  editingStorageId = id;
+  const s = id ? getStorage(id) : null;
+  $('#storageModalTitle').textContent = id ? 'Ubah lokasi penyimpanan' : 'Tambah lokasi penyimpanan';
+  $('#smName').value = s?.name || '';
+  $('#smType').value = s?.type || 'cloud';
+  $('#smPath').value = s?.path || '';
+  $('#smNote').value = s?.note || '';
+  $('#storageModalBackdrop').hidden = false;
+  $('#smName').focus();
+}
+function closeStorageModal() {
+  $('#storageModalBackdrop').hidden = true;
+  editingStorageId = null;
+}
+$('#addStorageBtn').addEventListener('click', () => openStorageModal());
+$('#storageModalClose').addEventListener('click', closeStorageModal);
+$('#storageModalCancel').addEventListener('click', closeStorageModal);
+$('#storageModalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'storageModalBackdrop') closeStorageModal(); });
+$('#storageForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#smName').value.trim();
+  const path = $('#smPath').value.trim();
+  if (!name || !path) return;
+  const payload = {
+    name,
+    type: TYPES.includes($('#smType').value) ? $('#smType').value : 'other',
+    path,
+    note: $('#smNote').value.trim(),
+    updatedAt: now(),
+  };
+  if (editingStorageId) {
+    const s = getStorage(editingStorageId);
+    if (s) Object.assign(s, payload);
+  } else {
+    data.storage.push({ id: sid(), ...payload, createdAt: now() });
+  }
+  save();
+  closeStorageModal();
+  refreshCurrent();
+});
+
+/* ---------- detail modal ---------- */
+function openDetail(id) {
+  detailId = id;
+  const a = data.assets.find(x => x.id === id);
+  if (!a) return;
+  $('#detailTitle').textContent = a.title;
+  $('#lRole').value = 'primary';
+  const pathInput = $('#lPath');
+  pathInput.value = '';
+  pathInput.removeAttribute('aria-invalid');
+  renderDetailBody(a);
+  renderDetailAttach(a);
+  $('#detailBackdrop').hidden = false;
+}
+function closeDetail() {
+  $('#detailBackdrop').hidden = true;
+  detailId = null;
+}
+function renderDetailBody(a) {
+  const c = compliance(a);
+  const st = copyStatus(c.n);
+  const body = $('#detailBody');
+  body.innerHTML = `
+    <div class="detail-meta">
+      <span class="pill ${st.cls}">${st.text}</span>
+      <div class="tag-field">
+        <label for="detailTags">Tag</label>
+        <input class="input tag-input" id="detailTags" type="text" value="${escapeHtml((a.tags || []).join(', '))}" placeholder="pisahkan dengan koma" autocomplete="off">
+      </div>
+    </div>
+    ${a.notes ? `<p style="color:var(--muted);font-size:var(--fs-body);margin-bottom:12px;">${escapeHtml(a.notes)}</p>` : ''}
+    <div>
+      ${c.rows.length === 0 ? '<div class="empty">Belum ada salinan. Tambahkan dari daftar di bawah.</div>' : c.rows.map(({ storage: s, role, path }) => `
+        <div class="copy-row">
+          <div class="copy-name">
+            <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
+            <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="Klik untuk mengubah path spesifik">${escapeHtml(path) || '-'}</button>
+          </div>
+          ${typeBadge(s.type)}
+          ${roleSelectHtml(role, `data-action="detailrole" data-asset="${a.id}" data-loc="${s.id}"`, 'Peran ' + s.name)}
+          <button class="action-btn danger" data-action="detach" data-asset="${a.id}" data-loc="${s.id}" type="button">Hapus</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function renderDetailAttach(a) {
+  const used = new Set((a.copies || []).map(c => c.locationId));
+  const hasAny = data.storage.length > 0;
+  const avail = fillStorageSelect($('#lLocation'), used);
+  $('#lNoStorage').hidden = hasAny;
+  const form = $('#attachForm');
+  form.hidden = !hasAny;
+  const btn = form.querySelector('button[type="submit"]');
+  if (btn) btn.disabled = !avail;
+}
+$('#detailClose').addEventListener('click', closeDetail);
+$('#detailEdit').addEventListener('click', () => {
+  const id = detailId;
+  if (!id) return;
+  closeDetail();
+  openAssetModal(id);
+});
+$('#detailBackdrop').addEventListener('click', (e) => { if (e.target.id === 'detailBackdrop') closeDetail(); });
+$('#lGoStorage').addEventListener('click', closeDetail);
+$('#attachForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!detailId) return;
+  const a = data.assets.find(x => x.id === detailId);
+  if (!a) return;
+  const locIdv = $('#lLocation').value;
+  if (!locIdv || !getStorage(locIdv)) return;
+  if ((a.copies || []).some(c => c.locationId === locIdv)) return;
+  const pathInput = $('#lPath');
+  const path = pathInput.value.trim();
+  if (!path) {
+    pathInput.focus();
+    pathInput.setAttribute('aria-invalid', 'true');
+    return;
+  }
+  a.copies = a.copies || [];
+  a.copies.push({ locationId: locIdv, role: ROLES.includes($('#lRole').value) ? $('#lRole').value : 'primary', path });
+  a.updatedAt = now();
+  save();
+  $('#lRole').value = 'primary';
+  pathInput.value = '';
+  pathInput.removeAttribute('aria-invalid');
+  renderDetailBody(a);
+  renderDetailAttach(a);
+  refreshCurrent();
+});
+$('#lPath').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); });
+
+/* detail tag editor: tags are comma separated */
+document.addEventListener('input', (e) => {
+  if (!e.target || e.target.id !== 'detailTags' || !detailId) return;
+  const a = data.assets.find(x => x.id === detailId);
+  if (!a) return;
+  a.tags = parseTags(e.target.value);
+  a.updatedAt = now();
+  save();
+});
+document.addEventListener('change', (e) => {
+  if (!e.target || e.target.id !== 'detailTags') return;
+  refreshCurrent();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target && e.target.id === 'detailTags' && e.key === 'Enter') {
+    e.preventDefault();
+    e.target.blur();
+  }
+});
+
+/* ---------- asset modal ---------- */
+function renderFormCopies() {
+  const box = $('#aCopies');
+  if (formCopies.length === 0) {
+    box.innerHTML = '<p class="sub copies-empty">Belum ada salinan dipilih.</p>';
+  } else {
+    box.innerHTML = formCopies.map((c, i) => {
+      const s = getStorage(c.locationId);
+      if (!s) return '';
+      return `
+      <div class="copy-edit">
+        <div class="copy-name">
+          <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
+          <span class="copy-path" title="${escapeHtml(s.path)}">${escapeHtml(s.path) || '-'}</span>
+        </div>
+        <div class="copy-edit-actions">
+          ${roleSelectHtml(c.role, `data-form-role="${i}"`, 'Peran ' + s.name)}
+          <button type="button" class="action-btn danger" data-action="formrmcopy" data-index="${i}">Hapus</button>
+        </div>
+        <input class="input copy-path-input" data-form-path="${i}" value="${escapeHtml(c.path || '')}" placeholder="Path folder/file" aria-label="Path spesifik ${escapeHtml(s.name)}" autocomplete="off">
+      </div>`;
+    }).join('');
+  }
+  const used = new Set(formCopies.map(c => c.locationId));
+  const hasAny = data.storage.length > 0;
+  const avail = fillStorageSelect($('#aLocationSelect'), used);
+  const addRow = $('#aLocationSelect').closest('.copy-add-row');
+  if (addRow) addRow.hidden = !hasAny;
+  $('#aNoStorage').hidden = hasAny;
+  const addBtn = $('#aAddCopyBtn');
+  if (addBtn) addBtn.disabled = !avail;
+}
+function openAssetModal(id = null) {
+  editingId = id;
+  const a = id ? data.assets.find(x => x.id === id) : null;
+  formCopies = (a?.copies || []).filter(c => getStorage(c.locationId)).map(c => ({
+    locationId: c.locationId,
+    role: ROLES.includes(c.role) ? c.role : 'primary',
+    path: String(c.path || ''),
+  }));
+  $('#assetModalTitle').textContent = id ? 'Ubah aset' : 'Tambah aset';
+  $('#aTitle').value = a?.title || '';
+  $('#aTags').value = (a?.tags || []).join(', ');
+  $('#aNotes').value = a?.notes || '';
+  $('#aRoleSelect').value = 'primary';
+  const addPath = $('#aCopyPath');
+  addPath.value = '';
+  addPath.removeAttribute('aria-invalid');
+  renderFormCopies();
+  $('#assetModalBackdrop').hidden = false;
+  $('#aTitle').focus();
+}
+function closeAssetModal() {
+  $('#assetModalBackdrop').hidden = true;
+  editingId = null;
+  formCopies = [];
+}
+$('#addBtn').addEventListener('click', () => openAssetModal());
+$('#assetModalClose').addEventListener('click', closeAssetModal);
+$('#assetModalCancel').addEventListener('click', closeAssetModal);
+$('#assetModalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'assetModalBackdrop') closeAssetModal(); });
+$('#aGoStorage').addEventListener('click', closeAssetModal);
+$('#aCopies').addEventListener('input', (e) => {
+  const inp = e.target.closest('[data-form-path]');
+  if (!inp) return;
+  const i = Number(inp.dataset.formPath);
+  if (formCopies[i]) {
+    formCopies[i].path = inp.value;
+    inp.removeAttribute('aria-invalid');
+  }
+});
+$('#aCopies').addEventListener('change', (e) => {
+  const sel = e.target.closest('[data-form-role]');
+  if (!sel) return;
+  const i = Number(sel.dataset.formRole);
+  if (formCopies[i]) formCopies[i].role = ROLES.includes(sel.value) ? sel.value : 'primary';
+});
+$('#aCopyPath').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); });
+$('#aAddCopyBtn').addEventListener('click', () => {
+  const locIdv = $('#aLocationSelect').value;
+  if (!locIdv || !getStorage(locIdv)) return;
+  if (formCopies.some(c => c.locationId === locIdv)) return;
+  const pathInput = $('#aCopyPath');
+  const path = pathInput.value.trim();
+  if (!path) {
+    pathInput.focus();
+    pathInput.setAttribute('aria-invalid', 'true');
+    return;
+  }
+  const role = ROLES.includes($('#aRoleSelect').value) ? $('#aRoleSelect').value : 'primary';
+  formCopies.push({ locationId: locIdv, role, path });
+  $('#aRoleSelect').value = 'primary';
+  pathInput.value = '';
+  pathInput.removeAttribute('aria-invalid');
+  renderFormCopies();
+});
+$('#assetForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const title = $('#aTitle').value.trim();
+  if (!title) return;
+  const tags = parseTags($('#aTags').value);
+  const notes = $('#aNotes').value.trim();
+  const copies = [];
+  let missing = -1;
+  formCopies.forEach((c, i) => {
+    if (!getStorage(c.locationId)) return;
+    const path = String(c.path || '').trim();
+    if (!path && missing === -1) missing = i;
+    copies.push({ locationId: c.locationId, role: ROLES.includes(c.role) ? c.role : 'primary', path });
+  });
+  if (missing !== -1) {
+    const inp = $(`#aCopies [data-form-path="${missing}"]`);
+    if (inp) {
+      inp.focus();
+      inp.setAttribute('aria-invalid', 'true');
+    }
+    return;
+  }
+  if (editingId) {
+    const a = data.assets.find(x => x.id === editingId);
+    if (!a) return;
+    a.title = title;
+    a.tags = tags;
+    a.notes = notes;
+    a.copies = copies;
+    a.updatedAt = now();
+  } else {
+    data.assets.unshift({ id: uid(), title, tags, notes, archived: false, createdAt: now(), updatedAt: now(), copies });
+  }
+  save();
+  closeAssetModal();
+  refreshCurrent();
+});
+
+/* ---------- inline path editing (asset copy specific path) ---------- */
+function findCopy(assetId, locId) {
+  const a = data.assets.find(x => x.id === assetId);
+  if (!a) return null;
+  const copy = (a.copies || []).find(c => c.locationId === locId);
+  return copy ? { asset: a, copy } : null;
+}
+function commitPathEdit(assetId, locId, value) {
+  const found = findCopy(assetId, locId);
+  if (!found) return false;
+  const path = value.trim();
+  if (!path || path === found.copy.path) return false;
+  found.copy.path = path;
+  found.asset.updatedAt = now();
+  save();
+  return true;
+}
+function rerenderAfterPathEdit() {
+  if (detailId) {
+    const a = data.assets.find(x => x.id === detailId);
+    if (a) { renderDetailBody(a); renderDetailAttach(a); }
+  }
+  refreshCurrent();
+}
+function startPathEdit(btn) {
+  const assetId = btn.dataset.asset || detailId;
+  const locId = btn.dataset.loc;
+  const found = findCopy(assetId, locId);
+  if (!found || document.querySelector('.path-input')) return;
+  const s = getStorage(locId);
+  const input = document.createElement('input');
+  input.className = 'input path-input';
+  input.type = 'text';
+  input.value = found.copy.path || '';
+  input.setAttribute('aria-label', 'Ubah path spesifik ' + (s ? s.name : ''));
+  input.autocomplete = 'off';
+  btn.replaceWith(input);
+  input.focus();
+  input.select();
+  let done = false;
+  const finish = (commit, refocus) => {
+    if (done) return;
+    done = true;
+    const changed = commit && commitPathEdit(assetId, locId, input.value);
+    if (changed) {
+      rerenderAfterPathEdit();
+    } else if (input.isConnected) {
+      input.replaceWith(btn);
+      if (refocus) btn.focus();
+    }
+  };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      e.stopPropagation();
+      finish(true, false);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      finish(false, true);
+    }
+  });
+  input.addEventListener('blur', () => finish(true, false));
+}
+
+/* ---------- table and modal actions ---------- */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  if (action === 'editpath') {
+    startPathEdit(btn);
+  }
+  if (action === 'detail') {
+    openDetail(btn.dataset.id);
+  }
+  if (action === 'archive') {
+    const a = data.assets.find(x => x.id === btn.dataset.id);
+    if (a) { a.archived = true; a.updatedAt = now(); save(); refreshCurrent(); }
+  }
+  if (action === 'restore') {
+    const a = data.assets.find(x => x.id === btn.dataset.id);
+    if (a) { a.archived = false; a.updatedAt = now(); save(); refreshCurrent(); }
+  }
+  if (action === 'delete') {
+    const a = data.assets.find(x => x.id === btn.dataset.id);
+    if (a && confirm(`Hapus aset "${a.title}"? Lokasi penyimpanannya tidak ikut terhapus.`)) {
+      data.assets = data.assets.filter(x => x.id !== a.id);
+      save();
+      refreshCurrent();
+    }
+  }
+  if (action === 'editstorage') {
+    openStorageModal(btn.dataset.id);
+  }
+  if (action === 'delstorage') {
+    const s = getStorage(btn.dataset.id);
+    if (!s) return;
+    const used = usageOf(s.id);
+    const msg = used.length
+      ? `Hapus lokasi "${s.name}"? Lokasi akan dilepas dari ${used.length} aset. Asetnya tetap ada.`
+      : `Hapus lokasi "${s.name}"?`;
+    if (!confirm(msg)) return;
+    data.storage = data.storage.filter(x => x.id !== s.id);
+    data.assets.forEach(a => {
+      if ((a.copies || []).some(c => c.locationId === s.id)) {
+        a.copies = a.copies.filter(c => c.locationId !== s.id);
+        a.updatedAt = now();
+      }
+    });
+    save();
+    if (detailId) {
+      const a = data.assets.find(x => x.id === detailId);
+      if (a) { renderDetailBody(a); renderDetailAttach(a); }
+    }
+    refreshCurrent();
+  }
+  if (action === 'formrmcopy') {
+    const i = Number(btn.dataset.index);
+    if (Number.isInteger(i) && formCopies[i]) {
+      formCopies.splice(i, 1);
+      renderFormCopies();
+    }
+  }
+  if (action === 'detach') {
+    const assetId = btn.dataset.asset || detailId;
+    const a = data.assets.find(x => x.id === assetId);
+    if (!a) return;
+    a.copies = (a.copies || []).filter(c => c.locationId !== btn.dataset.loc);
+    a.updatedAt = now();
+    save();
+    if (detailId === assetId) { renderDetailBody(a); renderDetailAttach(a); }
+    refreshCurrent();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const sel = e.target.closest('[data-action="detailrole"]');
+  if (!sel) return;
+  const assetId = sel.dataset.asset || detailId;
+  const a = data.assets.find(x => x.id === assetId);
+  if (!a) return;
+  const copy = (a.copies || []).find(c => c.locationId === sel.dataset.loc);
+  if (!copy) return;
+  copy.role = ROLES.includes(sel.value) ? sel.value : 'primary';
+  a.updatedAt = now();
+  save();
+  renderDetailBody(a);
+  refreshCurrent();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!$('#storageModalBackdrop').hidden) closeStorageModal();
+  else if (!$('#detailBackdrop').hidden) closeDetail();
+  else if (!$('#assetModalBackdrop').hidden) closeAssetModal();
+});
+
+/* ---------- filters ---------- */
+['searchInput', 'tagFilter'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', renderAssets);
+  el.addEventListener('change', renderAssets);
+});
+['locSearch', 'locTypeFilter'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', renderLocations);
+  el.addEventListener('change', renderLocations);
+});
+
+/* ---------- backup 3-2-1 view ---------- */
+function renderBackup() {
+  const incomplete = data.assets.filter(a => !a.archived && !compliance(a).ok);
+  const list = $('#backupList');
+  if (incomplete.length === 0) {
+    list.innerHTML = '';
+    $('#emptyBackup').hidden = false;
+    return;
+  }
+  $('#emptyBackup').hidden = true;
+  list.innerHTML = incomplete.map(a => {
+    const c = compliance(a);
+    const st = copyStatus(c.n);
+    return `
+      <div class="backup-asset">
+        <header>
+          <h3>${escapeHtml(a.title)}</h3>
+          <span class="pill ${st.cls}">${st.text}</span>
+        </header>
+        <div class="checks">
+          <div class="check ${c.n >= 3 ? 'ok' : ''}"><span class="dot"></span> ${c.n}/3 salinan</div>
+          <div class="check ${c.media >= 2 ? 'ok' : ''}"><span class="dot"></span> ${c.media} media berbeda</div>
+          <div class="check ${c.hasOffsite ? 'ok' : ''}"><span class="dot"></span> ${c.hasOffsite ? 'Offsite ada' : 'Tanpa offsite'}</div>
+        </div>
+        <div style="margin-top:12px;">
+          ${c.rows.length === 0 ? '<p class="sub">Belum ada salinan.</p>' : c.rows.map(({ storage: s, role, path }) => `
+            <div class="copy-row">
+              <div class="copy-name">
+                <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
+                <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="Klik untuk mengubah path spesifik">${escapeHtml(path) || '-'}</button>
+              </div>
+              ${typeBadge(s.type)}
+              <span class="role-pill ${role === 'primary' ? 'primary' : role === 'offsite' ? 'offsite' : ''}">${escapeHtml(ROLE_LABEL[role] || role)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:10px;">
+          <button class="card-link" data-action="detail" data-id="${a.id}" type="button">Lihat & tambah lokasi</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ---------- export/import/clear ---------- */
+function doExport() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'vault-backup.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+function parseImport(parsed) {
+  if (Array.isArray(parsed)) return migrateV2(parsed);
+  if (parsed && typeof parsed === 'object' && Array.isArray(parsed.storage) && Array.isArray(parsed.assets)) {
+    if (parsed.version === 3) return migrateV3(parsed);
+    return normalizeState(parsed);
+  }
+  throw new Error('format');
+}
+$('#exportBtn').addEventListener('click', doExport);
+$('#exportBtn2').addEventListener('click', doExport);
+$('#importBtn').addEventListener('click', () => $('#importFile').click());
+$('#importBtn2').addEventListener('click', () => $('#importFile').click());
+$('#importFile').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      data = parseImport(JSON.parse(reader.result));
+      save();
+      refreshCurrent();
+      alert('Data berhasil diimpor.');
+    } catch (err) {
+      alert('File tidak valid.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+$('#clearBtn').addEventListener('click', () => {
+  if (confirm('Hapus semua data? Tindakan ini tidak dapat dibatalkan.')) {
+    data = emptyState();
+    save();
+    refreshCurrent();
+  }
+});
+
+/* ---------- mobile menu ---------- */
+$('#menuToggle').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+const sidebarClose = $('#sidebarClose');
+if (sidebarClose) sidebarClose.addEventListener('click', () => $('#sidebar').classList.remove('open'));
+
+/* ---------- init ---------- */
+route();
+if (!location.hash) location.hash = '#/bookmarks';

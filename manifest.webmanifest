@@ -1,0 +1,14 @@
+{
+  "name": "Vault - Backup 3-2-1",
+  "short_name": "Vault",
+  "description": "Catat di mana file Anda disimpan: cloud drive, HDD, SSD, atau link lainnya. Strategi backup 3-2-1.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f4f7",
+  "theme_color": "#f2f4f7",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
