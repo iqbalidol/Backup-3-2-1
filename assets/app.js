@@ -458,6 +458,94 @@ document.addEventListener('click', (e) => {
 /* ---------- pagination ---------- */
 const PAGE_SIZE = 10;
 const pageState = { bookmarks: 1, storage: 1, archive: 1, trash: 1 };
+/* ---------- selection (Gmail-style) ---------- */
+const selection = { bookmarks: new Set(), storage: new Set(), archive: new Set(), trash: new Set() };
+const viewportIds = { bookmarks: [], storage: [], archive: [], trash: [] };
+function selectCell(view, id, label) {
+  const on = selection[view].has(id) ? ' checked' : '';
+  return `<td class="select-col" data-label="Pilih"><input type="checkbox" class="gmail-check" data-select="${view}" data-id="${escapeHtml(id)}" aria-label="${escapeHtml('Pilih ' + label)}"${on}></td>`;
+}
+function pruneSelection(view, ids) {
+  const keep = new Set(ids);
+  for (const id of [...selection[view]]) if (!keep.has(id)) selection[view].delete(id);
+}
+function updateSelectAll(view) {
+  const el = document.querySelector(`input[data-selectall="${view}"]`);
+  if (!el) return;
+  const ids = viewportIds[view];
+  const n = ids.filter(id => selection[view].has(id)).length;
+  el.checked = ids.length > 0 && n === ids.length;
+  el.indeterminate = n > 0 && n < ids.length;
+}
+const bulkActions = {
+  bookmarks: [
+    { action: 'bulk-archive', label: 'Arsipkan' },
+    { action: 'bulk-delete', label: 'Hapus', cls: 'danger' },
+  ],
+  storage: [{ action: 'bulk-delstorage', label: 'Hapus', cls: 'danger' }],
+  archive: [
+    { action: 'bulk-unarchive', label: 'Pulihkan' },
+    { action: 'bulk-delete', label: 'Hapus', cls: 'danger' },
+  ],
+  trash: [
+    { action: 'bulk-restore', label: 'Pulihkan' },
+    { action: 'bulk-permanent', label: 'Hapus permanen', cls: 'danger' },
+  ],
+};
+function renderBulk(elId, view) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const n = selection[view].size;
+  if (n === 0) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `<span class="bulk-count">${n} dipilih</span>` +
+    bulkActions[view].map(a => `<button class="bulk-btn ${a.cls || ''}" data-action="${a.action}" data-view="${view}" type="button">${a.label}</button>`).join('') +
+    `<button class="bulk-btn clear" data-action="bulk-clear" data-view="${view}" type="button">Batal</button>`;
+}
+function handleBulk(action, view) {
+  if (action === 'bulk-clear') { selection[view].clear(); refreshCurrent(); return; }
+  const ids = [...selection[view]];
+  if (!ids.length) return;
+  if (action === 'bulk-archive') {
+    data.assets.forEach(a => { if (ids.includes(a.id) && !a.archived) { a.archived = true; a.updatedAt = now(); } });
+    save();
+  } else if (action === 'bulk-unarchive') {
+    data.assets.forEach(a => { if (ids.includes(a.id) && a.archived) { a.archived = false; a.updatedAt = now(); } });
+    save();
+  } else if (action === 'bulk-delete') {
+    ids.forEach(id => {
+      const a = data.assets.find(x => x.id === id);
+      if (!a) return;
+      data.assets = data.assets.filter(x => x.id !== id);
+      data.trash.push({ kind: 'asset', id: a.id, trashedAt: now(), name: a.title, payload: a });
+    });
+    save();
+  } else if (action === 'bulk-delstorage') {
+    ids.forEach(id => {
+      const s = getStorage(id);
+      if (!s) return;
+      data.trash.push({ kind: 'storage', id: s.id, trashedAt: now(), name: s.name, payload: s });
+      data.storage = data.storage.filter(x => x.id !== id);
+      data.assets.forEach(a => {
+        if ((a.copies || []).some(c => c.locationId === id)) {
+          a.copies = a.copies.filter(c => c.locationId !== id);
+          a.updatedAt = now();
+        }
+      });
+    });
+    save();
+  } else if (action === 'bulk-restore') {
+    ids.forEach(id => {
+      const entry = data.trash.find(x => x.id === id);
+      if (entry) restoreTrashEntry(entry);
+    });
+  } else if (action === 'bulk-permanent') {
+    data.trash = data.trash.filter(x => !ids.includes(x.id));
+    save();
+  }
+  selection[view].clear();
+  refreshCurrent();
+}
 function pageSlice(view, rows) {
   const total = rows.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -490,13 +578,16 @@ function renderAssets() {
   const filtered = sortRows(getFilteredAssets());
   const m = pageSlice('bookmarks', filtered);
   const rows = m.rows;
+  pruneSelection('bookmarks', data.assets.filter(a => !a.archived).map(a => a.id));
+  viewportIds.bookmarks = filtered.map(a => a.id);
   const tbody = $('#assetRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
     const st = copyStatus(c.n);
     return `
-    <tr>
-      <td data-label="Nama aset">
+    <tr${selection.bookmarks.has(a.id) ? ' class="is-selected"' : ''}>
+      ${selectCell('bookmarks', a.id, a.title)}
+      <td class="cell-name" data-label="Nama aset">
         <button class="card-link" data-action="detail" data-id="${a.id}" type="button" style="font-weight:500;">${escapeHtml(a.title)}</button>
         ${a.notes ? `<span class="sub">${escapeHtml(a.notes)}</span>` : ''}
       </td>
@@ -518,6 +609,8 @@ function renderAssets() {
   $('#resultCount').textContent = filtered.length + ' aset';
   $('#activeMeta').textContent = activeCount + ' aktif';
   renderPager('assetPager', 'bookmarks', m);
+  updateSelectAll('bookmarks');
+  renderBulk('assetBulk', 'bookmarks');
 }
 
 function populateTagFilter() {
@@ -544,13 +637,16 @@ function renderArchive() {
   const filtered = sortRows(data.assets.filter(a => a.archived));
   const m = pageSlice('archive', filtered);
   const rows = m.rows;
+  pruneSelection('archive', data.assets.filter(a => a.archived).map(a => a.id));
+  viewportIds.archive = filtered.map(a => a.id);
   const tbody = $('#archiveRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
     const st = copyStatus(c.n);
     return `
-    <tr>
-      <td data-label="Nama aset"><span style="font-weight:500;">${escapeHtml(a.title)}</span></td>
+    <tr${selection.archive.has(a.id) ? ' class="is-selected"' : ''}>
+      ${selectCell('archive', a.id, a.title)}
+      <td class="cell-name" data-label="Nama aset"><span style="font-weight:500;">${escapeHtml(a.title)}</span></td>
       <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
       <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
       <td class="n" data-label="Aksi">
@@ -564,6 +660,8 @@ function renderArchive() {
   empty.hidden = rows.length > 0;
   $('#archiveMeta').textContent = filtered.length + ' terarsip';
   renderPager('archivePager', 'archive', m);
+  updateSelectAll('archive');
+  renderBulk('archiveBulk', 'archive');
 }
 
 /* ---------- trash view ---------- */
@@ -592,14 +690,17 @@ function renderTrash() {
   const all = [...data.trash].sort((a, b) => new Date(b.trashedAt || 0).getTime() - new Date(a.trashedAt || 0).getTime());
   const m = pageSlice('trash', all);
   const entries = m.rows;
+  pruneSelection('trash', data.trash.map(e => e.id));
+  viewportIds.trash = all.map(e => e.id);
   const tbody = $('#trashRows');
   tbody.innerHTML = entries.map(e => {
     const name = e.name || (e.kind === 'asset'
       ? (data.assets.find(a => a.id === e.id)?.title || '(aset yang sudah dihapus)')
       : (getStorage(e.id)?.name || '(lokasi yang sudah dihapus)'));
     return `
-    <tr>
-      <td data-label="Nama">${escapeHtml(name)}</td>
+    <tr${selection.trash.has(e.id) ? ' class="is-selected"' : ''}>
+      ${selectCell('trash', e.id, name)}
+      <td class="cell-name" data-label="Nama">${escapeHtml(name)}</td>
       <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
       <td class="n" data-label="Aksi">
         <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">Pulihkan</button>
@@ -611,6 +712,8 @@ function renderTrash() {
   empty.hidden = entries.length > 0;
   $('#trashMeta').textContent = all.length + ' item';
   renderPager('trashPager', 'trash', m);
+  updateSelectAll('trash');
+  renderBulk('trashBulk', 'trash');
 }
 
 /* ---------- storage view ---------- */
@@ -646,6 +749,8 @@ function renderLocations() {
   });
   const m = pageSlice('storage', filtered);
   const rows = m.rows;
+  pruneSelection('storage', data.storage.map(s => s.id));
+  viewportIds.storage = filtered.map(s => s.id);
 
   const tbody = $('#locRows');
   tbody.innerHTML = rows.map(s => {
@@ -653,8 +758,9 @@ function renderLocations() {
     const allNames = used.map(a => a.title + (a.archived ? ' (arsip)' : ''));
     const names = used.slice(0, 2).map((a, i) => allNames[i]).join(', ') + (used.length > 2 ? `, +${used.length - 2} lainnya` : '');
     return `
-    <tr>
-      <td data-label="Penyimpanan">
+    <tr${selection.storage.has(s.id) ? ' class="is-selected"' : ''}>
+      ${selectCell('storage', s.id, s.name)}
+      <td class="cell-name" data-label="Penyimpanan">
         <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
         ${s.note ? `<span class="sub">${escapeHtml(s.note)}</span>` : ''}
       </td>
@@ -679,6 +785,8 @@ function renderLocations() {
   const usedCount = list.filter(s => usageOf(s.id).length > 0).length;
   $('#locMeta').textContent = `${list.length} lokasi · ${usedCount} dipakai`;
   renderPager('locPager', 'storage', m);
+  updateSelectAll('storage');
+  renderBulk('locBulk', 'storage');
 }
 
 /* ---------- storage modal ---------- */
@@ -994,6 +1102,7 @@ document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const action = btn.dataset.action;
+  if (action.startsWith('bulk-')) { handleBulk(action, btn.dataset.view); return; }
   if (action === 'editpath') {
     startPathEdit(btn);
   }
@@ -1089,6 +1198,26 @@ document.addEventListener('change', (e) => {
   refreshCurrent();
 });
 
+/* Gmail-style selection */
+document.addEventListener('change', (e) => {
+  const all = e.target.closest('input[data-selectall]');
+  if (all) {
+    const view = all.dataset.selectall;
+    const ids = viewportIds[view] || [];
+    if (all.checked) ids.forEach(id => selection[view].add(id));
+    else ids.forEach(id => selection[view].delete(id));
+    refreshCurrent();
+    return;
+  }
+  const cell = e.target.closest('input[data-select]');
+  if (!cell) return;
+  const view = cell.dataset.select;
+  const id = cell.dataset.id;
+  if (cell.checked) selection[view].add(id);
+  else selection[view].delete(id);
+  refreshCurrent();
+});
+
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (!$('#storageModalBackdrop').hidden) closeStorageModal();
@@ -1100,14 +1229,14 @@ document.addEventListener('keydown', (e) => {
 ['searchInput', 'tagFilter', 'storageFilter', 'copyFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (!el) return;
-  const run = () => { pageState.bookmarks = 1; renderAssets(); };
+  const run = () => { pageState.bookmarks = 1; selection.bookmarks.clear(); renderAssets(); };
   el.addEventListener('input', run);
   el.addEventListener('change', run);
 });
 ['locSearch', 'locTypeFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (!el) return;
-  const run = () => { pageState.storage = 1; renderLocations(); };
+  const run = () => { pageState.storage = 1; selection.storage.clear(); renderLocations(); };
   el.addEventListener('input', run);
   el.addEventListener('change', run);
 });

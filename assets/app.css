@@ -155,6 +155,23 @@ table { width: 100%; border-collapse: collapse; }
 .pager-btn:hover { background: var(--raised); }
 .pager-btn:active:not(:disabled) { transform: translateY(1px); }
 .pager-btn:disabled { color: var(--faint); cursor: not-allowed; }
+/* Gmail-style selection checkboxes */
+.select-col { width: 44px; }
+th.select-col { padding: 0 8px; vertical-align: middle; }
+td.select-col { padding-left: 8px; padding-right: 8px; text-align: center; vertical-align: middle; }
+.gmail-check { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; flex: none; margin: 0; border: 1.5px solid var(--control); border-radius: 3px; background: var(--surface); cursor: pointer; display: inline-grid; place-content: center; transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease; }
+.gmail-check:hover { border-color: var(--muted); }
+.gmail-check:checked, .gmail-check:indeterminate { background: var(--primary); border-color: var(--primary); }
+.gmail-check:checked::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--primary-ink); border-bottom: 2px solid var(--primary-ink); transform: rotate(-45deg) translateY(-1px); }
+.gmail-check:indeterminate::after { content: ""; width: 9px; height: 2px; border-radius: 1px; background: var(--primary-ink); }
+.gmail-check:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+tbody tr.is-selected td { background: var(--active); }
+.bulkbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 12px; border-radius: var(--radius-control); background: var(--active); }
+.bulkbar .bulk-count { font-size: 13px; font-weight: 500; margin-right: auto; }
+.bulk-btn { height: 32px; padding: 0 10px; border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; transition: background-color var(--t-hover) ease; }
+.bulk-btn:hover { background: var(--raised); }
+.bulk-btn.danger { color: var(--negative); border-color: var(--negative); }
+.bulk-btn.clear { border-color: transparent; background: transparent; color: var(--muted); }
 th { height: 36px; padding: 0 12px; text-align: left; font-weight: 400; font-size: var(--fs-small); color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
 /* cells share one baseline, so a figure never sits 2px below the name beside it; the row height comes from padding */
 td { padding: calc((var(--row-height) - 20px) / 2) 12px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
@@ -363,6 +380,10 @@ th[data-sort] { cursor: pointer; }
   }
   .table-wrap td:first-child { display: block; padding: 0 0 6px; }
   .table-wrap td:first-child::before { display: none; }
+  .table-wrap td.select-col { display: block; padding: 0 0 6px; }
+  .table-wrap td.select-col::before { display: none; }
+  .table-wrap td.cell-name { display: block; padding: 0 0 6px; }
+  .table-wrap td.cell-name::before { display: none; }
   .table-wrap td:last-child { padding-top: 8px; justify-content: flex-start; flex-wrap: wrap; gap: 4px; }
   .table-wrap td:last-child::before { width: auto; margin-right: 4px; }
   .table-wrap td > * { min-width: 0; }

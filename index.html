@@ -118,10 +118,12 @@
           <h2>Aset aktif</h2>
           <span class="meta" id="activeMeta"></span>
         </header>
+        <div class="bulkbar" id="assetBulk" hidden></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="bookmarks" aria-label="Pilih semua aset"></th>
                 <th data-sort="title" aria-sort="none">Nama aset<span class="sort-ind" aria-hidden="true"></span></th>
                 <th data-sort="copies" aria-sort="none">Salinan<span class="sort-ind" aria-hidden="true"></span></th>
                 <th data-sort="storage" aria-sort="none">Penyimpanan<span class="sort-ind" aria-hidden="true"></span></th>
@@ -209,10 +211,12 @@
           <h2>Daftar lokasi penyimpanan</h2>
           <span class="meta" id="locMeta"></span>
         </header>
+        <div class="bulkbar" id="locBulk" hidden></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="storage" aria-label="Pilih semua lokasi"></th>
                 <th>Penyimpanan</th>
                 <th>Tipe</th>
                 <th>Path umum</th>
@@ -259,10 +263,12 @@
           <h2>Aset terarsip</h2>
           <span class="meta" id="archiveMeta"></span>
         </header>
+        <div class="bulkbar" id="archiveBulk" hidden></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="archive" aria-label="Pilih semua arsip"></th>
                 <th data-sort="title" aria-sort="none">Nama aset<span class="sort-ind" aria-hidden="true"></span></th>
                 <th data-sort="copies" aria-sort="none">Salinan<span class="sort-ind" aria-hidden="true"></span></th>
                 <th data-sort="storage" aria-sort="none">Penyimpanan<span class="sort-ind" aria-hidden="true"></span></th>
@@ -291,10 +297,12 @@
           <h2>Item terhapus</h2>
           <span class="meta" id="trashMeta"></span>
         </header>
+        <div class="bulkbar" id="trashBulk" hidden></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="trash" aria-label="Pilih semua item"></th>
                 <th>Nama</th>
                 <th>Dihapus pada</th>
                 <th class="n">Aksi</th>
