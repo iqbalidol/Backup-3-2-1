@@ -1,6 +1,6 @@
 {
- "url": "C:\\Users\\i\\OneDrive\\Documents\\Github\\Backup 3-2-1\\index.html",
- "at": "2026-12-18T16:14:53.070Z",
+ "url": "index.html",
+ "at": "2026-12-18T16:47:49.014Z",
  "allow": [],
  "viewports": [
   {
@@ -9,7 +9,7 @@
    "load": "load",
    "screens": 1,
    "filled": [
-    0.56
+    0.57
    ],
    "motion": {
     "elements": 0,
@@ -27,7 +27,7 @@
     "page": {
      "height": 900,
      "screens": 1,
-     "words": 141,
+     "words": 185,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -481,7 +481,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.28,
+     "under13": 0.25,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -508,7 +508,7 @@
    "load": "load",
    "screens": 1,
    "filled": [
-    0.78
+    0.79
    ],
    "motion": {
     "elements": 0,
@@ -526,7 +526,7 @@
     "page": {
      "height": 1024,
      "screens": 1,
-     "words": 143,
+     "words": 187,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -1014,7 +1014,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.28,
+     "under13": 0.25,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1041,7 +1041,7 @@
    "load": "load",
    "screens": 2,
    "filled": [
-    0.71,
+    0.73,
     0.86
    ],
    "motion": {
@@ -1058,9 +1058,9 @@
      "h": 844
     },
     "page": {
-     "height": 1467,
-     "screens": 1.7,
-     "words": 142,
+     "height": 1485,
+     "screens": 1.8,
+     "words": 186,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -1361,7 +1361,7 @@
        "count": 4,
        "iconTopped": false,
        "rounded": false,
-       "top": 674
+       "top": 692
       }
      ]
     },
@@ -1382,10 +1382,10 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 1467,
+    "pageH": 1485,
     "margins": {
      "left": 16,
-     "right": 33
+     "right": 16
     },
     "sections": [
      {
@@ -1410,7 +1410,7 @@
      {
       "sel": "div.panel",
       "tag": "div",
-      "top": 437,
+      "top": 455,
       "height": 1006,
       "words": 79,
       "media": 0,
@@ -1470,7 +1470,7 @@
     "topbar": null,
     "canvas": {
      "left": 16,
-     "right": 33
+     "right": 16
     },
     "hero": {
      "text": "Aset & lokasi",
@@ -1535,7 +1535,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.28,
+     "under13": 0.25,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [

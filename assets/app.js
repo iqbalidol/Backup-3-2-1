@@ -25,6 +25,7 @@ let data = load();
 let editingId = null;
 let editingStorageId = null;
 let detailId = null;
+let tagEditing = false;
 let currentView = 'bookmarks';
 let formCopies = [];
 
@@ -205,6 +206,10 @@ function typeBadge(type) {
 function tagsHtml(tags) {
   return (tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
 }
+function tagDisplayHtml(tags) {
+  const list = parseTags(tags);
+  return list.length ? tagsHtml(list) : '<span class="tag tag-empty">Tambah tag</span>';
+}
 function parseTags(value) {
   const list = Array.isArray(value) ? value : String(value || '').split(',');
   return [...new Set(list.map(s => String(s).trim()).filter(Boolean))];
@@ -302,9 +307,11 @@ function renderKpis() {
 function getFilteredAssets() {
   const q = ($('#searchInput')?.value || '').trim().toLowerCase();
   const tag = ($('#tagFilter')?.value || '');
+  const storageId = ($('#storageFilter')?.value || '');
   return data.assets.filter(a => {
     if (a.archived) return false;
     if (tag && !(a.tags || []).includes(tag)) return false;
+    if (storageId && !assetCopies(a).some(r => r.locationId === storageId)) return false;
     if (q) {
       const locs = assetCopies(a).map(r => `${r.storage.name} ${r.storage.path} ${r.path} ${TYPE_LABEL[r.storage.type]} ${r.storage.note}`);
       const hay = [a.title, (a.tags || []).join(' '), a.notes, locs.join(' ')].join(' ').toLowerCase();
@@ -316,6 +323,8 @@ function getFilteredAssets() {
 
 function renderAssets() {
   renderKpis();
+  populateTagFilter();
+  populateStorageFilter();
   const rows = getFilteredAssets();
   const tbody = $('#assetRows');
   tbody.innerHTML = rows.map(a => {
@@ -341,10 +350,9 @@ function renderAssets() {
   const activeCount = data.assets.filter(a => !a.archived).length;
   const empty = $('#emptyAssets');
   empty.hidden = rows.length > 0;
-  empty.textContent = activeCount === 0 ? 'Belum ada aset. Tambahkan yang pertama.' : 'Tidak ada aset yang cocok dengan pencarian.';
+  empty.textContent = activeCount === 0 ? 'Belum ada aset. Tambahkan yang pertama.' : 'Tidak ada aset yang cocok dengan pencarian atau filter.';
   $('#resultCount').textContent = rows.length + ' aset';
   $('#activeMeta').textContent = activeCount + ' aktif';
-  populateTagFilter();
 }
 
 function populateTagFilter() {
@@ -354,6 +362,17 @@ function populateTagFilter() {
   const current = sel.value;
   sel.innerHTML = '<option value="">Semua tag</option>' + tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
   if (tags.includes(current)) sel.value = current;
+}
+
+function populateStorageFilter() {
+  const sel = $('#storageFilter');
+  if (!sel) return;
+  const current = sel.value;
+  sel.innerHTML = '<option value="">Semua penyimpanan</option>' + data.storage.map(s => {
+    const label = s.name + (s.path ? ' · ' + s.path : '');
+    return `<option value="${escapeHtml(s.id)}">${escapeHtml(label)}</option>`;
+  }).join('');
+  if (data.storage.some(s => s.id === current)) sel.value = current;
 }
 
 function renderArchive() {
@@ -493,10 +512,12 @@ function openDetail(id) {
   $('#detailBackdrop').hidden = false;
 }
 function closeDetail() {
+  tagEditing = false;
   $('#detailBackdrop').hidden = true;
   detailId = null;
 }
 function renderDetailBody(a) {
+  tagEditing = false;
   const c = compliance(a);
   const st = copyStatus(c.n);
   const body = $('#detailBody');
@@ -504,8 +525,9 @@ function renderDetailBody(a) {
     <div class="detail-meta">
       <span class="pill ${st.cls}">${st.text}</span>
       <div class="tag-field">
-        <label for="detailTags">Tag</label>
-        <input class="input tag-input" id="detailTags" type="text" value="${escapeHtml((a.tags || []).join(', '))}" placeholder="pisahkan dengan koma" autocomplete="off">
+        <span class="tag-label">Tag</span>
+        <button type="button" class="tag-display" id="detailTagsDisplay" aria-label="Ubah tag aset">${tagDisplayHtml(a.tags)}</button>
+        <input class="input tag-input" id="detailTags" type="text" value="${escapeHtml((a.tags || []).join(', '))}" placeholder="pisahkan dengan koma" autocomplete="off" aria-label="Tag" hidden>
       </div>
     </div>
     ${a.notes ? `<p style="color:var(--muted);font-size:var(--fs-body);margin-bottom:12px;">${escapeHtml(a.notes)}</p>` : ''}
@@ -571,23 +593,68 @@ $('#attachForm').addEventListener('submit', (e) => {
 });
 $('#lPath').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); });
 
-/* detail tag editor: tags are comma separated */
-document.addEventListener('input', (e) => {
-  if (!e.target || e.target.id !== 'detailTags' || !detailId) return;
+/* detail tag editor: rounded chips stay idle until clicked, then edit and save on Enter or leaving */
+function startTagEdit() {
+  if (!detailId || tagEditing) return;
+  const input = $('#detailTags');
+  const display = $('#detailTagsDisplay');
   const a = data.assets.find(x => x.id === detailId);
-  if (!a) return;
-  a.tags = parseTags(e.target.value);
-  a.updatedAt = now();
-  save();
+  if (!input || !display || !a) return;
+  tagEditing = true;
+  input.value = (a.tags || []).join(', ');
+  display.hidden = true;
+  input.hidden = false;
+  input.focus();
+  input.select();
+}
+function finishTagEdit(commit, refocus) {
+  if (!tagEditing) return;
+  tagEditing = false;
+  const input = $('#detailTags');
+  const display = $('#detailTagsDisplay');
+  const a = detailId ? data.assets.find(x => x.id === detailId) : null;
+  if (input && document.activeElement === input) input.blur();
+  if (display && a) {
+    let changed = false;
+    if (commit && input) {
+      const next = parseTags(input.value);
+      const prev = a.tags || [];
+      changed = next.length !== prev.length || next.some((t, i) => t !== prev[i]);
+      if (changed) {
+        a.tags = next;
+        a.updatedAt = now();
+        save();
+      }
+    }
+    if (input) input.value = (a.tags || []).join(', ');
+    display.innerHTML = tagDisplayHtml(a.tags);
+    if (changed) refreshCurrent();
+  }
+  if (input) input.hidden = true;
+  if (display) {
+    display.hidden = false;
+    if (refocus) display.focus();
+  }
+}
+document.addEventListener('click', (e) => {
+  if (!detailId || tagEditing) return;
+  const field = e.target && e.target.closest ? e.target.closest('.tag-field') : null;
+  if (!field || e.target.id === 'detailTags') return;
+  startTagEdit();
 });
-document.addEventListener('change', (e) => {
-  if (!e.target || e.target.id !== 'detailTags') return;
-  refreshCurrent();
+document.addEventListener('focusout', (e) => {
+  if (e.target && e.target.id === 'detailTags' && tagEditing) finishTagEdit(true, false);
 });
 document.addEventListener('keydown', (e) => {
-  if (e.target && e.target.id === 'detailTags' && e.key === 'Enter') {
+  if (!e.target || e.target.id !== 'detailTags' || !tagEditing) return;
+  if (e.key === 'Enter') {
     e.preventDefault();
-    e.target.blur();
+    e.stopImmediatePropagation();
+    finishTagEdit(true, false);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    finishTagEdit(false, true);
   }
 });
 
@@ -884,7 +951,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- filters ---------- */
-['searchInput', 'tagFilter'].forEach(id => {
+['searchInput', 'tagFilter', 'storageFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (!el) return;
   el.addEventListener('input', renderAssets);
