@@ -146,8 +146,15 @@ a { color: inherit; text-decoration: none; }
 .kpis[role="tablist"]:not(.entities) .kpi[aria-selected="false"] .kpi-value { color: var(--text); font-weight: 400; }
 
 /* ---------- tables ---------- */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow: auto; resize: vertical; max-height: 70vh; min-height: 84px; }
+.table-wrap thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); }
 table { width: 100%; border-collapse: collapse; }
+.pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 12px; }
+.pager-info { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pager-btn { height: 32px; padding: 0 10px; border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; transition: background-color var(--t-hover) ease; }
+.pager-btn:hover { background: var(--raised); }
+.pager-btn:active:not(:disabled) { transform: translateY(1px); }
+.pager-btn:disabled { color: var(--faint); cursor: not-allowed; }
 th { height: 36px; padding: 0 12px; text-align: left; font-weight: 400; font-size: var(--fs-small); color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
 /* cells share one baseline, so a figure never sits 2px below the name beside it; the row height comes from padding */
 td { padding: calc((var(--row-height) - 20px) / 2) 12px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
@@ -339,7 +346,7 @@ th[data-sort] { cursor: pointer; }
   .panel { padding: 16px; }
 
   /* tables become stacked rows on narrow screens */
-  .table-wrap { overflow-x: visible; }
+  .table-wrap { overflow-x: visible; overflow: visible; resize: none; max-height: none; min-height: 0; }
   .table-wrap table { display: block; width: 100%; }
   .table-wrap thead { display: none; }
   .table-wrap tbody { display: block; }

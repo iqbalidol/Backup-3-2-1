@@ -444,8 +444,8 @@ function setSort(key) {
       if (ind) ind.textContent = '';
     }
   });
-  if (currentView === 'bookmarks') renderAssets();
-  else if (currentView === 'archive') renderArchive();
+  if (currentView === 'bookmarks') { pageState.bookmarks = 1; renderAssets(); }
+  else if (currentView === 'archive') { pageState.archive = 1; renderArchive(); }
 }
 document.addEventListener('click', (e) => {
   const th = e.target.closest('th[data-sort]');
@@ -455,11 +455,41 @@ document.addEventListener('click', (e) => {
   }
 });
 
+/* ---------- pagination ---------- */
+const PAGE_SIZE = 10;
+const pageState = { bookmarks: 1, storage: 1, archive: 1, trash: 1 };
+function pageSlice(view, rows) {
+  const total = rows.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  let page = Number(pageState[view]) || 1;
+  if (page > pages) page = pages;
+  if (page < 1) page = 1;
+  pageState[view] = page;
+  const start = (page - 1) * PAGE_SIZE;
+  return { rows: rows.slice(start, start + PAGE_SIZE), page, pages, total, start };
+}
+function renderPager(elId, view, m) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (m.pages <= 1) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const from = m.start + 1;
+  const to = Math.min(m.start + PAGE_SIZE, m.total);
+  el.innerHTML = `
+    <span class="pager-info">${from}–${to} dari ${m.total}</span>
+    <button class="pager-btn" data-action="page" data-view="${view}" data-page="${m.page - 1}" type="button" ${m.page <= 1 ? 'disabled' : ''} aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+    <span class="pager-info">${m.page} / ${m.pages}</span>
+    <button class="pager-btn" data-action="page" data-view="${view}" data-page="${m.page + 1}" type="button" ${m.page >= m.pages ? 'disabled' : ''} aria-label="Halaman berikutnya">Berikutnya ›</button>
+  `;
+}
+
 function renderAssets() {
   renderKpis();
   populateTagFilter();
   populateStorageFilter();
-  const rows = sortRows(getFilteredAssets());
+  const filtered = sortRows(getFilteredAssets());
+  const m = pageSlice('bookmarks', filtered);
+  const rows = m.rows;
   const tbody = $('#assetRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
@@ -485,8 +515,9 @@ function renderAssets() {
   const empty = $('#emptyAssets');
   empty.hidden = rows.length > 0;
   empty.textContent = activeCount === 0 ? 'Belum ada aset. Tambahkan yang pertama.' : 'Tidak ada aset yang cocok dengan pencarian atau filter.';
-  $('#resultCount').textContent = rows.length + ' aset';
+  $('#resultCount').textContent = filtered.length + ' aset';
   $('#activeMeta').textContent = activeCount + ' aktif';
+  renderPager('assetPager', 'bookmarks', m);
 }
 
 function populateTagFilter() {
@@ -510,7 +541,9 @@ function populateStorageFilter() {
 }
 
 function renderArchive() {
-  const rows = sortRows(data.assets.filter(a => a.archived));
+  const filtered = sortRows(data.assets.filter(a => a.archived));
+  const m = pageSlice('archive', filtered);
+  const rows = m.rows;
   const tbody = $('#archiveRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
@@ -529,7 +562,8 @@ function renderArchive() {
   }).join('');
   const empty = $('#emptyArchive');
   empty.hidden = rows.length > 0;
-  $('#archiveMeta').textContent = rows.length + ' terarsip';
+  $('#archiveMeta').textContent = filtered.length + ' terarsip';
+  renderPager('archivePager', 'archive', m);
 }
 
 /* ---------- trash view ---------- */
@@ -555,7 +589,9 @@ function restoreTrashEntry(e) {
   }
 }
 function renderTrash() {
-  const entries = [...data.trash].sort((a, b) => new Date(b.trashedAt || 0).getTime() - new Date(a.trashedAt || 0).getTime());
+  const all = [...data.trash].sort((a, b) => new Date(b.trashedAt || 0).getTime() - new Date(a.trashedAt || 0).getTime());
+  const m = pageSlice('trash', all);
+  const entries = m.rows;
   const tbody = $('#trashRows');
   tbody.innerHTML = entries.map(e => {
     const name = e.name || (e.kind === 'asset'
@@ -573,7 +609,8 @@ function renderTrash() {
   }).join('');
   const empty = $('#emptyTrash');
   empty.hidden = entries.length > 0;
-  $('#trashMeta').textContent = entries.length + ' item';
+  $('#trashMeta').textContent = all.length + ' item';
+  renderPager('trashPager', 'trash', m);
 }
 
 /* ---------- storage view ---------- */
@@ -599,7 +636,7 @@ function renderLocations() {
 
   const q = ($('#locSearch')?.value || '').trim().toLowerCase();
   const type = $('#locTypeFilter')?.value || '';
-  const rows = list.filter(s => {
+  const filtered = list.filter(s => {
     if (type && s.type !== type) return false;
     if (q) {
       const hay = [s.name, s.path, TYPE_LABEL[s.type], s.note].join(' ').toLowerCase();
@@ -607,6 +644,8 @@ function renderLocations() {
     }
     return true;
   });
+  const m = pageSlice('storage', filtered);
+  const rows = m.rows;
 
   const tbody = $('#locRows');
   tbody.innerHTML = rows.map(s => {
@@ -636,9 +675,10 @@ function renderLocations() {
   const empty = $('#emptyLocations');
   empty.hidden = rows.length > 0;
   empty.textContent = list.length === 0 ? 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.' : 'Tidak ada lokasi yang cocok dengan pencarian.';
-  $('#locResultCount').textContent = rows.length + ' lokasi';
+  $('#locResultCount').textContent = filtered.length + ' lokasi';
   const usedCount = list.filter(s => usageOf(s.id).length > 0).length;
   $('#locMeta').textContent = `${list.length} lokasi · ${usedCount} dipakai`;
+  renderPager('locPager', 'storage', m);
 }
 
 /* ---------- storage modal ---------- */
@@ -971,6 +1011,14 @@ document.addEventListener('click', (e) => {
     const a = data.assets.find(x => x.id === btn.dataset.id);
     if (a) { a.archived = false; a.updatedAt = now(); save(); refreshCurrent(); }
   }
+  if (action === 'page') {
+    const view = btn.dataset.view;
+    const p = Number(btn.dataset.page);
+    if (pageState[view] !== undefined && p >= 1) {
+      pageState[view] = p;
+      refreshCurrent();
+    }
+  }
   if (action === 'delete') {
     const a = data.assets.find(x => x.id === btn.dataset.id);
     if (a && confirm(`Hapus aset "${a.title}"? Item akan masuk tempat sampah.`)) {
@@ -1052,14 +1100,16 @@ document.addEventListener('keydown', (e) => {
 ['searchInput', 'tagFilter', 'storageFilter', 'copyFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (!el) return;
-  el.addEventListener('input', renderAssets);
-  el.addEventListener('change', renderAssets);
+  const run = () => { pageState.bookmarks = 1; renderAssets(); };
+  el.addEventListener('input', run);
+  el.addEventListener('change', run);
 });
 ['locSearch', 'locTypeFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (!el) return;
-  el.addEventListener('input', renderLocations);
-  el.addEventListener('change', renderLocations);
+  const run = () => { pageState.storage = 1; renderLocations(); };
+  el.addEventListener('input', run);
+  el.addEventListener('change', run);
 });
 
 /* ---------- backup 3-2-1 view ---------- */
