@@ -196,7 +196,7 @@ function normalizeState(obj, opts = {}) {
       copies,
     };
   });
-  const trash = (Array.isArray(st.trash) ? st.trash : []).filter(e => e && typeof e === 'object' && (e.kind === 'asset' || e.kind === 'storage')).map(e => ({ kind: e.kind, id: String(e.id || ''), trashedAt: e.trashedAt || t, name: String(e.name || '') }));
+  const trash = (Array.isArray(st.trash) ? st.trash : []).filter(e => e && typeof e === 'object' && (e.kind === 'asset' || e.kind === 'storage')).map(e => ({ kind: e.kind, id: String(e.id || ''), trashedAt: e.trashedAt || t, name: String(e.name || ''), payload: e.payload && typeof e.payload === 'object' ? e.payload : null }));
   return { version: 4, storage, assets, trash };
 }
 
@@ -464,7 +464,7 @@ function renderArchive() {
       <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
       <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
       <td class="n" data-label="Aksi">
-        <button class="action-btn" data-action="restore" data-id="${a.id}" type="button">Pulihkan</button>
+        <button class="action-btn" data-action="unarchive" data-id="${a.id}" type="button">Pulihkan</button>
         <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">Hapus</button>
       </td>
     </tr>
@@ -476,6 +476,27 @@ function renderArchive() {
 }
 
 /* ---------- trash view ---------- */
+function restoreTrashEntry(e) {
+  const entry = data.trash.find(x => x.id === e.id && x.kind === e.kind);
+  if (!entry) return;
+  if (e.kind === 'asset') {
+    if (!data.assets.some(a => a.id === e.id)) {
+      const payload = entry.payload || { id: e.id, title: entry.name || 'Tanpa judul', tags: [], notes: '', archived: false, createdAt: now(), updatedAt: now(), copies: [] };
+      payload.id = payload.id || e.id;
+      data.assets.push(payload);
+    }
+    data.trash = data.trash.filter(x => !(x.id === e.id && x.kind === 'asset'));
+    save(); refreshCurrent();
+  } else if (e.kind === 'storage') {
+    if (!getStorage(e.id)) {
+      const payload = entry.payload || { id: e.id, name: entry.name || 'Lokasi tanpa nama', type: 'other', path: '', note: '', createdAt: now(), updatedAt: now() };
+      payload.id = payload.id || e.id;
+      data.storage.push(payload);
+    }
+    data.trash = data.trash.filter(x => !(x.id === e.id && x.kind === 'storage'));
+    save(); refreshCurrent();
+  }
+}
 function renderTrash() {
   const entries = [...data.trash].sort((a, b) => new Date(b.trashedAt || 0).getTime() - new Date(a.trashedAt || 0).getTime());
   const tbody = $('#trashRows');
@@ -487,7 +508,10 @@ function renderTrash() {
     <tr>
       <td data-label="Nama">${escapeHtml(name)}</td>
       <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
-      <td class="n" data-label="Aksi"><button class="action-btn danger" data-action="permanent" data-id="${e.id}" type="button">Hapus permanen</button></td>
+      <td class="n" data-label="Aksi">
+        <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">Pulihkan</button>
+        <button class="action-btn danger" data-action="permanent" data-id="${e.id}" type="button">Hapus permanen</button>
+      </td>
     </tr>`;
   }).join('');
   const empty = $('#emptyTrash');
@@ -884,6 +908,9 @@ document.addEventListener('click', (e) => {
     if (a) { a.archived = true; a.updatedAt = now(); save(); refreshCurrent(); }
   }
   if (action === 'restore') {
+    restoreTrashEntry({ kind: btn.dataset.kind, id: btn.dataset.id });
+  }
+  if (action === 'unarchive') {
     const a = data.assets.find(x => x.id === btn.dataset.id);
     if (a) { a.archived = false; a.updatedAt = now(); save(); refreshCurrent(); }
   }
@@ -891,7 +918,7 @@ document.addEventListener('click', (e) => {
     const a = data.assets.find(x => x.id === btn.dataset.id);
     if (a && confirm(`Hapus aset "${a.title}"? Item akan masuk tempat sampah.`)) {
       data.assets = data.assets.filter(x => x.id !== a.id);
-      data.trash.push({ kind: 'asset', id: a.id, trashedAt: now(), name: a.title });
+      data.trash.push({ kind: 'asset', id: a.id, trashedAt: now(), name: a.title, payload: a });
       save();
       refreshCurrent();
     }
@@ -913,7 +940,7 @@ document.addEventListener('click', (e) => {
       ? `Hapus lokasi "${s.name}"? Lokasi akan dilepas dari ${used.length} aset dan masuk tempat sampah.`
       : `Hapus lokasi "${s.name}"? Item akan masuk tempat sampah.`;
     if (!confirm(msg)) return;
-    data.trash.push({ kind: 'storage', id: s.id, trashedAt: now(), name: s.name });
+    data.trash.push({ kind: 'storage', id: s.id, trashedAt: now(), name: s.name, payload: s });
     data.storage = data.storage.filter(x => x.id !== s.id);
     data.assets.forEach(a => {
       if ((a.copies || []).some(c => c.locationId === s.id)) {

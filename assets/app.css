@@ -316,9 +316,10 @@ th[data-sort] { cursor: pointer; }
   .app.sidebar-collapsed .switcher,
   .app.sidebar-collapsed .group-label,
   .app.sidebar-collapsed .nav-label { display: none; }
+  .app.sidebar-collapsed .mark { display: none; }
   .app.sidebar-collapsed .nav-item { justify-content: center; padding: 0 6px; }
   .app.sidebar-collapsed .sidebar-toggle { margin-left: 0; }
-  .app.sidebar-collapsed .brand { justify-content: center; }
+  .app.sidebar-collapsed .brand { justify-content: center; padding: 4px 0 12px; gap: 0; }
 }
 @media (max-width: 860px) {
   .sidebar-close { display: inline-flex; }
