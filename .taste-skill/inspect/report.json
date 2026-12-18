@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-18T17:31:24.462Z",
+ "at": "2026-12-18T17:38:18.900Z",
  "allow": [],
  "viewports": [
   {
@@ -9,7 +9,7 @@
    "load": "load",
    "screens": 1,
    "filled": [
-    0.6
+    0.7
    ],
    "motion": {
     "elements": 0,
@@ -331,8 +331,10 @@
      "scrims": 0,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 0,
-     "hairlineSamples": [],
+     "hairlines": 1,
+     "hairlineSamples": [
+      "aside#sidebar.sidebar 240px"
+     ],
      "outlinedBoxes": 2,
      "dashed": 0,
      "blurred": 0,
@@ -444,15 +446,15 @@
     },
     "tiles": 0,
     "panels": {
-     "count": 3,
+     "count": 4,
      "radii": [
       [
-       8,
+       0,
        2
       ],
       [
-       0,
-       1
+       8,
+       2
       ]
      ],
      "heavyBorders": 0,
@@ -827,9 +829,10 @@
      "scrims": 0,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 3,
+     "hairlines": 4,
      "hairlineSamples": [
-      "div.bottom 744px",
+      "aside#sidebar.sidebar 768px",
+      "div.bottom 743px",
       "div.kpi 367px",
       "div.kpi 367px"
      ],
@@ -1343,9 +1346,10 @@
      "scrims": 0,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 1,
+     "hairlines": 2,
      "hairlineSamples": [
-      "div.bottom 366px"
+      "aside#sidebar.sidebar 390px",
+      "div.bottom 365px"
      ],
      "outlinedBoxes": 2,
      "dashed": 0,

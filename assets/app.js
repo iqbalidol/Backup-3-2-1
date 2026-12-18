@@ -480,6 +480,10 @@ function renderLocations() {
   $('#locObject').textContent = list.filter(s => s.type === 'object').length;
   $('#locTape').textContent = list.filter(s => s.type === 'tape').length;
   $('#locOptical').textContent = list.filter(s => s.type === 'optical').length;
+  ['locCloud','locHdd','locSsd','locSdcard','locNas','locObject','locTape','locOptical'].forEach(id => {
+    const el = $(`#${id}`);
+    if (el) el.parentElement.hidden = el.textContent.trim() === '0';
+  });
 
   const q = ($('#locSearch')?.value || '').trim().toLowerCase();
   const type = $('#locTypeFilter')?.value || '';
