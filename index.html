@@ -54,18 +54,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linejoin="round"/></svg>
         <span class="nav-label">Pengaturan</span>
       </a>
+      <span class="group-label">Sampah</span>
+      <a class="nav-item" href="#/trash" data-view="trash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M10 11v6M14 11v6"/></svg>
+        <span class="nav-label">Tempat sampah</span>
+      </a>
     </nav>
-    <div class="bottom">
-      <button class="btn sidebar-action" id="exportBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="btn-label">Ekspor data</span>
-      </button>
-      <button class="btn sidebar-action" id="importBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="btn-label">Impor data</span>
-      </button>
-      <input type="file" id="importFile" accept="application/json" hidden>
-    </div>
   </aside>
 
   <main class="canvas">
@@ -107,6 +101,13 @@
         </select>
         <select class="input" id="storageFilter" aria-label="Filter penyimpanan" style="max-width:240px;">
           <option value="">Semua penyimpanan</option>
+        </select>
+        <select class="input" id="copyFilter" aria-label="Filter salinan" style="max-width:150px;">
+          <option value="">Semua salinan</option>
+          <option value="0">0 salinan</option>
+          <option value="1">1 salinan</option>
+          <option value="2">2 salinan</option>
+          <option value="3+">3 salinan dan lebih</option>
         </select>
         <div class="spacer"></div>
         <span class="stamp" id="resultCount"></span>
@@ -273,6 +274,36 @@
       </div>
     </section>
 
+    <!-- TRASH VIEW -->
+    <section class="view" id="view-trash" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Tempat sampah</h1>
+          <p class="sub">Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.</p>
+        </div>
+        <button class="btn danger" id="emptyTrashBtn" type="button">Hapus semua permanen</button>
+      </div>
+      <div class="panel">
+        <header>
+          <h2>Item terhapus</h2>
+          <span class="meta" id="trashMeta"></span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Dihapus pada</th>
+                <th class="n">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="trashRows"></tbody>
+          </table>
+        </div>
+        <div id="emptyTrash" class="empty" hidden>Belum ada item di tempat sampah.</div>
+      </div>
+    </section>
+
     <!-- SETTINGS VIEW -->
     <section class="view" id="view-settings" hidden>
       <div class="title-row">
@@ -290,14 +321,18 @@
                 <div style="font-weight:500;">Ekspor semua data</div>
                 <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Unduh salinan JSON (aset + lokasi penyimpanan).</div>
               </div>
-              <button class="btn" id="exportBtn2" type="button">Ekspor</button>
+              <button class="btn" id="exportBtn2" type="button">Ekspor
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
             <div class="row">
               <div style="flex:1;">
                 <div style="font-weight:500;">Impor data</div>
                 <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Ganti data dengan file JSON.</div>
               </div>
-              <button class="btn" id="importBtn2" type="button">Impor</button>
+              <button class="btn" id="importBtn2" type="button">Impor
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
             <div class="row">
               <div style="flex:1;">
@@ -305,6 +340,19 @@
                 <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Tindakan ini tidak dapat dibatalkan.</div>
               </div>
               <button class="btn" id="clearBtn" type="button" style="color:var(--negative);border-color:var(--negative);">Hapus</button>
+            </div>
+          </div>
+          <input type="file" id="importFile" accept="application/json" hidden>
+        </div>
+        <div class="panel">
+          <header><h2>Preferensi</h2></header>
+          <div class="rows">
+            <div class="row">
+              <div style="flex:1;">
+                <div style="font-weight:500;">Dark mode</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Aktifkan tampilan gelap untuk seluruh aplikasi.</div>
+              </div>
+              <input type="checkbox" id="darkModeToggle" class="switch" aria-label="Dark mode">
             </div>
           </div>
         </div>

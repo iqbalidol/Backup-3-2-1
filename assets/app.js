@@ -1,5 +1,6 @@
 /* Vault app logic - v4: storage keeps the general path, each asset copy keeps its specific path */
 const STORAGE_KEY = 'vault.v4';
+const TRASH_TTL = 30 * 24 * 60 * 60 * 1000;
 const LEGACY_V3_KEY = 'vault.v3';
 const LEGACY_V2_KEY = 'vault.v2';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -27,13 +28,14 @@ function now() { return new Date().toISOString(); }
 
 /* ---------- state ---------- */
 let data = load();
+purgeTrash();
 let editingId = null;
 let editingStorageId = null;
 let detailId = null;
 let tagEditing = false;
 let currentView = 'bookmarks';
 
-function emptyState() { return { version: 4, storage: [], assets: [] }; }
+function emptyState() { return { version: 4, storage: [], assets: [], trash: [] }; }
 
 function load() {
   try {
@@ -57,6 +59,12 @@ function load() {
   return seed;
 }
 function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function purgeTrash() {
+  if (!Array.isArray(data.trash)) return;
+  const before = data.trash.length;
+  data.trash = data.trash.filter(e => Date.now() - new Date(e.trashedAt || 0).getTime() < TRASH_TTL);
+  if (data.trash.length !== before) save();
+}
 
 function generalPath(type, path) {
   const p = String(path || '').trim();
@@ -95,7 +103,7 @@ function seedData() {
     asset('Koleksi musik', ['musik', 'media'], '', false, [['s_samsung980', 'primary', 'D:\\Media\\Music'], ['s_dropbox', 'offsite', 'https://www.dropbox.com/home/Music']]),
     asset('Backup lama 2022', ['lama'], 'Akan dihapus.', true, [['s_seagate', 'primary', 'G:\\Old\\2022']]),
   ];
-  return { version: 4, storage, assets };
+  return { version: 4, storage, assets, trash: [] };
 }
 
 function migrateV2(arr) {
@@ -135,7 +143,7 @@ function migrateV2(arr) {
       copies,
     });
   }
-  return { version: 4, storage, assets };
+  return { version: 4, storage, assets, trash: [] };
 }
 
 function normalizeState(obj, opts = {}) {
@@ -188,7 +196,8 @@ function normalizeState(obj, opts = {}) {
       copies,
     };
   });
-  return { version: 4, storage, assets };
+  const trash = (Array.isArray(st.trash) ? st.trash : []).filter(e => e && typeof e === 'object' && (e.kind === 'asset' || e.kind === 'storage')).map(e => ({ kind: e.kind, id: String(e.id || ''), trashedAt: e.trashedAt || t, name: String(e.name || '') }));
+  return { version: 4, storage, assets, trash };
 }
 
 function migrateV3(obj) {
@@ -286,11 +295,12 @@ function setView(view) {
   else if (view === 'storage') renderLocations();
   else if (view === 'archive') renderArchive();
   else if (view === 'backup') renderBackup();
+  else if (view === 'trash') renderTrash();
   $('#sidebar').classList.remove('open');
 }
 function route() {
   const hash = location.hash.replace(/^#\/?/, '') || 'bookmarks';
-  const view = ['bookmarks', 'storage', 'backup', 'archive', 'settings'].includes(hash) ? hash : 'bookmarks';
+  const view = ['bookmarks', 'storage', 'backup', 'archive', 'settings', 'trash'].includes(hash) ? hash : 'bookmarks';
   setView(view);
 }
 window.addEventListener('hashchange', route);
@@ -300,6 +310,7 @@ function refreshCurrent() {
   else if (currentView === 'storage') renderLocations();
   else if (currentView === 'archive') renderArchive();
   else if (currentView === 'backup') renderBackup();
+  else if (currentView === 'trash') renderTrash();
 }
 
 /* ---------- assets view ---------- */
@@ -462,6 +473,26 @@ function renderArchive() {
   const empty = $('#emptyArchive');
   empty.hidden = rows.length > 0;
   $('#archiveMeta').textContent = rows.length + ' terarsip';
+}
+
+/* ---------- trash view ---------- */
+function renderTrash() {
+  const entries = [...data.trash].sort((a, b) => new Date(b.trashedAt || 0).getTime() - new Date(a.trashedAt || 0).getTime());
+  const tbody = $('#trashRows');
+  tbody.innerHTML = entries.map(e => {
+    const name = e.name || (e.kind === 'asset'
+      ? (data.assets.find(a => a.id === e.id)?.title || '(aset yang sudah dihapus)')
+      : (getStorage(e.id)?.name || '(lokasi yang sudah dihapus)'));
+    return `
+    <tr>
+      <td data-label="Nama">${escapeHtml(name)}</td>
+      <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
+      <td class="n" data-label="Aksi"><button class="action-btn danger" data-action="permanent" data-id="${e.id}" type="button">Hapus permanen</button></td>
+    </tr>`;
+  }).join('');
+  const empty = $('#emptyTrash');
+  empty.hidden = entries.length > 0;
+  $('#trashMeta').textContent = entries.length + ' item';
 }
 
 /* ---------- storage view ---------- */
@@ -858,11 +889,18 @@ document.addEventListener('click', (e) => {
   }
   if (action === 'delete') {
     const a = data.assets.find(x => x.id === btn.dataset.id);
-    if (a && confirm(`Hapus aset "${a.title}"? Lokasi penyimpanannya tidak ikut terhapus.`)) {
+    if (a && confirm(`Hapus aset "${a.title}"? Item akan masuk tempat sampah.`)) {
       data.assets = data.assets.filter(x => x.id !== a.id);
+      data.trash.push({ kind: 'asset', id: a.id, trashedAt: now(), name: a.title });
       save();
       refreshCurrent();
     }
+  }
+  if (action === 'permanent') {
+    if (!confirm('Hapus semua item di tempat sampah? Ini tidak dapat dibatalkan.')) return;
+    data.trash = [];
+    save();
+    refreshCurrent();
   }
   if (action === 'editstorage') {
     openStorageModal(btn.dataset.id);
@@ -872,9 +910,10 @@ document.addEventListener('click', (e) => {
     if (!s) return;
     const used = usageOf(s.id);
     const msg = used.length
-      ? `Hapus lokasi "${s.name}"? Lokasi akan dilepas dari ${used.length} aset. Asetnya tetap ada.`
-      : `Hapus lokasi "${s.name}"?`;
+      ? `Hapus lokasi "${s.name}"? Lokasi akan dilepas dari ${used.length} aset dan masuk tempat sampah.`
+      : `Hapus lokasi "${s.name}"? Item akan masuk tempat sampah.`;
     if (!confirm(msg)) return;
+    data.trash.push({ kind: 'storage', id: s.id, trashedAt: now(), name: s.name });
     data.storage = data.storage.filter(x => x.id !== s.id);
     data.assets.forEach(a => {
       if ((a.copies || []).some(c => c.locationId === s.id)) {
@@ -924,7 +963,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- filters ---------- */
-['searchInput', 'tagFilter', 'storageFilter'].forEach(id => {
+['searchInput', 'tagFilter', 'storageFilter', 'copyFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (!el) return;
   el.addEventListener('input', renderAssets);
@@ -997,9 +1036,7 @@ function parseImport(parsed) {
   }
   throw new Error('format');
 }
-$('#exportBtn').addEventListener('click', doExport);
 $('#exportBtn2').addEventListener('click', doExport);
-$('#importBtn').addEventListener('click', () => $('#importFile').click());
 $('#importBtn2').addEventListener('click', () => $('#importFile').click());
 $('#importFile').addEventListener('change', (e) => {
   const file = e.target.files[0];
@@ -1021,6 +1058,13 @@ $('#importFile').addEventListener('change', (e) => {
 $('#clearBtn').addEventListener('click', () => {
   if (confirm('Hapus semua data? Tindakan ini tidak dapat dibatalkan.')) {
     data = emptyState();
+    save();
+    refreshCurrent();
+  }
+});
+$('#emptyTrashBtn').addEventListener('click', () => {
+  if (confirm('Hapus semua item di tempat sampah? Tindakan ini tidak dapat dibatalkan.')) {
+    data.trash = [];
     save();
     refreshCurrent();
   }
@@ -1052,6 +1096,21 @@ if (sidebarToggle) sidebarToggle.addEventListener('click', () => {
 $('#menuToggle').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
 const sidebarClose = $('#sidebarClose');
 if (sidebarClose) sidebarClose.addEventListener('click', () => $('#sidebar').classList.remove('open'));
+
+/* ---------- dark mode ---------- */
+let darkMode = false;
+try { darkMode = localStorage.getItem('vault.theme') === 'dark'; } catch (e) {}
+function applyTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+}
+applyTheme(darkMode);
+const darkModeToggle = $('#darkModeToggle');
+if (darkModeToggle) darkModeToggle.checked = darkMode;
+if (darkModeToggle) darkModeToggle.addEventListener('change', () => {
+  darkMode = darkModeToggle.checked;
+  try { localStorage.setItem('vault.theme', darkMode ? 'dark' : 'light'); } catch (e) {}
+  applyTheme(darkMode);
+});
 
 /* ---------- init ---------- */
 route();

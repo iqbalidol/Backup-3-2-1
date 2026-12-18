@@ -1,6 +1,6 @@
 {
- "url": "index.html",
- "at": "2026-12-18T17:38:18.900Z",
+ "url": "http://localhost:4173/",
+ "at": "2026-12-18T18:19:40.749Z",
  "allow": [],
  "viewports": [
   {
@@ -27,12 +27,12 @@
     "page": {
      "height": 900,
      "screens": 1,
-     "words": 189,
+     "words": 200,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 8,
-     "sections": 5,
+     "svg": 9,
+     "sections": 6,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
@@ -209,7 +209,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.27,
+     "centerShare": 0.24,
      "smallText": 7
     },
     "eyebrows": [
@@ -277,11 +277,11 @@
      "textColors": [
       {
        "color": "#6b6b6b",
-       "share": 0.72
+       "share": 0.75
       },
       {
        "color": "#0a0a0a",
-       "share": 0.2
+       "share": 0.17
       },
       {
        "color": "#92400e",
@@ -297,29 +297,27 @@
       }
      ],
      "button": {
-      "bg": "#ffffff",
+      "bg": "#eeeeee",
       "hsl": {
        "h": 0,
        "s": 0,
-       "l": 1
+       "l": 0.93
       },
       "fg": "#0a0a0a"
      },
      "lowContrast": []
     },
     "buttons": {
-     "count": 4,
-     "inHero": 4,
-     "radius": 6,
-     "height": 36,
+     "count": 2,
+     "inHero": 2,
+     "radius": 8,
+     "height": 34,
      "withShadow": 0,
      "withGradient": 0,
      "mono": 0,
      "upper": 0,
      "heroLabels": [
       "Aset",
-      "Ekspor data",
-      "Impor data",
       "+ Tambah aset"
      ]
     },
@@ -394,11 +392,11 @@
     "stage": false,
     "explains": false,
     "slivers": [],
-    "voidShare": 0.18,
+    "voidShare": 0.22,
     "voidBox": {
-     "x": 240,
+     "x": 0,
      "y": 660,
-     "w": 960,
+     "w": 1200,
      "h": 240
     }
    },
@@ -412,7 +410,7 @@
     "sidebar": {
      "w": 240,
      "tag": "aside",
-     "links": 9,
+     "links": 8,
      "share": 0.17
     },
     "topbar": null,
@@ -446,15 +444,15 @@
     },
     "tiles": 0,
     "panels": {
-     "count": 4,
+     "count": 3,
      "radii": [
-      [
-       0,
-       2
-      ],
       [
        8,
        2
+      ],
+      [
+       0,
+       1
       ]
      ],
      "heavyBorders": 0,
@@ -508,9 +506,10 @@
    "width": 768,
    "height": 1024,
    "load": "load",
-   "screens": 1,
+   "screens": 2,
    "filled": [
-    0.79
+    0.85,
+    0.81
    ],
    "motion": {
     "elements": 0,
@@ -526,14 +525,14 @@
      "h": 1024
     },
     "page": {
-     "height": 1024,
+     "height": 1040,
      "screens": 1,
-     "words": 191,
+     "words": 202,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 8,
-     "sections": 5,
+     "svg": 9,
+     "sections": 6,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
@@ -710,7 +709,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.27,
+     "centerShare": 0.25,
      "smallText": 7
     },
     "eyebrows": [
@@ -778,11 +777,11 @@
      "textColors": [
       {
        "color": "#6b6b6b",
-       "share": 0.72
+       "share": 0.74
       },
       {
        "color": "#0a0a0a",
-       "share": 0.21
+       "share": 0.18
       },
       {
        "color": "#92400e",
@@ -829,10 +828,9 @@
      "scrims": 0,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 4,
+     "hairlines": 3,
      "hairlineSamples": [
       "aside#sidebar.sidebar 768px",
-      "div.bottom 743px",
       "div.kpi 367px",
       "div.kpi 367px"
      ],
@@ -864,7 +862,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 1024,
+    "pageH": 1040,
     "margins": {
      "left": 16,
      "right": 29
@@ -892,7 +890,7 @@
      {
       "sel": "div.panel",
       "tag": "div",
-      "top": 391,
+      "top": 437,
       "height": 587,
       "words": 94,
       "media": 0,
@@ -973,21 +971,21 @@
     },
     "charts": 0,
     "layout": {
-     "panels": 3,
-     "firstScreen": 3,
+     "panels": 2,
+     "firstScreen": 2,
      "ragged": [],
      "voids": []
     },
     "tiles": 0,
     "panels": {
-     "count": 5,
+     "count": 4,
      "radii": [
       [
-       0,
-       3
+       8,
+       2
       ],
       [
-       8,
+       0,
        2
       ]
      ],
@@ -1044,7 +1042,7 @@
    "load": "load",
    "screens": 2,
    "filled": [
-    0.73,
+    0.69,
     0.87
    ],
    "motion": {
@@ -1061,14 +1059,14 @@
      "h": 844
     },
     "page": {
-     "height": 1515,
+     "height": 1561,
      "screens": 1.8,
-     "words": 195,
+     "words": 206,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 8,
-     "sections": 5,
+     "svg": 9,
+     "sections": 6,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
@@ -1265,7 +1263,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.29,
+     "centerShare": 0.26,
      "smallText": 7
     },
     "eyebrows": [],
@@ -1292,11 +1290,11 @@
      "textColors": [
       {
        "color": "#6b6b6b",
-       "share": 0.7
+       "share": 0.73
       },
       {
        "color": "#0a0a0a",
-       "share": 0.22
+       "share": 0.19
       },
       {
        "color": "#92400e",
@@ -1312,29 +1310,27 @@
       }
      ],
      "button": {
-      "bg": "#ffffff",
+      "bg": "#eeeeee",
       "hsl": {
        "h": 0,
        "s": 0,
-       "l": 1
+       "l": 0.93
       },
       "fg": "#0a0a0a"
      },
      "lowContrast": []
     },
     "buttons": {
-     "count": 4,
-     "inHero": 4,
-     "radius": 6,
-     "height": 36,
+     "count": 2,
+     "inHero": 2,
+     "radius": 8,
+     "height": 34,
      "withShadow": 0,
      "withGradient": 0,
      "mono": 0,
      "upper": 0,
      "heroLabels": [
       "Aset",
-      "Ekspor data",
-      "Impor data",
       "+ Tambah aset"
      ]
     },
@@ -1346,10 +1342,9 @@
      "scrims": 0,
      "gradientSamples": [],
      "gradientText": 0,
-     "hairlines": 2,
+     "hairlines": 1,
      "hairlineSamples": [
-      "aside#sidebar.sidebar 390px",
-      "div.bottom 365px"
+      "aside#sidebar.sidebar 390px"
      ],
      "outlinedBoxes": 2,
      "dashed": 0,
@@ -1365,7 +1360,7 @@
        "count": 4,
        "iconTopped": false,
        "rounded": false,
-       "top": 698
+       "top": 744
       }
      ]
     },
@@ -1386,7 +1381,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 1515,
+    "pageH": 1561,
     "margins": {
      "left": 16,
      "right": 31
@@ -1412,9 +1407,28 @@
       "pinned": false
      },
      {
+      "sel": "div.filters",
+      "tag": "div",
+      "top": 359,
+      "height": 130,
+      "words": 2,
+      "media": 0,
+      "middle": 2,
+      "heading": null,
+      "left": 16,
+      "right": 16,
+      "textLeft": 340,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
       "sel": "div.panel",
       "tag": "div",
-      "top": 455,
+      "top": 501,
       "height": 1036,
       "words": 88,
       "media": 0,
@@ -1495,18 +1509,18 @@
     },
     "charts": 0,
     "layout": {
-     "panels": 3,
-     "firstScreen": 3,
+     "panels": 2,
+     "firstScreen": 2,
      "ragged": [],
      "voids": []
     },
     "tiles": 0,
     "panels": {
-     "count": 9,
+     "count": 8,
      "radii": [
       [
        0,
-       7
+       6
       ],
       [
        8,

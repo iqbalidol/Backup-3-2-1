@@ -89,9 +89,6 @@ a { color: inherit; text-decoration: none; }
 .nav-item svg { width: 16px; height: 16px; flex: none; stroke-width: 1.5; }
 .nav-item:hover { background: var(--raised); color: var(--text); }
 .nav-item[aria-current="page"] { background: var(--active); color: var(--text); }
-.sidebar .bottom { margin-top: auto; display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--rule); }
-.sidebar-action { width: 100%; justify-content: flex-start; padding: 0 10px; }
-.sidebar-action svg { width: 16px; height: 16px; flex: none; stroke-width: 1.5; }
 .canvas { min-width: 0; padding: var(--pad); }
 
 /* ---------- title block and filters ---------- */
@@ -231,11 +228,10 @@ td .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
 .mark { width: 22px; height: 22px; border-radius: 6px; background: var(--primary); position: relative; }
 .mark::after { content: ""; position: absolute; inset: 6px; border: 2px solid var(--primary-ink); border-radius: 2px; }
 .brand-name { font-size: var(--fs-section); font-weight: 700; letter-spacing: -0.02em; }
-.sidebar-toggle { margin-left: auto; padding: 0; width: 30px; height: 30px; color: var(--muted); flex: none; }
+.sidebar-toggle { margin-left: auto; padding: 0; width: 30px; height: 30px; color: var(--muted); flex: none; display: inline-flex; align-items: center; justify-content: center; }
 .sidebar-toggle:hover { color: var(--text); }
 .sidebar-toggle svg { width: 16px; height: 16px; flex: none; stroke-width: 1.5; }
 .nav-label { white-space: nowrap; }
-.btn-label { white-space: nowrap; }
 .sort-ind { display: inline-block; min-width: 14px; color: var(--muted); font-size: var(--fs-small); }
 .switcher { padding: 8px; margin-bottom: 4px; border-radius: 8px; background: var(--raised); }
 .switcher-scope { display: block; font-size: var(--fs-small); color: var(--faint); }
@@ -319,10 +315,8 @@ th[data-sort] { cursor: pointer; }
   .app.sidebar-collapsed .brand-name,
   .app.sidebar-collapsed .switcher,
   .app.sidebar-collapsed .group-label,
-  .app.sidebar-collapsed .nav-label,
-  .app.sidebar-collapsed .btn-label { display: none; }
-  .app.sidebar-collapsed .nav-item,
-  .app.sidebar-collapsed .sidebar-action { justify-content: center; padding: 0 6px; }
+  .app.sidebar-collapsed .nav-label { display: none; }
+  .app.sidebar-collapsed .nav-item { justify-content: center; padding: 0 6px; }
   .app.sidebar-collapsed .sidebar-toggle { margin-left: 0; }
   .app.sidebar-collapsed .brand { justify-content: center; }
 }
