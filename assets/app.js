@@ -1245,12 +1245,29 @@ document.addEventListener('keydown', (e) => {
 function renderBackup() {
   const incomplete = data.assets.filter(a => !a.archived && !compliance(a).ok);
   const list = $('#backupList');
+  const summary = $('#backupSummary');
+  if (!summary) return;
   if (incomplete.length === 0) {
     list.innerHTML = '';
     $('#emptyBackup').hidden = false;
+    summary.hidden = true;
+    summary.innerHTML = '';
     return;
   }
   $('#emptyBackup').hidden = true;
+
+  // summary counts
+  const noCopies = incomplete.filter(a => compliance(a).n === 0).length;
+  const partial2 = incomplete.filter(a => compliance(a).n === 2).length;
+  const rest = incomplete.filter(a => compliance(a).n === 1).length;
+  summary.hidden = false;
+  summary.innerHTML = `
+    <div class="backup-summary-item" data-k="0"><span class="sum-n">${noCopies}</span><span class="sum-l">tanpa salinan</span></div>
+    <div class="backup-summary-item" data-k="1"><span class="sum-n">${rest}</span><span class="sum-l">1 salinan</span></div>
+    <div class="backup-summary-item" data-k="2"><span class="sum-n">${partial2}</span><span class="sum-l">2 salinan</span></div>
+    <span class="sum-total">${incomplete.length} aset belum lengkap</span>
+  `;
+
   list.innerHTML = incomplete.map(a => {
     const c = compliance(a);
     const st = copyStatus(c.n);
