@@ -106,6 +106,57 @@ function seedData() {
   return { version: 4, storage, assets, trash: [] };
 }
 
+function demoData() {
+  const t = now();
+  const storage = [
+    { id: 's_gdrive', name: 'Google Drive', type: 'cloud', path: 'https://drive.google.com', note: 'Folder foto keluarga.', createdAt: t, updatedAt: t },
+    { id: 's_t7', name: 'Samsung T7 1TB', type: 'ssd', path: 'D:\\Backup', note: 'SSD eksternal di meja kerja.', createdAt: t, updatedAt: t },
+    { id: 's_onedrive', name: 'OneDrive', type: 'cloud', path: 'https://onedrive.live.com', note: 'Sinkron otomatis dari laptop.', createdAt: t, updatedAt: t },
+    { id: 's_wd_docs', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\', note: 'HDD internal.', createdAt: t, updatedAt: t },
+    { id: 's_gdrive_kerja', name: 'Google Drive Kerja', type: 'cloud', path: 'https://drive.google.com', note: 'Akun kantor.', createdAt: t, updatedAt: t },
+    { id: 's_crucial', name: 'Crucial MX500', type: 'ssd', path: 'F:\\Projects', note: '', createdAt: t, updatedAt: t },
+    { id: 's_wd_iso', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\ISO', note: 'Image installer.', createdAt: t, updatedAt: t },
+    { id: 's_samsung980', name: 'Samsung 980', type: 'ssd', path: 'D:\\Media', note: '', createdAt: t, updatedAt: t },
+    { id: 's_dropbox', name: 'Dropbox', type: 'cloud', path: 'https://www.dropbox.com', note: '', createdAt: t, updatedAt: t },
+    { id: 's_nas', name: 'NAS Rumah', type: 'nas', path: '\\\\nas\\backup', note: 'Rumah, 4TB.', createdAt: t, updatedAt: t },
+  ];
+  const cats = [
+    ['Foto', 'foto'], ['Video', 'video'], ['Dokumen', 'dokumen'], ['Proyek', 'proyek'], ['Musik', 'musik'],
+    ['Arsip', 'arsip'], ['Cadangan', 'cadangan'], ['Desain', 'desain'], ['Riset', 'riset'], ['Presentasi', 'presentasi'],
+  ];
+  const topics = ['Bali 2024', 'Kantor', 'Keluarga', 'Skripsi', 'Website', 'Liburan', 'Pajak', 'Podcast', 'Pribadi', 'Arsip 2023'];
+  const notesPool = ['', 'Sinkron mingguan.', 'Perlu dicek ulang.', 'Versi final.', '', 'Salinan offsite di cloud.'];
+  const counts = [3, 2, 0, 1, 4, 2, 3, 1, 0, 2, 3, 1, 2, 4, 0, 3, 2, 1, 3, 2];
+  const assets = [];
+  for (let i = 0; i < 50; i++) {
+    const [cat, tag] = cats[i % cats.length];
+    const topic = topics[i % topics.length];
+    const n = counts[i % counts.length];
+    const archived = i % 13 === 5;
+    const copies = [];
+    for (let k = 0; k < n; k++) {
+      const s = storage[(i + k * 3) % storage.length];
+      const role = k === 0 ? 'primary' : k === 2 ? 'offsite' : 'secondary';
+      const base = s.path.replace(/[\\/]+$/, '');
+      const path = s.type === 'cloud'
+        ? `${base}/${tag}/${i + 1}`
+        : `${base}\\${cat}\\${topic.replace(/\s+/g, '-')}\\${i + 1}`;
+      copies.push({ locationId: s.id, role, path });
+    }
+    assets.push({
+      id: uid(),
+      title: `${cat} ${topic} ${i + 1}`,
+      tags: [tag].concat(i % 3 === 0 ? ['penting'] : []).concat(i % 5 === 0 ? ['2024'] : []),
+      notes: notesPool[i % notesPool.length],
+      archived,
+      createdAt: t,
+      updatedAt: t,
+      copies,
+    });
+  }
+  return { version: 4, storage, assets, trash: [] };
+}
+
 function migrateV2(arr) {
   const t = now();
   const storage = [];
@@ -328,10 +379,16 @@ function getFilteredAssets() {
   const q = ($('#searchInput')?.value || '').trim().toLowerCase();
   const tag = ($('#tagFilter')?.value || '');
   const storageId = ($('#storageFilter')?.value || '');
+  const copySel = ($('#copyFilter')?.value || '');
   return data.assets.filter(a => {
     if (a.archived) return false;
     if (tag && !(a.tags || []).includes(tag)) return false;
     if (storageId && !assetCopies(a).some(r => r.locationId === storageId)) return false;
+    if (copySel) {
+      const n = assetCopies(a).length;
+      if (copySel === '3+') { if (n < 3) return false; }
+      else if (n !== Number(copySel)) return false;
+    }
     if (q) {
       const locs = assetCopies(a).map(r => `${r.storage.name} ${r.storage.path} ${r.path} ${TYPE_LABEL[r.storage.type]} ${r.storage.note}`);
       const hay = [a.title, (a.tags || []).join(' '), a.notes, locs.join(' ')].join(' ').toLowerCase();
@@ -1087,6 +1144,14 @@ $('#clearBtn').addEventListener('click', () => {
     data = emptyState();
     save();
     refreshCurrent();
+  }
+});
+$('#seedDemoBtn').addEventListener('click', () => {
+  if (confirm('Muat 50 data contoh? Data saat ini akan diganti.')) {
+    data = demoData();
+    save();
+    refreshCurrent();
+    if (location.hash !== '#/bookmarks') location.hash = '#/bookmarks';
   }
 });
 $('#emptyTrashBtn').addEventListener('click', () => {
