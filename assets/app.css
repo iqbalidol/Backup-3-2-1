@@ -231,6 +231,12 @@ td .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
 .mark { width: 22px; height: 22px; border-radius: 6px; background: var(--primary); position: relative; }
 .mark::after { content: ""; position: absolute; inset: 6px; border: 2px solid var(--primary-ink); border-radius: 2px; }
 .brand-name { font-size: var(--fs-section); font-weight: 700; letter-spacing: -0.02em; }
+.sidebar-toggle { margin-left: auto; padding: 0; width: 30px; height: 30px; color: var(--muted); flex: none; }
+.sidebar-toggle:hover { color: var(--text); }
+.sidebar-toggle svg { width: 16px; height: 16px; flex: none; stroke-width: 1.5; }
+.nav-label { white-space: nowrap; }
+.btn-label { white-space: nowrap; }
+.sort-ind { display: inline-block; min-width: 14px; color: var(--muted); font-size: var(--fs-small); }
 .switcher { padding: 8px; margin-bottom: 4px; border-radius: 8px; background: var(--raised); }
 .switcher-scope { display: block; font-size: var(--fs-small); color: var(--faint); }
 .switcher-name { font-size: var(--fs-body); font-weight: 500; }
@@ -305,8 +311,23 @@ td .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
 .type-ic { display: inline-flex; width: 16px; height: 16px; color: var(--muted); flex: none; }
 .type-ic svg { width: 16px; height: 16px; stroke-width: 1.5; }
 .sidebar-close { display: none; margin-left: auto; }
+th[data-sort] { cursor: pointer; }
+@media (min-width: 861px) {
+  .app.sidebar-collapsed { grid-template-columns: 72px minmax(0, 1fr); }
+  .app.sidebar-collapsed .sidebar { padding: 16px 8px; }
+  .app.sidebar-collapsed .brand-name,
+  .app.sidebar-collapsed .switcher,
+  .app.sidebar-collapsed .group-label,
+  .app.sidebar-collapsed .nav-label,
+  .app.sidebar-collapsed .btn-label { display: none; }
+  .app.sidebar-collapsed .nav-item,
+  .app.sidebar-collapsed .sidebar-action { justify-content: center; padding: 0 6px; }
+  .app.sidebar-collapsed .sidebar-toggle { margin-left: 0; }
+  .app.sidebar-collapsed .brand { justify-content: center; }
+}
 @media (max-width: 860px) {
   .sidebar-close { display: inline-flex; }
+  .sidebar-toggle { display: none; }
   .modal { width: 100%; }
 }
 @media (max-width: 900px) and (min-width: 721px) {

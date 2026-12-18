@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-18T16:47:49.014Z",
+ "at": "2026-12-18T17:17:29.276Z",
  "allow": [],
  "viewports": [
   {
@@ -9,7 +9,7 @@
    "load": "load",
    "screens": 1,
    "filled": [
-    0.57
+    0.6
    ],
    "motion": {
     "elements": 0,
@@ -27,11 +27,11 @@
     "page": {
      "height": 900,
      "screens": 1,
-     "words": 185,
+     "words": 189,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 7,
+     "svg": 8,
      "sections": 5,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -208,8 +208,8 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0.01,
-     "centerShare": 0.28,
+     "upperShare": 0,
+     "centerShare": 0.27,
      "smallText": 7
     },
     "eyebrows": [
@@ -277,11 +277,11 @@
      "textColors": [
       {
        "color": "#6b6b6b",
-       "share": 0.71
+       "share": 0.72
       },
       {
        "color": "#0a0a0a",
-       "share": 0.21
+       "share": 0.2
       },
       {
        "color": "#92400e",
@@ -346,7 +346,7 @@
     },
     "heroMedia": [],
     "nav": {
-     "links": 1,
+     "links": 0,
      "fixed": true,
      "height": 900,
      "floatingPill": false,
@@ -410,7 +410,7 @@
     "sidebar": {
      "w": 240,
      "tag": "aside",
-     "links": 8,
+     "links": 9,
      "share": 0.17
     },
     "topbar": null,
@@ -481,7 +481,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.25,
+     "under13": 0.27,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -526,11 +526,11 @@
     "page": {
      "height": 1024,
      "screens": 1,
-     "words": 187,
+     "words": 191,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 7,
+     "svg": 8,
      "sections": 5,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -707,8 +707,8 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0.01,
-     "centerShare": 0.29,
+     "upperShare": 0,
+     "centerShare": 0.27,
      "smallText": 7
     },
     "eyebrows": [
@@ -776,11 +776,11 @@
      "textColors": [
       {
        "color": "#6b6b6b",
-       "share": 0.7
+       "share": 0.72
       },
       {
        "color": "#0a0a0a",
-       "share": 0.22
+       "share": 0.21
       },
       {
        "color": "#92400e",
@@ -890,10 +890,10 @@
       "sel": "div.panel",
       "tag": "div",
       "top": 391,
-      "height": 540,
-      "words": 86,
+      "height": 587,
+      "words": 94,
       "media": 0,
-      "middle": 85,
+      "middle": 51,
       "heading": {
        "text": "Aset aktif",
        "size": 16,
@@ -1014,7 +1014,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.25,
+     "under13": 0.27,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1042,7 +1042,7 @@
    "screens": 2,
    "filled": [
     0.73,
-    0.86
+    0.87
    ],
    "motion": {
     "elements": 0,
@@ -1058,13 +1058,13 @@
      "h": 844
     },
     "page": {
-     "height": 1485,
+     "height": 1515,
      "screens": 1.8,
-     "words": 186,
+     "words": 195,
      "img": 0,
      "video": 0,
      "canvas": 0,
-     "svg": 7,
+     "svg": 8,
      "sections": 5,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -1261,9 +1261,9 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0.01,
-     "centerShare": 0.31,
-     "smallText": 6
+     "upperShare": 0,
+     "centerShare": 0.29,
+     "smallText": 7
     },
     "eyebrows": [],
     "numbered": [],
@@ -1289,19 +1289,19 @@
      "textColors": [
       {
        "color": "#6b6b6b",
-       "share": 0.68
+       "share": 0.7
       },
       {
        "color": "#0a0a0a",
-       "share": 0.24
+       "share": 0.22
       },
       {
        "color": "#92400e",
-       "share": 0.03
+       "share": 0.02
       },
       {
        "color": "#831c1e",
-       "share": 0.03
+       "share": 0.02
       },
       {
        "color": "#ffffff",
@@ -1361,7 +1361,7 @@
        "count": 4,
        "iconTopped": false,
        "rounded": false,
-       "top": 692
+       "top": 698
       }
      ]
     },
@@ -1382,10 +1382,10 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 1485,
+    "pageH": 1515,
     "margins": {
      "left": 16,
-     "right": 16
+     "right": 31
     },
     "sections": [
      {
@@ -1411,19 +1411,19 @@
       "sel": "div.panel",
       "tag": "div",
       "top": 455,
-      "height": 1006,
-      "words": 79,
+      "height": 1036,
+      "words": 88,
       "media": 0,
-      "middle": 3,
+      "middle": 0,
       "heading": {
        "text": "Aset aktif",
        "size": 16,
        "tag": "h2"
       },
       "left": 33,
-      "right": 33,
+      "right": 31,
       "textLeft": 33,
-      "textRight": 33,
+      "textRight": 31,
       "fullBleed": false,
       "footer": true,
       "hero": false,
@@ -1530,12 +1530,12 @@
     },
     "rows": {
      "count": 5,
-     "median": 196
+     "median": 202
     },
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.25,
+     "under13": 0.27,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [

@@ -23,6 +23,9 @@
       <span class="mark" aria-hidden="true"></span>
       <span class="brand-name">Vault</span>
       <button class="btn ghost sidebar-close" id="sidebarClose" type="button">Tutup</button>
+      <button class="btn ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="sidebar" title="Ciutkan sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16" stroke-linecap="round"/></svg>
+      </button>
     </div>
     <div class="switcher">
       <span class="switcher-scope">Ruang kerja</span>
@@ -32,34 +35,34 @@
       <span class="group-label">Lokasi</span>
       <a class="nav-item" href="#/bookmarks" data-view="bookmarks" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16l-7-4-7 4V4z" stroke-linejoin="round"/></svg>
-        Aset
+        <span class="nav-label">Aset</span>
       </a>
       <a class="nav-item" href="#/storage" data-view="storage">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-        Lokasi penyimpanan
+        <span class="nav-label">Lokasi penyimpanan</span>
       </a>
       <a class="nav-item" href="#/backup" data-view="backup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12a8 8 0 0 1 16 0M4 12v4h4M20 12v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Backup 3-2-1
+        <span class="nav-label">Backup 3-2-1</span>
       </a>
       <a class="nav-item" href="#/archive" data-view="archive">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M5 7v12h14V7M10 11h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Arsip
+        <span class="nav-label">Arsip</span>
       </a>
       <span class="group-label">Pengaturan</span>
       <a class="nav-item" href="#/settings" data-view="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linejoin="round"/></svg>
-        Pengaturan
+        <span class="nav-label">Pengaturan</span>
       </a>
     </nav>
     <div class="bottom">
       <button class="btn sidebar-action" id="exportBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Ekspor data
+        <span class="btn-label">Ekspor data</span>
       </button>
       <button class="btn sidebar-action" id="importBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Impor data
+        <span class="btn-label">Impor data</span>
       </button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
@@ -118,10 +121,10 @@
           <table>
             <thead>
               <tr>
-                <th>Nama aset</th>
-                <th>Salinan</th>
-                <th>Lokasi penyimpanan</th>
-                <th>Tag</th>
+                <th data-sort="title" aria-sort="none">Nama aset<span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="copies" aria-sort="none">Salinan<span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="storage" aria-sort="none">Penyimpanan<span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="tags" aria-sort="none">Tag<span class="sort-ind" aria-hidden="true"></span></th>
                 <th class="n">Aksi</th>
               </tr>
             </thead>
@@ -232,9 +235,9 @@
           <table>
             <thead>
               <tr>
-                <th>Nama aset</th>
-                <th>Salinan</th>
-                <th>Lokasi</th>
+                <th data-sort="title" aria-sort="none">Nama aset<span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="copies" aria-sort="none">Salinan<span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="storage" aria-sort="none">Penyimpanan<span class="sort-ind" aria-hidden="true"></span></th>
                 <th class="n">Aksi</th>
               </tr>
             </thead>
@@ -299,7 +302,6 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
     <header>
       <h2 id="assetModalTitle">Tambah aset</h2>
-      <button class="btn ghost" id="assetModalClose" type="button" aria-label="Tutup">Tutup</button>
     </header>
     <form id="assetForm">
       <div class="field">
@@ -314,21 +316,6 @@
         <label for="aNotes">Catatan</label>
         <textarea class="input" id="aNotes" rows="2" placeholder="Detail tambahan…"></textarea>
       </div>
-      <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0;">
-      <p style="font-weight:500;font-size:var(--fs-body);">Lokasi penyimpanan</p>
-      <div id="aCopies" class="copies-list"></div>
-      <p id="aNoStorage" class="sub" hidden>Belum ada lokasi penyimpanan. <a href="#/storage" id="aGoStorage" style="text-decoration:underline;">Tambah di halaman Lokasi penyimpanan</a>.</p>
-      <div class="copy-add-row">
-        <select class="input" id="aLocationSelect" aria-label="Pilih lokasi penyimpanan"></select>
-        <select class="input role-select" id="aRoleSelect" aria-label="Peran backup">
-          <option value="primary">Primary</option>
-          <option value="secondary">Secondary</option>
-          <option value="offsite">Offsite</option>
-        </select>
-        <input class="input" id="aCopyPath" placeholder="Path folder/file" aria-label="Path spesifik">
-        <button type="button" class="btn" id="aAddCopyBtn">Tambah</button>
-      </div>
-      <p class="sub" style="margin-top:-4px;">Path spesifik adalah folder atau file aset ini di penyimpanan terpilih.</p>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
         <button type="button" class="btn" id="assetModalCancel">Batal</button>
         <button type="submit" class="btn primary">Simpan</button>

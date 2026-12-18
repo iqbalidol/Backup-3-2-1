@@ -27,7 +27,6 @@ let editingStorageId = null;
 let detailId = null;
 let tagEditing = false;
 let currentView = 'bookmarks';
-let formCopies = [];
 
 function emptyState() { return { version: 4, storage: [], assets: [] }; }
 
@@ -234,9 +233,14 @@ function compliance(a) {
   const hasOffsite = rows.some(r => r.role === 'offsite');
   return { rows, n, media, hasOffsite, ok: n >= 3 && media >= 2 && hasOffsite };
 }
-function locationsSummary(a) {
-  const types = [...new Set(assetCopies(a).map(r => TYPE_LABEL[r.storage.type] || r.storage.type))];
-  return types.join(', ') || '-';
+function storageNamesSummary(a) {
+  const names = [...new Set(assetCopies(a).map(r => r.storage.name))];
+  return names.join(', ') || '-';
+}
+function storageChipsHtml(a) {
+  const names = [...new Set(assetCopies(a).map(r => r.storage.name))];
+  if (!names.length) return '<span class="tag tag-empty">Tidak ada salinan</span>';
+  return names.map(n => `<span class="tag">${escapeHtml(n)}</span>`).join('');
 }
 function roleSelectHtml(role, attrs, label) {
   return `<select class="input role-select" ${attrs} aria-label="${escapeHtml(label)}">
@@ -321,11 +325,68 @@ function getFilteredAssets() {
   });
 }
 
+/* ---------- sortable table columns ---------- */
+let sortKey = null;
+let sortDir = 1;
+function countCopies(a) {
+  return assetCopies(a).length;
+}
+function compareSort(a, b) {
+  let c = 0;
+  switch (sortKey) {
+    case 'title':
+      c = String(a.title || '').toLowerCase().localeCompare(String(b.title || '').toLowerCase());
+      break;
+    case 'copies':
+      c = countCopies(a) - countCopies(b);
+      break;
+    case 'storage':
+      c = storageNamesSummary(a).localeCompare(storageNamesSummary(b));
+      break;
+    case 'tags':
+      c = (a.tags || []).join(' ').localeCompare((b.tags || []).join(' '));
+      break;
+  }
+  if (c === 0) c = String(a.title || '').localeCompare(String(b.title || ''));
+  return c * (sortDir === 1 ? 1 : -1);
+}
+function sortRows(rows) {
+  if (!sortKey) return rows;
+  return [...rows].sort(compareSort);
+}
+function setSort(key) {
+  if (sortKey === key) {
+    sortDir = sortDir === 1 ? -1 : 1;
+  } else {
+    sortKey = key;
+    sortDir = 1;
+  }
+  document.querySelectorAll('th[data-sort]').forEach(th => {
+    const ind = th.querySelector('.sort-ind');
+    if (th.dataset.sort === key) {
+      th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+      if (ind) ind.textContent = sortDir === 1 ? ' ▲' : ' ▼';
+    } else {
+      th.setAttribute('aria-sort', 'none');
+      if (ind) ind.textContent = '';
+    }
+  });
+  if (currentView === 'bookmarks') renderAssets();
+  else if (currentView === 'archive') renderArchive();
+}
+document.addEventListener('click', (e) => {
+  const th = e.target.closest('th[data-sort]');
+  if (th) {
+    e.preventDefault();
+    setSort(th.dataset.sort);
+  }
+});
+
 function renderAssets() {
   renderKpis();
   populateTagFilter();
   populateStorageFilter();
-  const rows = getFilteredAssets();
+  const rows = sortRows(getFilteredAssets());
   const tbody = $('#assetRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
@@ -337,7 +398,7 @@ function renderAssets() {
         ${a.notes ? `<span class="sub">${escapeHtml(a.notes)}</span>` : ''}
       </td>
       <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
-      <td data-label="Lokasi"><span class="sub" style="color:var(--muted);">${escapeHtml(locationsSummary(a))}</span></td>
+      <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
       <td data-label="Tag">${tagsHtml(a.tags)}</td>
       <td class="n" data-label="Aksi">
         <button class="action-btn" data-action="detail" data-id="${a.id}" type="button">Detail</button>
@@ -376,7 +437,7 @@ function populateStorageFilter() {
 }
 
 function renderArchive() {
-  const rows = data.assets.filter(a => a.archived);
+  const rows = sortRows(data.assets.filter(a => a.archived));
   const tbody = $('#archiveRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
@@ -385,7 +446,7 @@ function renderArchive() {
     <tr>
       <td data-label="Nama aset"><span style="font-weight:500;">${escapeHtml(a.title)}</span></td>
       <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
-      <td data-label="Lokasi"><span class="sub" style="color:var(--muted);">${escapeHtml(locationsSummary(a))}</span></td>
+      <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
       <td class="n" data-label="Aksi">
         <button class="action-btn" data-action="restore" data-id="${a.id}" type="button">Pulihkan</button>
         <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">Hapus</button>
@@ -659,133 +720,38 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- asset modal ---------- */
-function renderFormCopies() {
-  const box = $('#aCopies');
-  if (formCopies.length === 0) {
-    box.innerHTML = '<p class="sub copies-empty">Belum ada salinan dipilih.</p>';
-  } else {
-    box.innerHTML = formCopies.map((c, i) => {
-      const s = getStorage(c.locationId);
-      if (!s) return '';
-      return `
-      <div class="copy-edit">
-        <div class="copy-name">
-          <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
-          <span class="copy-path" title="${escapeHtml(s.path)}">${escapeHtml(s.path) || '-'}</span>
-        </div>
-        <div class="copy-edit-actions">
-          ${roleSelectHtml(c.role, `data-form-role="${i}"`, 'Peran ' + s.name)}
-          <button type="button" class="action-btn danger" data-action="formrmcopy" data-index="${i}">Hapus</button>
-        </div>
-        <input class="input copy-path-input" data-form-path="${i}" value="${escapeHtml(c.path || '')}" placeholder="Path folder/file" aria-label="Path spesifik ${escapeHtml(s.name)}" autocomplete="off">
-      </div>`;
-    }).join('');
-  }
-  const used = new Set(formCopies.map(c => c.locationId));
-  const hasAny = data.storage.length > 0;
-  const avail = fillStorageSelect($('#aLocationSelect'), used);
-  const addRow = $('#aLocationSelect').closest('.copy-add-row');
-  if (addRow) addRow.hidden = !hasAny;
-  $('#aNoStorage').hidden = hasAny;
-  const addBtn = $('#aAddCopyBtn');
-  if (addBtn) addBtn.disabled = !avail;
-}
 function openAssetModal(id = null) {
   editingId = id;
   const a = id ? data.assets.find(x => x.id === id) : null;
-  formCopies = (a?.copies || []).filter(c => getStorage(c.locationId)).map(c => ({
-    locationId: c.locationId,
-    role: ROLES.includes(c.role) ? c.role : 'primary',
-    path: String(c.path || ''),
-  }));
   $('#assetModalTitle').textContent = id ? 'Ubah aset' : 'Tambah aset';
   $('#aTitle').value = a?.title || '';
   $('#aTags').value = (a?.tags || []).join(', ');
   $('#aNotes').value = a?.notes || '';
-  $('#aRoleSelect').value = 'primary';
-  const addPath = $('#aCopyPath');
-  addPath.value = '';
-  addPath.removeAttribute('aria-invalid');
-  renderFormCopies();
   $('#assetModalBackdrop').hidden = false;
   $('#aTitle').focus();
 }
 function closeAssetModal() {
   $('#assetModalBackdrop').hidden = true;
   editingId = null;
-  formCopies = [];
 }
 $('#addBtn').addEventListener('click', () => openAssetModal());
-$('#assetModalClose').addEventListener('click', closeAssetModal);
 $('#assetModalCancel').addEventListener('click', closeAssetModal);
 $('#assetModalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'assetModalBackdrop') closeAssetModal(); });
-$('#aGoStorage').addEventListener('click', closeAssetModal);
-$('#aCopies').addEventListener('input', (e) => {
-  const inp = e.target.closest('[data-form-path]');
-  if (!inp) return;
-  const i = Number(inp.dataset.formPath);
-  if (formCopies[i]) {
-    formCopies[i].path = inp.value;
-    inp.removeAttribute('aria-invalid');
-  }
-});
-$('#aCopies').addEventListener('change', (e) => {
-  const sel = e.target.closest('[data-form-role]');
-  if (!sel) return;
-  const i = Number(sel.dataset.formRole);
-  if (formCopies[i]) formCopies[i].role = ROLES.includes(sel.value) ? sel.value : 'primary';
-});
-$('#aCopyPath').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); });
-$('#aAddCopyBtn').addEventListener('click', () => {
-  const locIdv = $('#aLocationSelect').value;
-  if (!locIdv || !getStorage(locIdv)) return;
-  if (formCopies.some(c => c.locationId === locIdv)) return;
-  const pathInput = $('#aCopyPath');
-  const path = pathInput.value.trim();
-  if (!path) {
-    pathInput.focus();
-    pathInput.setAttribute('aria-invalid', 'true');
-    return;
-  }
-  const role = ROLES.includes($('#aRoleSelect').value) ? $('#aRoleSelect').value : 'primary';
-  formCopies.push({ locationId: locIdv, role, path });
-  $('#aRoleSelect').value = 'primary';
-  pathInput.value = '';
-  pathInput.removeAttribute('aria-invalid');
-  renderFormCopies();
-});
 $('#assetForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const title = $('#aTitle').value.trim();
   if (!title) return;
   const tags = parseTags($('#aTags').value);
   const notes = $('#aNotes').value.trim();
-  const copies = [];
-  let missing = -1;
-  formCopies.forEach((c, i) => {
-    if (!getStorage(c.locationId)) return;
-    const path = String(c.path || '').trim();
-    if (!path && missing === -1) missing = i;
-    copies.push({ locationId: c.locationId, role: ROLES.includes(c.role) ? c.role : 'primary', path });
-  });
-  if (missing !== -1) {
-    const inp = $(`#aCopies [data-form-path="${missing}"]`);
-    if (inp) {
-      inp.focus();
-      inp.setAttribute('aria-invalid', 'true');
-    }
-    return;
-  }
   if (editingId) {
     const a = data.assets.find(x => x.id === editingId);
     if (!a) return;
     a.title = title;
     a.tags = tags;
     a.notes = notes;
-    a.copies = copies;
     a.updatedAt = now();
   } else {
-    data.assets.unshift({ id: uid(), title, tags, notes, archived: false, createdAt: now(), updatedAt: now(), copies });
+    data.assets.unshift({ id: uid(), title, tags, notes, archived: false, createdAt: now(), updatedAt: now(), copies: [] });
   }
   save();
   closeAssetModal();
@@ -908,13 +874,6 @@ document.addEventListener('click', (e) => {
       if (a) { renderDetailBody(a); renderDetailAttach(a); }
     }
     refreshCurrent();
-  }
-  if (action === 'formrmcopy') {
-    const i = Number(btn.dataset.index);
-    if (Number.isInteger(i) && formCopies[i]) {
-      formCopies.splice(i, 1);
-      renderFormCopies();
-    }
   }
   if (action === 'detach') {
     const assetId = btn.dataset.asset || detailId;
@@ -1053,7 +1012,29 @@ $('#clearBtn').addEventListener('click', () => {
   }
 });
 
-/* ---------- mobile menu ---------- */
+/* ---------- collapsible sidebar (icon rail) + mobile menu ---------- */
+const SIDEBAR_KEY = 'vault.sidebarCollapsed';
+let sidebarCollapsed = false;
+function setSidebarCollapsed(collapsed, persist = true) {
+  sidebarCollapsed = collapsed;
+  const app = $('.app');
+  if (app) app.classList.toggle('sidebar-collapsed', collapsed);
+  const toggle = $('#sidebarToggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('aria-label', collapsed ? 'Buka sidebar' : 'Ciutkan sidebar');
+    toggle.setAttribute('title', collapsed ? 'Buka sidebar' : 'Ciutkan sidebar');
+  }
+  if (persist) {
+    try { localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0'); } catch (e) {}
+  }
+}
+try { sidebarCollapsed = localStorage.getItem(SIDEBAR_KEY) === '1'; } catch (e) {}
+setSidebarCollapsed(sidebarCollapsed, false);
+const sidebarToggle = $('#sidebarToggle');
+if (sidebarToggle) sidebarToggle.addEventListener('click', () => {
+  setSidebarCollapsed(!sidebarCollapsed);
+});
 $('#menuToggle').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
 const sidebarClose = $('#sidebarClose');
 if (sidebarClose) sidebarClose.addEventListener('click', () => $('#sidebar').classList.remove('open'));
