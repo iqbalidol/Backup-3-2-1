@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2f4f7">
+<meta name="theme-color" content="#141414">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Catat di mana file Anda disimpan. Kelola lokasi penyimpanan sekali, lalu pilih dari dropdown saat menambah aset. Strategi backup 3-2-1.">
@@ -162,6 +162,26 @@
           <div class="kpi-label">SSD</div>
           <div class="kpi-value" id="locSsd">0</div>
         </div>
+        <div class="kpi">
+          <div class="kpi-label">SD Card</div>
+          <div class="kpi-value" id="locSdcard">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">NAS</div>
+          <div class="kpi-value" id="locNas">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Object Storage</div>
+          <div class="kpi-value" id="locObject">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Magnetic Tape</div>
+          <div class="kpi-value" id="locTape">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Optical Disc</div>
+          <div class="kpi-value" id="locOptical">0</div>
+        </div>
       </div>
 
       <div class="filters">
@@ -171,6 +191,11 @@
           <option value="cloud">Cloud drive</option>
           <option value="hdd">HDD</option>
           <option value="ssd">SSD</option>
+          <option value="sdcard">SD Card</option>
+          <option value="nas">NAS</option>
+          <option value="object">Object Storage</option>
+          <option value="tape">Magnetic Tape</option>
+          <option value="optical">Optical Disc</option>
           <option value="other">Lainnya</option>
         </select>
         <div class="spacer"></div>
@@ -370,6 +395,11 @@
           <option value="cloud">Cloud drive</option>
           <option value="hdd">HDD</option>
           <option value="ssd">SSD</option>
+          <option value="sdcard">SD Card</option>
+          <option value="nas">NAS</option>
+          <option value="object">Object Storage</option>
+          <option value="tape">Magnetic Tape</option>
+          <option value="optical">Optical Disc</option>
           <option value="other">Lainnya</option>
         </select>
       </div>

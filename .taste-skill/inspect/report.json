@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-18T17:17:29.276Z",
+ "at": "2026-12-18T17:31:24.462Z",
  "allow": [],
  "viewports": [
   {
@@ -481,7 +481,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.27,
+     "under13": 0.26,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1014,7 +1014,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.27,
+     "under13": 0.26,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [
@@ -1535,7 +1535,7 @@
     "chartHues": 0,
     "placeholders": [],
     "type": {
-     "under13": 0.27,
+     "under13": 0.26,
      "tiny": 0,
      "tinySamples": [],
      "sizes": [

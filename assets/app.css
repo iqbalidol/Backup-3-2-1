@@ -246,6 +246,7 @@ td .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
 .type-badge.hdd { background: #fdecea; color: #7a2a1f; }
 .type-badge.ssd { background: #e7f5ec; color: #1f5a34; }
 .type-badge.other { background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); }
+.type-badge.sdcard, .type-badge.nas, .type-badge.object, .type-badge.tape, .type-badge.optical { background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); }
 .path-cell { font-family: "Geist Mono", ui-monospace, monospace; font-size: var(--fs-small); color: var(--muted); max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; } /* taste-skill-ignore */
 .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--raised); color: var(--muted); font-size: 11px; margin: 1px 2px 1px 0; white-space: nowrap; }
 .role-pill { font-size: var(--fs-small); color: var(--muted); }

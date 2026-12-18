@@ -5,15 +5,20 @@ const LEGACY_V2_KEY = 'vault.v2';
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-const TYPES = ['cloud', 'hdd', 'ssd', 'other'];
+const TYPES = ['cloud', 'hdd', 'ssd', 'sdcard', 'nas', 'object', 'tape', 'optical', 'other'];
 const ROLES = ['primary', 'secondary', 'offsite'];
-const TYPE_LABEL = { cloud: 'Cloud drive', hdd: 'HDD', ssd: 'SSD', other: 'Lainnya' };
+const TYPE_LABEL = { cloud: 'Cloud drive', hdd: 'HDD', ssd: 'SSD', sdcard: 'SD Card', nas: 'NAS', object: 'Object Storage', tape: 'Magnetic Tape', optical: 'Optical Disc', other: 'Lainnya' };
 const ROLE_LABEL = { primary: 'Primary', secondary: 'Secondary', offsite: 'Offsite' };
 const TYPE_ICON = {
   cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18z" stroke-linejoin="round"/></svg>',
   hdd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 15h.01M11 15h6" stroke-linecap="round"/></svg>',
   ssd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg>',
   other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5" stroke-linecap="round"/></svg>',
+  sdcard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="4" width="14" height="16" rx="2"/><rect x="8" y="8" width="8" height="2" rx="1"/><rect x="8" y="13" width="8" height="2" rx="1"/></svg>',
+  nas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 9h10M7 14h10M7 19h6" stroke-linecap="round"/></svg>',
+  object: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18z" stroke-linejoin="round"/></svg>',
+  tape: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="9" width="18" height="6" rx="2"/><path d="M7 12h10" stroke-linecap="round"/></svg>',
+  optical: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-linecap="round"/></svg>',
 };
 
 function uid() { return 'a_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
@@ -470,6 +475,11 @@ function renderLocations() {
   $('#locCloud').textContent = list.filter(s => s.type === 'cloud').length;
   $('#locHdd').textContent = list.filter(s => s.type === 'hdd').length;
   $('#locSsd').textContent = list.filter(s => s.type === 'ssd').length;
+  $('#locSdcard').textContent = list.filter(s => s.type === 'sdcard').length;
+  $('#locNas').textContent = list.filter(s => s.type === 'nas').length;
+  $('#locObject').textContent = list.filter(s => s.type === 'object').length;
+  $('#locTape').textContent = list.filter(s => s.type === 'tape').length;
+  $('#locOptical').textContent = list.filter(s => s.type === 'optical').length;
 
   const q = ($('#locSearch')?.value || '').trim().toLowerCase();
   const type = $('#locTypeFilter')?.value || '';
