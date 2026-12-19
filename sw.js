@@ -1,4 +1,4 @@
-const CACHE = 'vault-v22';
+const CACHE = 'vault-v23';
 const ASSETS = [
   './',
   'index.html',
@@ -21,9 +21,14 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   e.respondWith(
     fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-      return res;
+      // Never poison the cache with error responses (e.g. a transient 502),
+      // and fall back to a cached copy when the network answer is broken.
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }
+      return caches.match(req).then(cached => cached || res);
     }).catch(() => caches.match(req).then(cached => cached || caches.match('index.html')))
   );
 });
