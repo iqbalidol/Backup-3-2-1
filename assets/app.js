@@ -39,6 +39,19 @@ const I18N = {
     'title.arsip': 'Archive', 'sub.arsip': 'Assets that are no longer active.',
     'title.sampah': 'Trash', 'sub.sampah': 'Deleted assets and locations. Automatically purged after 30 days.',
     'title.pengaturan': 'Settings', 'sub.pengaturan': 'Data, export, import.',
+    'loc.pen': 'Storage', 'loc.tipe': 'Type', 'loc.path': 'General path', 'loc.pakai': 'Used by',
+    'tr.nama': 'Name', 'tr.dihapus': 'Deleted on',
+    'p.arsip': 'Archived assets', 'p.trash': 'Deleted items',
+    'opt.copy0': '0 copies', 'opt.copy1': '1 copy', 'opt.copy2': '2 copies', 'opt.copy3': '3+ copies',
+    'bulk.dipilih': 'N selected', 'bulk.arsip': 'Archive', 'action.permanent': 'Delete permanently',
+    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.nosal': 'No copies yet.',
+    'pick.assets': 'Select all assets', 'pick.loc': 'Select all locations', 'pick.archive': 'Select all archived', 'pick.trash': 'Select all items',
+    'empty.loc': 'No storage locations yet. Add the first one.', 'empty.backup': 'All assets are 3-2-1 compliant.',
+    'btn.tutup': 'Close', 'btn.batal': 'Cancel', 'btn.simpan': 'Save', 'btn.ubahaset': 'Edit asset', 'btn.detailaset': 'Asset details',
+    'btn.arsihall': 'Export all data', 'btn.imporall': 'Import data', 'btn.mudata': 'Load sample data', 'btn.hapusall': 'Delete all data', 'btn.hapus': 'Delete',
+    'btn.smTitle': 'Add storage location',
+    'act.addAsset': '+ Add asset', 'act.addStorage': '+ Add storage location', 'act.addCopy': '+ Add', 'act.edit': 'Edit', 'act.detail': 'Detail', 'sum.0': 'no copies', 'sum.1': '1 copy', 'sum.2': '2 copies', 'sum.total': 'assets still incomplete', 'sum.media': 'media differ', 'sum.offsiteYes': 'Offsite available', 'sum.offsiteNo': 'No offsite', 'meta.aktif': 'N active', 'meta.item': 'N items', 'meta.terarsip': 'N archived', 'meta.loc': 'N locations', 'meta.dipakai': 'N used', 'meta.aset': 'N assets', 'loc.unused': 'Not used', 'loc.archived': '(archived)', 'loc.moreSuffix': 'more', 'type.other': 'Other', 'btn.smTitleEdit': 'Edit storage location', 'filter.typeAll': 'All types', 'h2.active': 'Active assets', 'h2.backupWarn': 'Heads up', 'btn.exportJson': 'Download JSON copies (assets + storage locations).', 'btn.importReplace': 'Replace data with a JSON file.', 'btn.loadDemo': 'Fill 50 dummy assets for live testing.', 'btn.dangerWarn': 'This action cannot be undone.', 'kpi.totalLoc': 'Total locations', 'btn.addCopyLabel': 'Add copy', 'btn.addAsset': 'Add asset', 'meta.backupHint': 'Click an asset to view & add location.', 'prefs.label': 'Preferences', 'dark.help': 'Enable dark mode for the entire app.', 'about.title': 'About', 'about.data': 'Data is stored locally on this device. No server.', 'm2.tags': 'Tags (comma-separated)', 'm2.notes': 'Notes', 'm2.storageName': 'Storage name', 'm2.storageType': 'Storage type', 'm2.storagePath': 'General path of storage', 'm2.storagePathHint': 'General path or storage link. Specific folder/file path per asset is set when adding a copy.', 'm2.locHint': 'Pick a storage, then fill the specific folder/file path of this asset.', 'm2.goStorage': 'Manage on the Storage locations page', 'about.text': 'Vault records where your files and folders are stored.Vault records where your files and folders are stored. Storage locations are managed in one place on the Storage locations page, then assets just need to pick locations from the dropdown. Each copy has a primary, secondary, or offsite role for the 3-2-1 strategy.',
+
   },
   id: {
     'nav.aset': 'Aset', 'nav.lokasi': 'Lokasi penyimpanan', 'nav.backup': 'Backup 3-2-1', 'nav.arsip': 'Arsip', 'nav.pengaturan': 'Pengaturan', 'nav.sampah': 'Tempat sampah',
@@ -55,6 +68,19 @@ const I18N = {
     'title.arsip': 'Arsip', 'sub.arsip': 'Aset yang tidak lagi aktif.',
     'title.sampah': 'Tempat sampah', 'sub.sampah': 'Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.',
     'title.pengaturan': 'Pengaturan', 'sub.pengaturan': 'Data, ekspor, impor.',
+    'loc.pen': 'Penyimpanan', 'loc.tipe': 'Tipe', 'loc.path': 'Path umum', 'loc.pakai': 'Dipakai oleh',
+    'tr.nama': 'Nama', 'tr.dihapus': 'Dihapus pada',
+    'p.arsip': 'Aset terarsip', 'p.trash': 'Item terhapus',
+    'opt.copy0': '0 salinan', 'opt.copy1': '1 salinan', 'opt.copy2': '2 salinan', 'opt.copy3': '3 salinan dan lebih',
+    'bulk.dipilih': 'N dipilih', 'bulk.arsip': 'Arsipkan', 'action.permanent': 'Hapus permanen',
+    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.nosal': 'Belum ada salinan.',
+    'pick.assets': 'Pilih semua aset', 'pick.loc': 'Pilih semua lokasi', 'pick.archive': 'Pilih semua arsip', 'pick.trash': 'Pilih semua item',
+    'empty.loc': 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.', 'empty.backup': 'Semua aset sudah patuh 3-2-1.',
+    'btn.tutup': 'Tutup', 'btn.batal': 'Batal', 'btn.simpan': 'Simpan', 'btn.ubahaset': 'Ubah aset', 'btn.detailaset': 'Detail aset',
+    'btn.arsihall': 'Ekspor semua data', 'btn.imporall': 'Impor data', 'btn.mudata': 'Muat data contoh', 'btn.hapusall': 'Hapus semua data', 'btn.hapus': 'Hapus',
+    'btn.smTitle': 'Tambah lokasi penyimpanan',
+    'act.addAsset': '+ Tambah aset', 'act.addStorage': '+ Tambah lokasi', 'act.addCopy': '+ Tambah', 'act.edit': 'Ubah', 'act.detail': 'Detail', 'sum.0': 'tanpa salinan', 'sum.1': '1 salinan', 'sum.2': '2 salinan', 'sum.total': 'aset belum lengkap', 'sum.media': 'media berbeda', 'sum.offsiteYes': 'Offsite ada', 'sum.offsiteNo': 'Tanpa offsite', 'meta.aktif': 'N aktif', 'meta.item': 'N item', 'meta.terarsip': 'N terarsip', 'meta.loc': 'N lokasi', 'meta.dipakai': 'N dipakai', 'meta.aset': 'N aset', 'loc.unused': 'Belum dipakai', 'loc.archived': '(arsip)', 'loc.moreSuffix': 'lainnya', 'type.other': 'Lainnya', 'btn.smTitleEdit': 'Ubah lokasi penyimpanan', 'filter.typeAll': 'Semua tipe', 'h2.active': 'Aset aktif', 'h2.backupWarn': 'Perlu perhatian', 'btn.exportJson': 'Unduh salinan JSON (aset + lokasi penyimpanan).', 'btn.importReplace': 'Ganti data dengan file JSON.', 'btn.loadDemo': 'Isi 50 aset dummy untuk uji tampilan live.', 'btn.dangerWarn': 'Tindakan ini tidak dapat dibatalkan.', 'kpi.totalLoc': 'Total lokasi', 'btn.addCopyLabel': 'Tambah salinan', 'btn.addAsset': 'Tambah aset', 'meta.backupHint': 'Klik aset untuk melihat & menambah lokasi', 'prefs.label': 'Preferensi', 'dark.help': 'Aktifkan tampilan gelap untuk seluruh aplikasi.', 'about.title': 'Tentang', 'about.data': 'Data disimpan lokal di perangkat ini. Tidak ada server.', 'm2.tags': 'Tag (pisahkan dengan koma)', 'm2.notes': 'Catatan', 'm2.storageName': 'Nama penyimpanan', 'm2.storageType': 'Tipe penyimpanan', 'm2.storagePath': 'Path umum penyimpanan', 'm2.storagePathHint': 'Path umum atau link penyimpanan. Path spesifik folder atau file tiap aset diisi saat menambah salinan.', 'm2.locHint': 'Pilih penyimpanan, lalu isi path spesifik folder atau file aset ini.', 'm2.goStorage': 'Kelola di halaman Lokasi penyimpanan', 'about.text': 'Vault mencatat di mana file dan folder Anda disimpan. Lokasi penyimpanan dikelola sekali di halaman Lokasi penyimpanan, lalu aset cukup memilih lokasi dari dropdown. Setiap salinan punya peran primary, secondary, atau offsite untuk strategi backup 3-2-1.',
+
   },
   zh: {
     'nav.aset': '资产', 'nav.lokasi': '存储位置', 'nav.backup': '备份 3-2-1', 'nav.arsip': '归档', 'nav.pengaturan': '设置', 'nav.sampah': '回收站',
@@ -71,14 +97,30 @@ const I18N = {
     'title.arsip': '归档', 'sub.arsip': '不再使用的资产。',
     'title.sampah': '回收站', 'sub.sampah': '已删除的资产和位置。30 天后自动清空。',
     'title.pengaturan': '设置', 'sub.pengaturan': '数据、导出、导入。',
+    'loc.pen': '存储', 'loc.tipe': '类型', 'loc.path': '通用路径', 'loc.pakai': '被使用',
+    'tr.nama': '名称', 'tr.dihapus': '删除于',
+    'p.arsip': '已归档资产', 'p.trash': '已删除项目',
+    'opt.copy0': '0 副本', 'opt.copy1': '1 副本', 'opt.copy2': '2 副本', 'opt.copy3': '3 副本及以上',
+    'bulk.dipilih': '已选择 N 项', 'bulk.arsip': '归档', 'action.permanent': '永久删除',
+    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.nosal': '暂无副本。',
+    'pick.assets': '选择所有资产', 'pick.loc': '选择所有位置', 'pick.archive': '选择所有已归档资产', 'pick.trash': '选择所有已删除项目',
+    'empty.loc': '暂无存储位置。请添加第一个。', 'empty.backup': '所有资产均已满足 3-2-1。',
+    'btn.tutup': '关闭', 'btn.batal': '取消', 'btn.simpan': '保存', 'btn.ubahaset': '编辑资产', 'btn.detailaset': '资产详情',
+    'btn.arsihall': '导出所有数据', 'btn.imporall': '导入数据', 'btn.mudata': '加载示例数据', 'btn.hapusall': '删除所有数据', 'btn.hapus': '删除',
+    'btn.smTitle': '添加存储位置',
   },
 };
 let lang = 'id';
 try { const saved = localStorage.getItem('vault.lang'); if (I18N[saved]) lang = saved; } catch (e) {}
 function t(key) { const d = I18N[lang] || I18N.id; return d[key] || I18N.id[key] || key; }
+function tn(key, n) { return t(key).replace('N', String(n)); }
+TYPE_LABEL.other = t('type.other');
 function applyLang() {
   document.documentElement.setAttribute('lang', lang === 'id' ? 'id' : lang === 'zh' ? 'zh-CN' : 'en');
-  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+    if (el.tagName === 'INPUT') el.setAttribute('aria-label', t(el.dataset.i18n));
+  });
   $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
   const sel = $('#langSelect');
   if (sel) sel.value = lang;
@@ -342,16 +384,17 @@ function tagsHtml(tags) {
 }
 function tagDisplayHtml(tags) {
   const list = parseTags(tags);
-  return list.length ? tagsHtml(list) : '<span class="tag tag-empty">Tambah tag</span>';
+  return list.length ? tagsHtml(list) : '<span class="tag tag-empty">' + t('aset.tambahTag') + '</span>';
 }
 function parseTags(value) {
   const list = Array.isArray(value) ? value : String(value || '').split(',');
   return [...new Set(list.map(s => String(s).trim()).filter(Boolean))];
 }
 function copyStatus(n) {
-  if (n >= 3) return { cls: 'pos', text: n + ' salinan' };
-  if (n === 2) return { cls: 'warn', text: n + ' salinan' };
-  return { cls: 'neg', text: n + ' salinan' };
+  const unit = t('aset.salinanUnit');
+  if (n >= 3) return { cls: 'pos', text: `${n} ${unit}` };
+  if (n === 2) return { cls: 'warn', text: `${n} ${unit}` };
+  return { cls: 'neg', text: `${n} ${unit}` };
 }
 function assetCopies(a) {
   return (a.copies || []).map(c => ({
@@ -549,17 +592,17 @@ function updateSelectAll(view) {
 }
 const bulkActions = {
   bookmarks: [
-    { action: 'bulk-archive', label: 'Arsipkan' },
-    { action: 'bulk-delete', label: 'Hapus', cls: 'danger' },
+    { action: 'bulk-archive', label: t('bulk.arsip') },
+    { action: 'bulk-delete', label: t('action.hapus'), cls: 'danger' },
   ],
-  storage: [{ action: 'bulk-delstorage', label: 'Hapus', cls: 'danger' }],
+  storage: [{ action: 'bulk-delstorage', label: t('action.hapus'), cls: 'danger' }],
   archive: [
-    { action: 'bulk-unarchive', label: 'Pulihkan' },
-    { action: 'bulk-delete', label: 'Hapus', cls: 'danger' },
+    { action: 'bulk-unarchive', label: t('action.pulihkan') },
+    { action: 'bulk-delete', label: t('action.hapus'), cls: 'danger' },
   ],
   trash: [
-    { action: 'bulk-restore', label: 'Pulihkan' },
-    { action: 'bulk-permanent', label: 'Hapus permanen', cls: 'danger' },
+    { action: 'bulk-restore', label: t('action.pulihkan') },
+    { action: 'bulk-permanent', label: t('action.permanent'), cls: 'danger' },
   ],
 };
 function renderBulk(elId, view) {
@@ -568,9 +611,9 @@ function renderBulk(elId, view) {
   const n = selection[view].size;
   if (n === 0) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
-  el.innerHTML = `<span class="bulk-count">${n} dipilih</span>` +
+  el.innerHTML = `<span class="bulk-count">${n} ${t('bulk.dipilih').replace('N', n)}</span>` +
     bulkActions[view].map(a => `<button class="bulk-btn ${a.cls || ''}" data-action="${a.action}" data-view="${view}" type="button">${a.label}</button>`).join('') +
-    `<button class="bulk-btn clear" data-action="bulk-clear" data-view="${view}" type="button">Batal</button>`;
+    `<button class="bulk-btn clear" data-action="bulk-clear" data-view="${view}" type="button">${t('action.batal')}</button>`;
 }
 function handleBulk(action, view) {
   if (action === 'bulk-clear') { selection[view].clear(); refreshCurrent(); return; }
@@ -665,9 +708,9 @@ function renderAssets() {
       <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
       <td data-label="Tag">${tagsHtml(a.tags)}</td>
       <td class="n" data-label="Aksi">
-        <button class="action-btn" data-action="detail" data-id="${a.id}" type="button">Detail</button>
-        <button class="action-btn" data-action="archive" data-id="${a.id}" type="button">Arsip</button>
-        <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">Hapus</button>
+        <button class="action-btn" data-action="detail" data-id="${a.id}" type="button">${t('act.detail')}</button>
+        <button class="action-btn" data-action="archive" data-id="${a.id}" type="button">${t('action.arsip')}</button>
+        <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">${t('action.hapus')}</button>
       </td>
     </tr>
   `;
@@ -675,9 +718,9 @@ function renderAssets() {
   const activeCount = data.assets.filter(a => !a.archived).length;
   const empty = $('#emptyAssets');
   empty.hidden = rows.length > 0;
-  empty.textContent = activeCount === 0 ? 'Belum ada aset. Tambahkan yang pertama.' : 'Tidak ada aset yang cocok dengan pencarian atau filter.';
-  $('#resultCount').textContent = filtered.length + ' aset';
-  $('#activeMeta').textContent = activeCount + ' aktif';
+  empty.textContent = activeCount === 0 ? t('empty.aset') : t('empty.tidakCocok');
+  $('#resultCount').textContent = tn('meta.aset', filtered.length);
+  $('#activeMeta').textContent = tn('meta.aktif', activeCount);
   renderPager('assetPager', 'bookmarks', m);
   updateSelectAll('bookmarks');
   renderBulk('assetBulk', 'bookmarks');
@@ -688,7 +731,7 @@ function populateTagFilter() {
   if (!sel) return;
   const tags = [...new Set(data.assets.flatMap(a => a.tags || []))].sort();
   const current = sel.value;
-  sel.innerHTML = '<option value="">Semua tag</option>' + tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  sel.innerHTML = '<option value="">' + t('filter.tag') + '</option>' + tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
   if (tags.includes(current)) sel.value = current;
 }
 
@@ -696,7 +739,7 @@ function populateStorageFilter() {
   const sel = $('#storageFilter');
   if (!sel) return;
   const current = sel.value;
-  sel.innerHTML = '<option value="">Semua penyimpanan</option>' + data.storage.map(s => {
+  sel.innerHTML = '<option value="">' + t('filter.penyimpanan') + '</option>' + data.storage.map(s => {
     const label = s.name + (s.path ? ' · ' + s.path : '');
     return `<option value="${escapeHtml(s.id)}">${escapeHtml(label)}</option>`;
   }).join('');
@@ -720,15 +763,15 @@ function renderArchive() {
       <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
       <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
       <td class="n" data-label="Aksi">
-        <button class="action-btn" data-action="unarchive" data-id="${a.id}" type="button">Pulihkan</button>
-        <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">Hapus</button>
+        <button class="action-btn" data-action="unarchive" data-id="${a.id}" type="button">${t('action.pulihkan')}</button>
+        <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">${t('action.hapus')}</button>
       </td>
     </tr>
   `;
   }).join('');
   const empty = $('#emptyArchive');
   empty.hidden = rows.length > 0;
-  $('#archiveMeta').textContent = filtered.length + ' terarsip';
+  $('#archiveMeta').textContent = tn('meta.terarsip', filtered.length);
   renderPager('archivePager', 'archive', m);
   updateSelectAll('archive');
   renderBulk('archiveBulk', 'archive');
@@ -774,13 +817,13 @@ function renderTrash() {
       <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
       <td class="n" data-label="Aksi">
         <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">Pulihkan</button>
-        <button class="action-btn danger" data-action="permanent" data-kind="${e.kind}" data-id="${e.id}" type="button">Hapus permanen</button>
+        <button class="action-btn danger" data-action="permanent" data-kind="${e.kind}" data-id="${e.id}" type="button">${t('action.permanent')}</button>
       </td>
     </tr>`;
   }).join('');
   const empty = $('#emptyTrash');
   empty.hidden = entries.length > 0;
-  $('#trashMeta').textContent = all.length + ' item';
+  $('#trashMeta').textContent = tn('meta.item', all.length);
   renderPager('trashPager', 'trash', m);
   updateSelectAll('trash');
   renderBulk('trashBulk', 'trash');
@@ -825,8 +868,8 @@ function renderLocations() {
   const tbody = $('#locRows');
   tbody.innerHTML = rows.map(s => {
     const used = usageOf(s.id);
-    const allNames = used.map(a => a.title + (a.archived ? ' (arsip)' : ''));
-    const names = used.slice(0, 2).map((a, i) => allNames[i]).join(', ') + (used.length > 2 ? `, +${used.length - 2} lainnya` : '');
+    const allNames = used.map(a => a.title + (a.archived ? ' ' + t('loc.archived') : ''));
+    const names = used.slice(0, 2).map((a, i) => allNames[i]).join(', ') + (used.length > 2 ? `, +${used.length - 2} ${t('loc.moreSuffix')}` : '');
     return `
     <tr${selection.storage.has(s.id) ? ' class="is-selected"' : ''}>
       ${selectCell('storage', s.id, s.name)}
@@ -838,22 +881,22 @@ function renderLocations() {
       <td data-label="Path umum"><span class="path-cell" title="${escapeHtml(s.path)}">${escapeHtml(s.path) || '-'}</span></td>
       <td data-label="Dipakai oleh">
         ${used.length
-          ? `<div style="min-width:0;"><span style="font-weight:500;">${used.length} aset</span><span class="sub" title="${escapeHtml(allNames.join(', '))}">${escapeHtml(names)}</span></div>`
-          : '<span class="sub">Belum dipakai</span>'}
+          ? `<div style="min-width:0;"><span style="font-weight:500;">${tn('meta.aset', used.length)}</span><span class="sub" title="${escapeHtml(allNames.join(', '))}">${escapeHtml(names)}</span></div>`
+          : '<span class="sub">' + t('loc.unused') + '</span>'}
       </td>
       <td class="n" data-label="Aksi">
-        <button class="action-btn" data-action="editstorage" data-id="${s.id}" type="button">Ubah</button>
-        <button class="action-btn danger" data-action="delstorage" data-id="${s.id}" type="button">Hapus</button>
+        <button class="action-btn" data-action="editstorage" data-id="${s.id}" type="button">${t('act.edit')}</button>
+        <button class="action-btn danger" data-action="delstorage" data-id="${s.id}" type="button">${t('action.hapus')}</button>
       </td>
     </tr>
   `;
   }).join('');
   const empty = $('#emptyLocations');
   empty.hidden = rows.length > 0;
-  empty.textContent = list.length === 0 ? 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.' : 'Tidak ada lokasi yang cocok dengan pencarian.';
-  $('#locResultCount').textContent = filtered.length + ' lokasi';
+  empty.textContent = list.length === 0 ? t('empty.loc') : t('empty.tidakCocok');
+  $('#locResultCount').textContent = tn('meta.loc', filtered.length);
   const usedCount = list.filter(s => usageOf(s.id).length > 0).length;
-  $('#locMeta').textContent = `${list.length} lokasi · ${usedCount} dipakai`;
+  $('#locMeta').textContent = `${tn('meta.loc', list.length)} · ${tn('meta.dipakai', usedCount)}`;
   renderPager('locPager', 'storage', m);
   updateSelectAll('storage');
   renderBulk('locBulk', 'storage');
@@ -863,7 +906,7 @@ function renderLocations() {
 function openStorageModal(id = null) {
   editingStorageId = id;
   const s = id ? getStorage(id) : null;
-  $('#storageModalTitle').textContent = id ? 'Ubah lokasi penyimpanan' : 'Tambah lokasi penyimpanan';
+  $('#storageModalTitle').textContent = id ? t('btn.smTitleEdit') : t('btn.smTitle');
   $('#smName').value = s?.name || '';
   $('#smType').value = s?.type || 'cloud';
   $('#smPath').value = s?.path || '';
@@ -937,7 +980,7 @@ function renderDetailBody(a) {
     </div>
     ${a.notes ? `<p style="color:var(--muted);font-size:var(--fs-body);margin-bottom:12px;">${escapeHtml(a.notes)}</p>` : ''}
     <div>
-      ${c.rows.length === 0 ? '<div class="empty">Belum ada salinan. Tambahkan dari daftar di bawah.</div>' : c.rows.map(({ storage: s, role, path }) => `
+      ${c.rows.length === 0 ? `<div class="empty">${t('aset.nosal')} Tambahkan dari daftar di bawah.</div>` : c.rows.map(({ storage: s, role, path }) => `
         <div class="copy-row">
           <div class="copy-name">
             <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
@@ -945,7 +988,7 @@ function renderDetailBody(a) {
           </div>
           ${typeBadge(s.type)}
           ${roleSelectHtml(role, `data-action="detailrole" data-asset="${a.id}" data-loc="${s.id}"`, 'Peran ' + s.name)}
-          <button class="action-btn danger" data-action="detach" data-asset="${a.id}" data-loc="${s.id}" type="button">Hapus</button>
+          <button class="action-btn danger" data-action="detach" data-asset="${a.id}" data-loc="${s.id}" type="button">${t('action.hapus')}</button>
         </div>
       `).join('')}
     </div>
@@ -1344,9 +1387,9 @@ function renderBackup() {
   summary.hidden = false;
   summary.innerHTML = items.map(it => `
     <button type="button" class="backup-summary-item" data-action="backup-filter" data-k="${it.k}" aria-pressed="${backupFilter === it.k}" ${it.n === 0 ? 'disabled' : ''}>
-      <span class="sum-n">${it.n}</span><span class="sum-l">${it.l}</span>
+      <span class="sum-n">${it.n}</span><span class="sum-l">${t('sum.' + it.k)}</span>
     </button>
-  `).join('') + `<span class="sum-total">${incompleteAll.length} aset belum lengkap</span>`;
+  `).join('') + `<span class="sum-total">${incompleteAll.length} ${t('sum.total')}</span>`;
 
   let incomplete = incompleteAll;
   if (backupFilter !== null) {
@@ -1367,12 +1410,12 @@ function renderBackup() {
           <span class="pill ${st.cls}">${st.text}</span>
         </header>
         <div class="checks">
-          <div class="check ${c.n >= 3 ? 'ok' : ''}"><span class="dot"></span> ${c.n}/3 salinan</div>
-          <div class="check ${c.media >= 2 ? 'ok' : ''}"><span class="dot"></span> ${c.media} media berbeda</div>
-          <div class="check ${c.hasOffsite ? 'ok' : ''}"><span class="dot"></span> ${c.hasOffsite ? 'Offsite ada' : 'Tanpa offsite'}</div>
+          <div class="check ${c.n >= 3 ? 'ok' : ''}"><span class="dot"></span> ${c.n}/3 ${t('aset.salinanUnit')}</div>
+          <div class="check ${c.media >= 2 ? 'ok' : ''}"><span class="dot"></span> ${c.media} ${t('sum.media')}</div>
+          <div class="check ${c.hasOffsite ? 'ok' : ''}"><span class="dot"></span> ${c.hasOffsite ? t('sum.offsiteYes') : t('sum.offsiteNo')}</div>
         </div>
         <div style="margin-top:10px;">
-          ${c.rows.length === 0 ? '<p class="sub">Belum ada salinan.</p>' : c.rows.map(({ storage: s, role, path }) => `
+          ${c.rows.length === 0 ? `<p class="sub">${t('aset.nosal')}</p>` : c.rows.map(({ storage: s, role, path }) => `
             <div class="copy-row">
               <div class="copy-name">
                 <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
@@ -1384,7 +1427,7 @@ function renderBackup() {
           `).join('')}
         </div>
         <div style="margin-top:10px;">
-          <button class="card-link" data-action="detail" data-id="${a.id}" type="button">Lihat & tambah lokasi</button>
+          <button class="card-link" data-action="detail" data-id="${a.id}" type="button">>${t('card.link')}</button>
         </div>
       </div>
     `;

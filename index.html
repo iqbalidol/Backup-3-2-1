@@ -22,7 +22,7 @@
     <div class="brand">
       <span class="mark" aria-hidden="true"></span>
       <span class="brand-name">Vault</span>
-      <button class="btn ghost sidebar-close" id="sidebarClose" type="button">Tutup</button>
+      <button class="btn ghost sidebar-close" id="sidebarClose" type="button" data-i18n="btn.tutup">Tutup</button>
       <button class="btn ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="sidebar" title="Ciutkan sidebar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16" stroke-linecap="round"/></svg>
       </button>
@@ -65,7 +65,7 @@
       <select id="langSelect" class="input lang-select" aria-label="Bahasa">
         <option value="id">Indonesia</option>
         <option value="en">English</option>
-        <option value="zh">简体中文</option>
+        <option value="zh">Mandarin (simplified)</option>
       </select>
     </div>
   </aside>
@@ -80,7 +80,7 @@
           <h1 data-i18n="title.aset">Aset & lokasi</h1>
           <p class="sub" data-i18n="sub.aset">Satu nama, banyak lokasi penyimpanan. Klik nama untuk melihat detail.</p>
         </div>
-        <button class="btn primary" id="addBtn" type="button">+ Tambah aset</button>
+        <button class="btn primary" id="addBtn" type="button" data-i18n="act.addAsset">+ Tambah aset</button>
       </div>
 
       <div class="kpis" role="group" aria-label="Ringkasan">
@@ -112,10 +112,10 @@
         </select>
         <select class="input" id="copyFilter" aria-label="Filter salinan" style="max-width:150px;" data-i18n-ph="filter.salinan">
           <option value="" data-i18n="filter.salinan">Semua salinan</option>
-          <option value="0">0 salinan</option>
-          <option value="1">1 salinan</option>
-          <option value="2">2 salinan</option>
-          <option value="3+">3 salinan dan lebih</option>
+          <option value="0" data-i18n="opt.copy0">0 salinan</option>
+          <option value="1" data-i18n="opt.copy1">1 salinan</option>
+          <option value="2" data-i18n="opt.copy2">2 salinan</option>
+          <option value="3+" data-i18n="opt.copy3">3 salinan dan lebih</option>
         </select>
         <div class="spacer"></div>
         <span class="stamp" id="resultCount"></span>
@@ -123,7 +123,7 @@
 
       <div class="panel">
         <header>
-          <h2>Aset aktif</h2>
+          <h2 data-i18n="h2.active">Aset aktif</h2>
           <span class="meta" id="activeMeta"></span>
         </header>
         <div class="bulkbar" id="assetBulk" hidden></div>
@@ -131,7 +131,7 @@
           <table>
             <thead>
               <tr>
-                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="bookmarks" aria-label="Pilih semua aset"></th>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="bookmarks" data-i18n="pick.assets" aria-label="Pilih semua aset"></th>
                 <th data-sort="title" aria-sort="none"><span class="th-label" data-i18n="aset.nama">Nama aset</span><span class="sort-ind" aria-hidden="true"></span></th>
                 <th data-sort="copies" aria-sort="none"><span class="th-label" data-i18n="aset.salinan">Salinan</span><span class="sort-ind" aria-hidden="true"></span></th>
                 <th data-sort="storage" aria-sort="none"><span class="th-label" data-i18n="aset.penyimpanan">Penyimpanan</span><span class="sort-ind" aria-hidden="true"></span></th>
@@ -154,12 +154,12 @@
           <h1 data-i18n="title.lokasi">Lokasi penyimpanan</h1>
           <p class="sub" data-i18n="sub.lokasi">Kelola tempat penyimpanan sekali di sini, lalu pilih dari dropdown saat menambah aset.</p>
         </div>
-        <button class="btn primary" id="addStorageBtn" type="button">+ Tambah lokasi</button>
+        <button class="btn primary" id="addStorageBtn" type="button" data-i18n="act.addStorage">+ Tambah lokasi</button>
       </div>
 
       <div class="kpis" role="group" aria-label="Ringkasan lokasi">
         <div class="kpi">
-          <div class="kpi-label">Total lokasi</div>
+          <div class="kpi-label" data-i18n="kpi.totalLoc">Total lokasi</div>
           <div class="kpi-value" id="locTotal">0</div>
         </div>
         <div class="kpi">
@@ -199,7 +199,7 @@
       <div class="filters">
         <input class="input" id="locSearch" type="search" placeholder="Cari nama atau path…" style="max-width:320px;flex:1;">
         <select class="input" id="locTypeFilter" style="max-width:170px;">
-          <option value="">Semua tipe</option>
+          <option value="" data-i18n="filter.typeAll">Semua tipe</option>
           <option value="cloud">Cloud drive</option>
           <option value="hdd">HDD</option>
           <option value="ssd">SSD</option>
@@ -208,7 +208,7 @@
           <option value="object">Object Storage</option>
           <option value="tape">Magnetic Tape</option>
           <option value="optical">Optical Disc</option>
-          <option value="other">Lainnya</option>
+          <option value="other" data-i18n="type.other">Lainnya</option>
         </select>
         <div class="spacer"></div>
         <span class="stamp" id="locResultCount"></span>
@@ -224,19 +224,19 @@
           <table>
             <thead>
               <tr>
-                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="storage" aria-label="Pilih semua lokasi"></th>
-                <th>Penyimpanan</th>
-                <th>Tipe</th>
-                <th>Path umum</th>
-                <th>Dipakai oleh</th>
-                <th class="n">Aksi</th>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="storage" data-i18n="pick.loc" aria-label="Pilih semua lokasi"></th>
+                <th data-i18n="loc.pen">Penyimpanan</th>
+                <th data-i18n="loc.tipe">Tipe</th>
+                <th data-i18n="loc.path">Path umum</th>
+                <th data-i18n="loc.pakai">Dipakai oleh</th>
+                <th class="n" data-i18n="aset.aksi">Aksi</th>
               </tr>
             </thead>
             <tbody id="locRows"></tbody>
           </table>
         </div>
         <div class="pager" id="locPager" hidden></div>
-        <div id="emptyLocations" class="empty" hidden>Belum ada lokasi penyimpanan. Tambahkan yang pertama.</div>
+        <div id="emptyLocations" class="empty" hidden data-i18n="empty.loc">Belum ada lokasi penyimpanan. Tambahkan yang pertama.</div>
       </div>
     </section>
 
@@ -251,11 +251,11 @@
       <div class="backup-summary" id="backupSummary" hidden></div>
       <div class="panel">
         <header>
-          <h2>Perlu perhatian</h2>
-          <span class="meta">Klik aset untuk melihat & menambah lokasi</span>
+          <h2 data-i18n="h2.backupWarn">Perlu perhatian</h2>
+          <span class="meta" data-i18n="meta.backupHint">Klik aset untuk melihat & menambah lokasi</span>
         </header>
         <div id="backupList"></div>
-        <div id="emptyBackup" class="empty" hidden>Semua aset sudah patuh 3-2-1.</div>
+        <div id="emptyBackup" class="empty" hidden data-i18n="empty.backup">Semua aset sudah patuh 3-2-1.</div>
       </div>
     </section>
 
@@ -269,7 +269,7 @@
       </div>
       <div class="panel">
         <header>
-          <h2>Aset terarsip</h2>
+          <h2 data-i18n="p.arsip">Aset terarsip</h2>
           <span class="meta" id="archiveMeta"></span>
         </header>
         <div class="bulkbar" id="archiveBulk" hidden></div>
@@ -277,18 +277,18 @@
           <table>
             <thead>
               <tr>
-                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="archive" aria-label="Pilih semua arsip"></th>
-                <th data-sort="title" aria-sort="none">Nama aset<span class="sort-ind" aria-hidden="true"></span></th>
-                <th data-sort="copies" aria-sort="none">Salinan<span class="sort-ind" aria-hidden="true"></span></th>
-                <th data-sort="storage" aria-sort="none">Penyimpanan<span class="sort-ind" aria-hidden="true"></span></th>
-                <th class="n">Aksi</th>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="archive" data-i18n="pick.archive" aria-label="Pilih semua arsip"></th>
+                <th data-sort="title" aria-sort="none"><span data-i18n="aset.nama">Nama aset</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="copies" aria-sort="none"><span data-i18n="aset.salinan">Salinan</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th data-sort="storage" aria-sort="none"><span data-i18n="aset.penyimpanan">Penyimpanan</span><span class="sort-ind" aria-hidden="true"></span></th>
+                <th class="n" data-i18n="aset.aksi">Aksi</th>
               </tr>
             </thead>
             <tbody id="archiveRows"></tbody>
           </table>
         </div>
         <div class="pager" id="archivePager" hidden></div>
-        <div id="emptyArchive" class="empty" hidden>Belum ada arsip.</div>
+        <div id="emptyArchive" class="empty" hidden data-i18n="empty.arsip">Belum ada arsip.</div>
       </div>
     </section>
 
@@ -299,11 +299,11 @@
           <h1 data-i18n="title.sampah">Tempat sampah</h1>
           <p class="sub" data-i18n="sub.sampah">Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.</p>
         </div>
-        <button class="btn danger" id="emptyTrashBtn" type="button">Hapus semua permanen</button>
+        <button class="btn danger" id="emptyTrashBtn" type="button" data-i18n="action.permanent">Hapus semua permanen</button>
       </div>
       <div class="panel">
         <header>
-          <h2>Item terhapus</h2>
+          <h2 data-i18n="p.trash">Item terhapus</h2>
           <span class="meta" id="trashMeta"></span>
         </header>
         <div class="bulkbar" id="trashBulk" hidden></div>
@@ -311,17 +311,17 @@
           <table>
             <thead>
               <tr>
-                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="trash" aria-label="Pilih semua item"></th>
-                <th>Nama</th>
-                <th>Dihapus pada</th>
-                <th class="n">Aksi</th>
+                <th class="select-col"><input type="checkbox" class="gmail-check" data-selectall="trash" data-i18n="pick.trash" aria-label="Pilih semua item"></th>
+                <th data-i18n="tr.nama">Nama</th>
+                <th data-i18n="tr.dihapus">Dihapus pada</th>
+                <th class="n" data-i18n="aset.aksi">Aksi</th>
               </tr>
             </thead>
             <tbody id="trashRows"></tbody>
           </table>
         </div>
         <div class="pager" id="trashPager" hidden></div>
-        <div id="emptyTrash" class="empty" hidden>Belum ada item di tempat sampah.</div>
+        <div id="emptyTrash" class="empty" hidden data-i18n="empty.sampah">Belum ada item di tempat sampah.</div>
       </div>
     </section>
 
@@ -339,8 +339,8 @@
           <div class="rows">
             <div class="row">
               <div style="flex:1;">
-                <div style="font-weight:500;">Ekspor semua data</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Unduh salinan JSON (aset + lokasi penyimpanan).</div>
+                <div style="font-weight:500;" data-i18n="btn.arsihall">Ekspor semua data</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.exportJson">Unduh salinan JSON (aset + lokasi penyimpanan).</div>
               </div>
               <button class="btn" id="exportBtn2" type="button">Ekspor
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -348,8 +348,8 @@
             </div>
             <div class="row">
               <div style="flex:1;">
-                <div style="font-weight:500;">Impor data</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Ganti data dengan file JSON.</div>
+                <div style="font-weight:500;" data-i18n="btn.imporall">Impor data</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.importReplace">Ganti data dengan file JSON.</div>
               </div>
               <button class="btn" id="importBtn2" type="button">Impor
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -357,28 +357,28 @@
             </div>
             <div class="row">
               <div style="flex:1;">
-                <div style="font-weight:500;">Muat data contoh</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Isi 50 aset dummy untuk uji tampilan live.</div>
+                <div style="font-weight:500;" data-i18n="btn.mudata">Muat data contoh</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.loadDemo">Isi 50 aset dummy untuk uji tampilan live.</div>
               </div>
-              <button class="btn" id="seedDemoBtn" type="button">Muat 50</button>
+              <button class="btn" id="seedDemoBtn" type="button" data-i18n="btn.mudata">Muat 50</button>
             </div>
             <div class="row">
               <div style="flex:1;">
-                <div style="font-weight:500;">Hapus semua data</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Tindakan ini tidak dapat dibatalkan.</div>
+                <div style="font-weight:500;" data-i18n="btn.hapusall">Hapus semua data</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.dangerWarn">Tindakan ini tidak dapat dibatalkan.</div>
               </div>
-              <button class="btn" id="clearBtn" type="button" style="color:var(--negative);border-color:var(--negative);">Hapus</button>
+              <button class="btn" id="clearBtn" type="button" data-i18n="btn.hapus" style="color:var(--negative);border-color:var(--negative);">Hapus</button>
             </div>
           </div>
           <input type="file" id="importFile" accept="application/json" hidden>
         </div>
         <div class="panel">
-          <header><h2>Preferensi</h2></header>
+          <header><h2 data-i18n="prefs.label">Preferensi</h2></header>
           <div class="rows">
             <div class="row">
               <div style="flex:1;">
                 <div style="font-weight:500;">Dark mode</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;">Aktifkan tampilan gelap untuk seluruh aplikasi.</div>
+                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="dark.help">Aktifkan tampilan gelap untuk seluruh aplikasi.</div>
               </div>
               <input type="checkbox" id="darkModeToggle" class="switch" aria-label="Dark mode">
             </div>
@@ -386,12 +386,12 @@
         </div>
         <div class="panel">
           <header><h2>Tentang</h2></header>
-          <p style="color:var(--muted);font-size:var(--fs-body);line-height:1.5;">
+          <p data-i18n="about.text" style="color:var(--muted);font-size:var(--fs-body);line-height:1.5;">
             Vault mencatat di mana file dan folder Anda disimpan. Lokasi penyimpanan dikelola sekali di halaman
             Lokasi penyimpanan, lalu aset cukup memilih lokasi dari dropdown. Setiap salinan punya peran
             primary, secondary, atau offsite untuk strategi backup 3-2-1.
           </p>
-          <p class="sub" style="margin-top:8px;color:var(--faint);">Data disimpan lokal di perangkat ini. Tidak ada server.</p>
+          <p class="sub" style="margin-top:8px;color:var(--faint);" data-i18n="about.data">Data disimpan lokal di perangkat ini. Tidak ada server.</p>
         </div>
       </div>
     </section>
@@ -402,24 +402,24 @@
 <div class="modal-backdrop" id="assetModalBackdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
     <header>
-      <h2 id="assetModalTitle">Tambah aset</h2>
+      <h2 id="assetModalTitle" data-i18n="btn.addAsset">Tambah aset</h2>
     </header>
     <form id="assetForm">
       <div class="field">
-        <label for="aTitle">Nama aset</label>
+        <label for="aTitle" data-i18n="aset.nama">Nama aset</label>
         <input class="input" id="aTitle" required placeholder="Mis. Foto liburan Bali 2024">
       </div>
       <div class="field">
-        <label for="aTags">Tag (pisahkan dengan koma)</label>
+        <label for="aTags" data-i18n="m2.tags">Tag (pisahkan dengan koma)</label>
         <input class="input" id="aTags" placeholder="foto, 2024, pribadi">
       </div>
       <div class="field">
-        <label for="aNotes">Catatan</label>
+        <label for="aNotes" data-i18n="m2.notes">Catatan</label>
         <textarea class="input" id="aNotes" rows="2" placeholder="Detail tambahan…"></textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
-        <button type="button" class="btn" id="assetModalCancel">Batal</button>
-        <button type="submit" class="btn primary">Simpan</button>
+        <button type="button" class="btn" id="assetModalCancel" data-i18n="btn.batal">Batal</button>
+        <button type="submit" class="btn primary" data-i18n="btn.simpan">Simpan</button>
       </div>
     </form>
   </div>
@@ -429,16 +429,16 @@
 <div class="modal-backdrop" id="detailBackdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" style="width:min(640px,100%);">
     <header>
-      <h2 id="detailTitle">Detail aset</h2>
+      <h2 id="detailTitle" data-i18n="btn.detailaset">Detail aset</h2>
       <div style="display:flex;gap:4px;align-items:center;">
-        <button class="btn ghost" id="detailEdit" type="button">Ubah aset</button>
-        <button class="btn ghost" id="detailClose" type="button" aria-label="Tutup">Tutup</button>
+        <button class="btn ghost" id="detailEdit" type="button" data-i18n="btn.ubahaset">Ubah aset</button>
+        <button class="btn ghost" id="detailClose" type="button" data-i18n="btn.tutup" aria-label="Tutup">Tutup</button>
       </div>
     </header>
     <div id="detailBody"></div>
     <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0;">
-    <p style="font-weight:500;font-size:var(--fs-body);margin-bottom:2px;">Tambah salinan</p>
-    <p class="sub">Pilih penyimpanan, lalu isi path spesifik folder atau file aset ini.</p>
+    <p style="font-weight:500;font-size:var(--fs-body);margin-bottom:2px;" data-i18n="btn.addCopyLabel">Tambah salinan</p>
+    <p class="sub" data-i18n="m2.locHint">Pilih penyimpanan, lalu isi path spesifik folder atau file aset ini.</p>
     <form id="attachForm" class="copy-add-row">
       <select class="input" id="lLocation" aria-label="Pilih lokasi penyimpanan"></select>
       <select class="input role-select" id="lRole" aria-label="Peran backup">
@@ -447,9 +447,9 @@
         <option value="offsite">Offsite</option>
       </select>
       <input class="input" id="lPath" placeholder="Path folder/file" aria-label="Path spesifik">
-      <button type="submit" class="btn primary">+ Tambah</button>
+      <button type="submit" class="btn primary" data-i18n="act.addCopy">+ Tambah</button>
     </form>
-    <p id="lNoStorage" class="sub" hidden>Belum ada lokasi penyimpanan. <a href="#/storage" id="lGoStorage" style="text-decoration:underline;">Kelola di halaman Lokasi penyimpanan</a>.</p>
+    <p id="lNoStorage" class="sub" hidden>Belum ada lokasi penyimpanan. <a href="#/storage" id="lGoStorage" style="text-decoration:underline;" data-i18n="m2.goStorage">Kelola di halaman Lokasi penyimpanan</a>.</p>
   </div>
 </div>
 
@@ -457,16 +457,16 @@
 <div class="modal-backdrop" id="storageModalBackdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="storageModalTitle">
     <header>
-      <h2 id="storageModalTitle">Tambah lokasi penyimpanan</h2>
-      <button class="btn ghost" id="storageModalClose" type="button" aria-label="Tutup">Tutup</button>
+      <h2 id="storageModalTitle" data-i18n="btn.smTitle">Tambah lokasi penyimpanan</h2>
+      <button class="btn ghost" id="storageModalClose" type="button" data-i18n="btn.tutup" aria-label="Tutup">Tutup</button>
     </header>
     <form id="storageForm">
       <div class="field">
-        <label for="smName">Nama penyimpanan</label>
+        <label for="smName" data-i18n="m2.storageName">Nama penyimpanan</label>
         <input class="input" id="smName" required placeholder="Google Drive, Samsung T7 1TB, WD Blue 1TB…">
       </div>
       <div class="field">
-        <label for="smType">Tipe penyimpanan</label>
+        <label for="smType" data-i18n="m2.storageType">Tipe penyimpanan</label>
         <select class="input" id="smType" required>
           <option value="cloud">Cloud drive</option>
           <option value="hdd">HDD</option>
@@ -476,16 +476,16 @@
           <option value="object">Object Storage</option>
           <option value="tape">Magnetic Tape</option>
           <option value="optical">Optical Disc</option>
-          <option value="other">Lainnya</option>
+          <option value="other" data-i18n="type.other">Lainnya</option>
         </select>
       </div>
       <div class="field">
-        <label for="smPath">Path umum penyimpanan</label>
+        <label for="smPath" data-i18n="m2.storagePath">Path umum penyimpanan</label>
         <input class="input" id="smPath" required placeholder="E:\ atau https://drive.google.com">
-        <p class="hint">Path umum atau link penyimpanan. Path spesifik folder atau file tiap aset diisi saat menambah salinan.</p>
+        <p class="hint" data-i18n="m2.storagePathHint">Path umum atau link penyimpanan. Path spesifik folder atau file tiap aset diisi saat menambah salinan.</p>
       </div>
       <div class="field">
-        <label for="smNote">Catatan</label>
+        <label for="smNote" data-i18n="m2.notes">Catatan</label>
         <textarea class="input" id="smNote" rows="2" placeholder="Opsional"></textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
