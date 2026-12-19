@@ -50,6 +50,7 @@ const I18N = {
     'btn.tutup': 'Close', 'btn.batal': 'Cancel', 'btn.simpan': 'Save', 'btn.ubahaset': 'Edit asset', 'btn.detailaset': 'Asset details',
     'btn.arsihall': 'Export all data', 'btn.imporall': 'Import data', 'btn.mudata': 'Load sample data', 'btn.hapusall': 'Delete all data', 'btn.hapus': 'Delete',
     'btn.smTitle': 'Add storage location',
+  'card.link': 'View & add locations',
     'act.addAsset': '+ Add asset', 'act.addStorage': '+ Add storage location', 'act.addCopy': '+ Add', 'act.edit': 'Edit', 'act.detail': 'Detail', 'sum.0': 'no copies', 'sum.1': '1 copy', 'sum.2': '2 copies', 'sum.total': 'assets still incomplete', 'sum.media': 'media differ', 'sum.offsiteYes': 'Offsite available', 'sum.offsiteNo': 'No offsite', 'meta.aktif': 'N active', 'meta.item': 'N items', 'meta.terarsip': 'N archived', 'meta.loc': 'N locations', 'meta.dipakai': 'N used', 'meta.aset': 'N assets', 'loc.unused': 'Not used', 'loc.archived': '(archived)', 'loc.moreSuffix': 'more', 'type.other': 'Other', 'btn.smTitleEdit': 'Edit storage location', 'filter.typeAll': 'All types', 'h2.active': 'Active assets', 'h2.backupWarn': 'Heads up', 'btn.exportJson': 'Download JSON copies (assets + storage locations).', 'btn.importReplace': 'Replace data with a JSON file.', 'btn.loadDemo': 'Fill 50 dummy assets for live testing.', 'btn.dangerWarn': 'This action cannot be undone.', 'kpi.totalLoc': 'Total locations', 'btn.addCopyLabel': 'Add copy', 'btn.addAsset': 'Add asset', 'meta.backupHint': 'Click an asset to view & add location.', 'prefs.label': 'Preferences', 'dark.help': 'Enable dark mode for the entire app.', 'about.title': 'About', 'about.data': 'Data is stored locally on this device. No server.', 'm2.tags': 'Tags (comma-separated)', 'm2.notes': 'Notes', 'm2.storageName': 'Storage name', 'm2.storageType': 'Storage type', 'm2.storagePath': 'General path of storage', 'm2.storagePathHint': 'General path or storage link. Specific folder/file path per asset is set when adding a copy.', 'm2.locHint': 'Pick a storage, then fill the specific folder/file path of this asset.', 'm2.goStorage': 'Manage on the Storage locations page', 'about.text': 'Vault records where your files and folders are stored.Vault records where your files and folders are stored. Storage locations are managed in one place on the Storage locations page, then assets just need to pick locations from the dropdown. Each copy has a primary, secondary, or offsite role for the 3-2-1 strategy.',
 
   },
@@ -79,6 +80,8 @@ const I18N = {
     'btn.tutup': 'Tutup', 'btn.batal': 'Batal', 'btn.simpan': 'Simpan', 'btn.ubahaset': 'Ubah aset', 'btn.detailaset': 'Detail aset',
     'btn.arsihall': 'Ekspor semua data', 'btn.imporall': 'Impor data', 'btn.mudata': 'Muat data contoh', 'btn.hapusall': 'Hapus semua data', 'btn.hapus': 'Hapus',
     'btn.smTitle': 'Tambah lokasi penyimpanan',
+  'card.link': '查看并添加位置',
+  'card.link': 'Lihat & tambah lokasi',
     'act.addAsset': '+ Tambah aset', 'act.addStorage': '+ Tambah lokasi', 'act.addCopy': '+ Tambah', 'act.edit': 'Ubah', 'act.detail': 'Detail', 'sum.0': 'tanpa salinan', 'sum.1': '1 salinan', 'sum.2': '2 salinan', 'sum.total': 'aset belum lengkap', 'sum.media': 'media berbeda', 'sum.offsiteYes': 'Offsite ada', 'sum.offsiteNo': 'Tanpa offsite', 'meta.aktif': 'N aktif', 'meta.item': 'N item', 'meta.terarsip': 'N terarsip', 'meta.loc': 'N lokasi', 'meta.dipakai': 'N dipakai', 'meta.aset': 'N aset', 'loc.unused': 'Belum dipakai', 'loc.archived': '(arsip)', 'loc.moreSuffix': 'lainnya', 'type.other': 'Lainnya', 'btn.smTitleEdit': 'Ubah lokasi penyimpanan', 'filter.typeAll': 'Semua tipe', 'h2.active': 'Aset aktif', 'h2.backupWarn': 'Perlu perhatian', 'btn.exportJson': 'Unduh salinan JSON (aset + lokasi penyimpanan).', 'btn.importReplace': 'Ganti data dengan file JSON.', 'btn.loadDemo': 'Isi 50 aset dummy untuk uji tampilan live.', 'btn.dangerWarn': 'Tindakan ini tidak dapat dibatalkan.', 'kpi.totalLoc': 'Total lokasi', 'btn.addCopyLabel': 'Tambah salinan', 'btn.addAsset': 'Tambah aset', 'meta.backupHint': 'Klik aset untuk melihat & menambah lokasi', 'prefs.label': 'Preferensi', 'dark.help': 'Aktifkan tampilan gelap untuk seluruh aplikasi.', 'about.title': 'Tentang', 'about.data': 'Data disimpan lokal di perangkat ini. Tidak ada server.', 'm2.tags': 'Tag (pisahkan dengan koma)', 'm2.notes': 'Catatan', 'm2.storageName': 'Nama penyimpanan', 'm2.storageType': 'Tipe penyimpanan', 'm2.storagePath': 'Path umum penyimpanan', 'm2.storagePathHint': 'Path umum atau link penyimpanan. Path spesifik folder atau file tiap aset diisi saat menambah salinan.', 'm2.locHint': 'Pilih penyimpanan, lalu isi path spesifik folder atau file aset ini.', 'm2.goStorage': 'Kelola di halaman Lokasi penyimpanan', 'about.text': 'Vault mencatat di mana file dan folder Anda disimpan. Lokasi penyimpanan dikelola sekali di halaman Lokasi penyimpanan, lalu aset cukup memilih lokasi dari dropdown. Setiap salinan punya peran primary, secondary, atau offsite untuk strategi backup 3-2-1.',
 
   },
@@ -611,7 +614,7 @@ function renderBulk(elId, view) {
   const n = selection[view].size;
   if (n === 0) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
-  el.innerHTML = `<span class="bulk-count">${n} ${t('bulk.dipilih').replace('N', n)}</span>` +
+  el.innerHTML = `<span class="bulk-count">${t('bulk.dipilih').replace('N', n)}</span>` +
     bulkActions[view].map(a => `<button class="bulk-btn ${a.cls || ''}" data-action="${a.action}" data-view="${view}" type="button">${a.label}</button>`).join('') +
     `<button class="bulk-btn clear" data-action="bulk-clear" data-view="${view}" type="button">${t('action.batal')}</button>`;
 }
@@ -677,10 +680,10 @@ function renderPager(elId, view, m) {
   const from = m.start + 1;
   const to = Math.min(m.start + PAGE_SIZE, m.total);
   el.innerHTML = `
-    <span class="pager-info">${from}–${to} dari ${m.total}</span>
-    <button class="pager-btn" data-action="page" data-view="${view}" data-page="${m.page - 1}" type="button" ${m.page <= 1 ? 'disabled' : ''} aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+    <span class="pager-info">${from}–${to} ${t('pager.of')} ${m.total}</span>
+    <button class="pager-btn" data-action="page" data-view="${view}" data-page="${m.page - 1}" type="button" ${m.page <= 1 ? 'disabled' : ''} aria-label="${t('pager.prevAria')}">${t('pager.prev')}</button>
     <span class="pager-info">${m.page} / ${m.pages}</span>
-    <button class="pager-btn" data-action="page" data-view="${view}" data-page="${m.page + 1}" type="button" ${m.page >= m.pages ? 'disabled' : ''} aria-label="Halaman berikutnya">Berikutnya ›</button>
+    <button class="pager-btn" data-action="page" data-view="${view}" data-page="${m.page + 1}" type="button" ${m.page >= m.pages ? 'disabled' : ''} aria-label="${t('pager.nextAria')}">${t('pager.next')}</button>
   `;
 }
 
@@ -692,7 +695,7 @@ function renderAssets() {
   const m = pageSlice('bookmarks', filtered);
   const rows = m.rows;
   pruneSelection('bookmarks', data.assets.filter(a => !a.archived).map(a => a.id));
-  viewportIds.bookmarks = filtered.map(a => a.id);
+  viewportIds.bookmarks = m.rows.map(a => a.id);
   const tbody = $('#assetRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
@@ -751,7 +754,7 @@ function renderArchive() {
   const m = pageSlice('archive', filtered);
   const rows = m.rows;
   pruneSelection('archive', data.assets.filter(a => a.archived).map(a => a.id));
-  viewportIds.archive = filtered.map(a => a.id);
+  viewportIds.archive = m.rows.map(a => a.id);
   const tbody = $('#archiveRows');
   tbody.innerHTML = rows.map(a => {
     const c = compliance(a);
@@ -804,7 +807,7 @@ function renderTrash() {
   const m = pageSlice('trash', all);
   const entries = m.rows;
   pruneSelection('trash', data.trash.map(e => e.id));
-  viewportIds.trash = all.map(e => e.id);
+  viewportIds.trash = m.rows.map(e => e.id);
   const tbody = $('#trashRows');
   tbody.innerHTML = entries.map(e => {
     const name = e.name || (e.kind === 'asset'
@@ -816,7 +819,7 @@ function renderTrash() {
       <td class="cell-name" data-label="Nama">${escapeHtml(name)}</td>
       <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
       <td class="n" data-label="Aksi">
-        <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">Pulihkan</button>
+        <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">${t('action.pulihkan')}</button>
         <button class="action-btn danger" data-action="permanent" data-kind="${e.kind}" data-id="${e.id}" type="button">${t('action.permanent')}</button>
       </td>
     </tr>`;
@@ -863,7 +866,7 @@ function renderLocations() {
   const m = pageSlice('storage', filtered);
   const rows = m.rows;
   pruneSelection('storage', data.storage.map(s => s.id));
-  viewportIds.storage = filtered.map(s => s.id);
+  viewportIds.storage = m.rows.map(s => s.id);
 
   const tbody = $('#locRows');
   tbody.innerHTML = rows.map(s => {
@@ -984,7 +987,7 @@ function renderDetailBody(a) {
         <div class="copy-row">
           <div class="copy-name">
             <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
-            <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="Klik untuk mengubah path spesifik">${escapeHtml(path) || '-'}</button>
+            <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="${t('m2.copyPathTitle')}">${escapeHtml(path) || '-'}</button>
           </div>
           ${typeBadge(s.type)}
           ${roleSelectHtml(role, `data-action="detailrole" data-asset="${a.id}" data-loc="${s.id}"`, 'Peran ' + s.name)}
@@ -1110,7 +1113,7 @@ document.addEventListener('keydown', (e) => {
 function openAssetModal(id = null) {
   editingId = id;
   const a = id ? data.assets.find(x => x.id === id) : null;
-  $('#assetModalTitle').textContent = id ? 'Ubah aset' : 'Tambah aset';
+  $('#assetModalTitle').textContent = id ? t('btn.ubahaset') : t('btn.addAsset');
   $('#aTitle').value = a?.title || '';
   $('#aTags').value = (a?.tags || []).join(', ');
   $('#aNotes').value = a?.notes || '';
@@ -1317,6 +1320,9 @@ document.addEventListener('change', (e) => {
 });
 
 /* Gmail-style selection */
+let lastClickedId = null;
+let shiftKeyPressed = false;
+
 document.addEventListener('change', (e) => {
   const all = e.target.closest('input[data-selectall]');
   if (all) {
@@ -1331,9 +1337,60 @@ document.addEventListener('change', (e) => {
   if (!cell) return;
   const view = cell.dataset.select;
   const id = cell.dataset.id;
+
+  // Shift+click: select all items between lastClickedId and current id
+  if (shiftKeyPressed && lastClickedId) {
+    const allIds = viewportIds[view] || [];
+    const startIdx = allIds.indexOf(lastClickedId);
+    const endIdx = allIds.indexOf(id);
+    if (startIdx >= 0 && endIdx >= 0) {
+      const minIdx = Math.min(startIdx, endIdx);
+      const maxIdx = Math.max(startIdx, endIdx);
+      allIds.slice(minIdx, maxIdx + 1).forEach(id => {
+        if (!selection[view].has(id)) selection[view].add(id);
+      });
+    }
+    shiftKeyPressed = false;
+    lastClickedId = null;
+    refreshCurrent();
+    return;
+  }
+
+  // Track last clicked item for potential shift+click
+  lastClickedId = id;
+  shiftKeyPressed = e.shiftKey;
+
   if (cell.checked) selection[view].add(id);
   else selection[view].delete(id);
   refreshCurrent();
+});
+
+document.addEventListener('click', (e) => {
+  const cell = e.target.closest('input[data-select]');
+  if (!cell) return;
+  const view = cell.dataset.select;
+  const id = cell.dataset.id;
+
+  if (shiftKeyPressed && lastClickedId) {
+    // Shift+click: select all items between lastClickedId and current id
+    const allIds = viewportIds[view] || [];
+    const startIdx = allIds.indexOf(lastClickedId);
+    const endIdx = allIds.indexOf(id);
+    if (startIdx >= 0 && endIdx >= 0) {
+      const minIdx = Math.min(startIdx, endIdx);
+      const maxIdx = Math.max(startIdx, endIdx);
+      allIds.slice(minIdx, maxIdx + 1).forEach(id => {
+        if (!selection[view].has(id)) selection[view].add(id);
+      });
+    }
+    shiftKeyPressed = false;
+    lastClickedId = null;
+    refreshCurrent();
+    return;
+  }
+
+  lastClickedId = id;
+  shiftKeyPressed = e.shiftKey;
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1396,7 +1453,7 @@ function renderBackup() {
     incomplete = incompleteAll.filter(a => String(compliance(a).n) === backupFilter);
   }
   if (incomplete.length === 0) {
-    list.innerHTML = `<p class="sub" style="padding:16px;">Tidak ada aset dengan kategori ini.</p>`;
+    list.innerHTML = `<p class="sub" style="padding:16px;">${t('empty.backupNone')}</p>`;
     return;
   }
 
@@ -1419,7 +1476,7 @@ function renderBackup() {
             <div class="copy-row">
               <div class="copy-name">
                 <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
-                <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="Klik untuk mengubah path spesifik">${escapeHtml(path) || '-'}</button>
+                <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="${t('m2.copyPathTitle')}">${escapeHtml(path) || '-'}</button>
               </div>
               ${typeBadge(s.type)}
               <span class="role-pill ${role === 'primary' ? 'primary' : role === 'offsite' ? 'offsite' : ''}">${escapeHtml(ROLE_LABEL[role] || role)}</span>
@@ -1427,7 +1484,7 @@ function renderBackup() {
           `).join('')}
         </div>
         <div style="margin-top:10px;">
-          <button class="card-link" data-action="detail" data-id="${a.id}" type="button">>${t('card.link')}</button>
+          <button class="card-link" data-action="detail" data-id="${a.id}" type="button">${t('card.link')}</button>
         </div>
       </div>
     `;
