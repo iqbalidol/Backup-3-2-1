@@ -138,15 +138,15 @@
             <tbody id="assetRows"></tbody>
           </table>
         </div>
+        <div class="asset-list-sortbar" id="assetSortbar" hidden>
+          <span class="sub" data-i18n="asset.sort">Sort</span>
+          <button type="button" class="sort-btn" data-sort="title"><span data-i18n="aset.nama">Nama aset</span><span class="sort-ind" aria-hidden="true"></span></button>
+          <button type="button" class="sort-btn" data-sort="status"><span data-i18n="asset.status">Status</span><span class="sort-ind" aria-hidden="true"></span></button>
+          <button type="button" class="sort-btn" data-sort="copies"><span data-i18n="aset.salinan">Salinan</span><span class="sort-ind" aria-hidden="true"></span></button>
+          <button type="button" class="sort-btn" data-sort="storage"><span data-i18n="aset.penyimpanan">Penyimpanan</span><span class="sort-ind" aria-hidden="true"></span></button>
+          <button type="button" class="sort-btn" data-sort="tags"><span data-i18n="aset.tag">Tag</span><span class="sort-ind" aria-hidden="true"></span></button>
+        </div>
         <div id="assetListView" hidden>
-          <div class="asset-list-sortbar">
-            <span class="sub" data-i18n="asset.sort">Sort</span>
-            <button type="button" class="sort-btn" data-sort="title"><span data-i18n="aset.nama">Nama aset</span><span class="sort-ind" aria-hidden="true"></span></button>
-            <button type="button" class="sort-btn" data-sort="status"><span data-i18n="asset.status">Status</span><span class="sort-ind" aria-hidden="true"></span></button>
-            <button type="button" class="sort-btn" data-sort="copies"><span data-i18n="aset.salinan">Salinan</span><span class="sort-ind" aria-hidden="true"></span></button>
-            <button type="button" class="sort-btn" data-sort="storage"><span data-i18n="aset.penyimpanan">Penyimpanan</span><span class="sort-ind" aria-hidden="true"></span></button>
-            <button type="button" class="sort-btn" data-sort="tags"><span data-i18n="aset.tag">Tag</span><span class="sort-ind" aria-hidden="true"></span></button>
-          </div>
           <div id="assetListBody" class="asset-tile-grid"></div>
         </div>
         <div class="asset-card-grid" id="assetCardsView" hidden></div>

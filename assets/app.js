@@ -829,9 +829,11 @@ function renderAssets() {
   const tableWrap = $('#assetTableWrap');
   const listView = $('#assetListView');
   const cardsView = $('#assetCardsView');
+  const sortbar = $('#assetSortbar');
   if (tableWrap) tableWrap.hidden = viewMode !== 'details';
   if (listView) listView.hidden = viewMode !== 'list';
   if (cardsView) cardsView.hidden = viewMode !== 'cards';
+  if (sortbar) sortbar.hidden = !(viewMode === 'list' || viewMode === 'cards');
   if (viewMode === 'list') {
     const listBody = $('#assetListBody');
     if (listBody) {
