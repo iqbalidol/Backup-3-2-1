@@ -27,6 +27,9 @@ const I18N = {
   en: {
     'nav.aset': 'Assets', 'nav.lokasi': 'Storage locations', 'nav.backup': 'Backup 3-2-1', 'nav.arsip': 'Archive', 'nav.pengaturan': 'Settings', 'nav.sampah': 'Trash',
     'group.lokasi': 'Locations', 'group.pengaturan': 'Settings', 'group.sampah': 'Trash',
+    'sub.settingsNew': 'Manage your data and preferences', 'settings.cardData': 'Data and backup', 'settings.cardPrefs': 'Preferences', 'settings.cardDev': 'Developer', 'settings.cardDanger': 'Danger zone', 'settings.exportTitle': 'Export all data', 'settings.exportHelpPrefix': 'Last export: ', 'settings.importTitle': 'Import data', 'settings.importHelp': 'Replace or merge from a JSON file', 'settings.viewFormat': 'View format', 'settings.exportBtn': 'Export', 'settings.importBtn': 'Import', 'settings.langTitle': 'Language', 'settings.darkTitle': 'Dark mode', 'settings.loadTitle': 'Load sample data', 'settings.loadHelp': 'Fill 50 dummy assets for testing', 'settings.loadBtn': 'Load', 'settings.deleteTitle': 'Delete all data', 'settings.deleteHelp': 'Permanent. Type DELETE to confirm.', 'settings.deleteBtn': 'Delete', 'settings.footer': 'Data is stored locally on this device. No server.', 'settings.jsonFormatTitle': 'JSON format', 'settings.copy': 'Copy', 'settings.downloadTemplate': 'Download template', 'settings.importPreviewPrefix': 'File contains ', 'settings.importReplace': 'Replace', 'settings.importMerge': 'Merge', 'settings.importConfirmTitle': 'Import data', 'settings.importConfirm': 'Confirm import', 'settings.deleteConfirmTitle': 'Delete all data', 'settings.deleteConfirmText': 'Type DELETE to confirm.', 'settings.deleteConfirmDo': 'Confirm delete', 'settings.exportToast': 'Export successful', 'settings.importToast': 'Import successful', 'settings.deleteToast': 'All data deleted', 'title.settings': 'Settings', 'settings.exportHelp': 'Last export: {date} · {count} assets',
+    'settings.importInvalid': 'Invalid JSON file (version must be 4).',
+    'settings.importPreview': 'File contains {n} assets, {m} storage locations', 'settings.neverExport': 'Never', 'settings.loadConfirm': 'Load 50 sample assets? Current data will be replaced.', 'trash.emptyConfirm': 'Delete all items in trash? This cannot be undone.',
     'brand.workspace': 'Workspace', 'brand.pribadi': 'Personal', 'lang.label': 'Language',
     'aset.nama': 'Asset name', 'aset.salinan': 'Copies', 'aset.penyimpanan': 'Storage', 'aset.tag': 'Tags', 'aset.aksi': 'Actions', 'aset.pilih': 'Select',
     'kpi.total': 'Total assets', 'kpi.patuh': '3-2-1 compliant', 'kpi.belum': 'Incomplete', 'kpi.salinan': 'Total copies',
@@ -38,7 +41,7 @@ const I18N = {
     'title.backup': 'Backup 3-2-1', 'sub.backup': 'Assets that do not yet have 3 copies across 2 media + 1 offsite.',
     'title.arsip': 'Archive', 'sub.arsip': 'Assets that are no longer active.',
     'title.sampah': 'Trash', 'sub.sampah': 'Deleted assets and locations. Automatically purged after 30 days.',
-    'title.pengaturan': 'Settings', 'sub.pengaturan': 'Data, export, import.',
+    'title.pengaturan': 'Settings', 'sub.pengaturan': 'Manage your data and preferences',
     'loc.pen': 'Storage', 'loc.tipe': 'Type', 'loc.path': 'General path', 'loc.pakai': 'Used by',
     'tr.nama': 'Name', 'tr.dihapus': 'Deleted on',
     'p.arsip': 'Archived assets', 'p.trash': 'Deleted items',
@@ -51,12 +54,15 @@ const I18N = {
     'btn.arsihall': 'Export all data', 'btn.imporall': 'Import data', 'btn.mudata': 'Load sample data', 'btn.hapusall': 'Delete all data', 'btn.hapus': 'Delete',
     'btn.smTitle': 'Add storage location',
   'card.link': 'View & add locations',
-    'act.addAsset': '+ Add asset', 'act.addStorage': '+ Add storage location', 'act.addCopy': '+ Add', 'act.edit': 'Edit', 'act.detail': 'Detail', 'sum.0': 'no copies', 'sum.1': '1 copy', 'sum.2': '2 copies', 'sum.total': 'assets still incomplete', 'sum.media': 'media differ', 'sum.offsiteYes': 'Offsite available', 'sum.offsiteNo': 'No offsite', 'meta.aktif': 'N active', 'meta.item': 'N items', 'meta.terarsip': 'N archived', 'meta.loc': 'N locations', 'meta.dipakai': 'N used', 'meta.aset': 'N assets', 'loc.unused': 'Not used', 'loc.archived': '(archived)', 'loc.moreSuffix': 'more', 'type.other': 'Other', 'btn.smTitleEdit': 'Edit storage location', 'filter.typeAll': 'All types', 'h2.active': 'Active assets', 'h2.backupWarn': 'Heads up', 'btn.exportJson': 'Download JSON copies (assets + storage locations).', 'btn.importReplace': 'Replace data with a JSON file.', 'btn.loadDemo': 'Fill 50 dummy assets for live testing.', 'btn.dangerWarn': 'This action cannot be undone.', 'kpi.totalLoc': 'Total locations', 'btn.addCopyLabel': 'Add copy', 'btn.addAsset': 'Add asset', 'meta.backupHint': 'Click an asset to view & add location.', 'prefs.label': 'Preferences', 'dark.help': 'Enable dark mode for the entire app.', 'about.title': 'About', 'about.data': 'Data is stored locally on this device. No server.', 'm2.tags': 'Tags (comma-separated)', 'm2.notes': 'Notes', 'm2.storageName': 'Storage name', 'm2.storageType': 'Storage type', 'm2.storagePath': 'General path of storage', 'm2.storagePathHint': 'General path or storage link. Specific folder/file path per asset is set when adding a copy.', 'm2.locHint': 'Pick a storage, then fill the specific folder/file path of this asset.', 'm2.goStorage': 'Manage on the Storage locations page', 'about.text': 'Vault records where your files and folders are stored.Vault records where your files and folders are stored. Storage locations are managed in one place on the Storage locations page, then assets just need to pick locations from the dropdown. Each copy has a primary, secondary, or offsite role for the 3-2-1 strategy.',
+    'act.addAsset': '+ Add asset', 'act.addStorage': '+ Add storage location', 'act.addCopy': '+ Add', 'act.edit': 'Edit', 'act.detail': 'Detail', 'sum.0': 'no copies', 'sum.1': '1 copy', 'sum.2': '2 copies', 'sum.total': 'assets still incomplete', 'sum.media': 'media differ', 'sum.offsiteYes': 'Offsite available', 'sum.offsiteNo': 'No offsite', 'meta.aktif': 'N active', 'meta.item': 'N items', 'meta.terarsip': 'N archived', 'meta.loc': 'N locations', 'meta.dipakai': 'N used', 'meta.aset': 'N assets', 'loc.unused': 'Not used', 'loc.archived': '(archived)', 'loc.moreSuffix': 'more', 'type.other': 'Other', 'btn.smTitleEdit': 'Edit storage location', 'filter.typeAll': 'All types', 'h2.active': 'Active assets', 'h2.backupWarn': 'Heads up', 'btn.exportJson': 'Download JSON copies (assets + storage locations).', 'btn.importReplace': 'Replace data with a JSON file.', 'btn.loadDemo': 'Fill 50 dummy assets for live testing.', 'btn.dangerWarn': 'This action cannot be undone.', 'kpi.totalLoc': 'Total locations', 'btn.addCopyLabel': 'Add copy', 'btn.addAsset': 'Add asset', 'meta.backupHint': 'Click an asset to view & add location.', 'prefs.label': 'Preferences', 'dark.help': 'Enable dark mode for the entire app.', 'about.title': 'About', 'about.data': 'Data is stored locally on this device. No server.', 'm2.tags': 'Tags (comma-separated)', 'm2.notes': 'Notes', 'm2.storageName': 'Storage name', 'm2.storageType': 'Storage type', 'm2.storagePath': 'General path of storage', 'm2.storagePathHint': 'General path or storage link. Specific folder/file path per asset is set when adding a copy.', 'm2.locHint': 'Pick a storage, then fill the specific folder/file path of this asset.', 'm2.goStorage': 'Manage on the Storage locations page', 'about.text': 'Vault records where your files and folders are stored. Storage locations are managed in one place on the Storage locations page, then assets just need to pick locations from the dropdown. Each copy has a primary, secondary, or offsite role for the 3-2-1 strategy.',
 
   },
   id: {
     'nav.aset': 'Aset', 'nav.lokasi': 'Lokasi penyimpanan', 'nav.backup': 'Backup 3-2-1', 'nav.arsip': 'Arsip', 'nav.pengaturan': 'Pengaturan', 'nav.sampah': 'Tempat sampah',
     'group.lokasi': 'Lokasi', 'group.pengaturan': 'Pengaturan', 'group.sampah': 'Sampah',
+    'sub.settingsNew': 'Kelola data dan preferensi', 'settings.cardData': 'Data dan backup', 'settings.cardPrefs': 'Preferensi', 'settings.cardDev': 'Pengembang', 'settings.cardDanger': 'Zona bahaya', 'settings.exportTitle': 'Ekspor semua data', 'settings.exportHelpPrefix': 'Ekspor terakhir: ', 'settings.importTitle': 'Impor data', 'settings.importHelp': 'Ganti atau gabung dari file JSON', 'settings.viewFormat': 'Lihat format', 'settings.exportBtn': 'Ekspor', 'settings.importBtn': 'Impor', 'settings.langTitle': 'Bahasa', 'settings.darkTitle': 'Tampilan gelap', 'settings.loadTitle': 'Muat data contoh', 'settings.loadHelp': 'Isi 50 aset dummy untuk uji tampilan live.', 'settings.loadBtn': 'Muat', 'settings.deleteTitle': 'Hapus semua data', 'settings.deleteHelp': 'Tindakan ini tidak dapat dibatalkan. Ketik DELETE untuk mengonfirmasi.', 'settings.deleteBtn': 'Hapus', 'settings.footer': 'Data disimpan lokal di perangkat ini. Tidak ada server.', 'settings.jsonFormatTitle': 'Format JSON', 'settings.copy': 'Salin', 'settings.downloadTemplate': 'Unduh templat', 'settings.importPreviewPrefix': 'File berisi ', 'settings.importReplace': 'Ganti', 'settings.importMerge': 'Gabung', 'settings.importConfirmTitle': 'Import data', 'settings.importConfirm': 'Konfirmasi impor', 'settings.deleteConfirmTitle': 'Hapus semua data', 'settings.deleteConfirmText': 'Ketik DELETE untuk mengonfirmasi.', 'settings.deleteConfirmDo': 'Konfirmasi hapus', 'settings.exportToast': 'Ekspor berhasil', 'settings.importToast': 'Impor berhasil', 'settings.deleteToast': 'Semua data dihapus', 'title.settings': 'Pengaturan', 'settings.exportHelp': 'Ekspor terakhir: {date} · {count} item',
+    'settings.importInvalid': 'File JSON tidak valid (versi harus 4).',
+    'settings.importPreview': 'File berisi {n} aset, {m} lokasi penyimpanan', 'settings.neverExport': 'Belum pernah', 'settings.loadConfirm': 'Muat 50 data contoh? Data saat ini akan diganti.', 'trash.emptyConfirm': 'Hapus semua item di tempat sampah? Tindakan ini tidak dapat dibatalkan.',
     'brand.workspace': 'Ruang kerja', 'brand.pribadi': 'Pribadi', 'lang.label': 'Bahasa',
     'aset.nama': 'Nama aset', 'aset.salinan': 'Salinan', 'aset.penyimpanan': 'Penyimpanan', 'aset.tag': 'Tag', 'aset.aksi': 'Aksi', 'aset.pilih': 'Pilih',
     'kpi.total': 'Total aset', 'kpi.patuh': 'Patuh 3-2-1', 'kpi.belum': 'Belum lengkap', 'kpi.salinan': 'Salinan total',
@@ -68,7 +74,7 @@ const I18N = {
     'title.backup': 'Backup 3-2-1', 'sub.backup': 'Aset yang belum memiliki 3 salinan di 2 media + 1 offsite.',
     'title.arsip': 'Arsip', 'sub.arsip': 'Aset yang tidak lagi aktif.',
     'title.sampah': 'Tempat sampah', 'sub.sampah': 'Aset dan lokasi yang dihapus. Otomatis terhapus setelah 30 hari.',
-    'title.pengaturan': 'Pengaturan', 'sub.pengaturan': 'Data, ekspor, impor.',
+    'title.pengaturan': 'Pengaturan', 'sub.pengaturan': 'Kelola data dan preferensi',
     'loc.pen': 'Penyimpanan', 'loc.tipe': 'Tipe', 'loc.path': 'Path umum', 'loc.pakai': 'Dipakai oleh',
     'tr.nama': 'Nama', 'tr.dihapus': 'Dihapus pada',
     'p.arsip': 'Aset terarsip', 'p.trash': 'Item terhapus',
@@ -88,6 +94,8 @@ const I18N = {
   zh: {
     'nav.aset': '资产', 'nav.lokasi': '存储位置', 'nav.backup': '备份 3-2-1', 'nav.arsip': '归档', 'nav.pengaturan': '设置', 'nav.sampah': '回收站',
     'group.lokasi': '位置', 'group.pengaturan': '设置', 'group.sampah': '回收站',
+    'sub.settingsNew': '管理数据和偏好', 'settings.cardData': '数据与备份', 'settings.cardPrefs': '偏好设置', 'settings.cardDev': '开发者', 'settings.cardDanger': '危险区域', 'settings.exportTitle': '导出所有数据', 'settings.exportHelpPrefix': '上次导出：', 'settings.importTitle': '导入数据', 'settings.importHelp': '从 JSON 文件替换或合并', 'settings.viewFormat': '查看格式', 'settings.exportBtn': '导出', 'settings.importBtn': '导入', 'settings.langTitle': '语言', 'settings.darkTitle': '深色模式', 'settings.loadTitle': '加载示例数据', 'settings.loadHelp': '填充 50 个示例资产以测试显示', 'settings.loadBtn': '加载', 'settings.deleteTitle': '删除所有数据', 'settings.deleteHelp': '此操作不可逆。输入 DELETE 以确认。', 'settings.deleteBtn': '删除', 'settings.footer': '数据存储在此设备的本地。无服务器。', 'settings.jsonFormatTitle': 'JSON 格式', 'settings.copy': '复制', 'settings.downloadTemplate': '下载模板', 'settings.importPreviewPrefix': '文件包含 ', 'settings.importReplace': '替换', 'settings.importMerge': '合并', 'settings.importConfirmTitle': '导入数据', 'settings.importConfirm': '确认导入', 'settings.deleteConfirmTitle': '删除所有数据', 'settings.deleteConfirmText': '输入 DELETE 以确认。', 'settings.deleteConfirmDo': '确认删除', 'settings.exportToast': '导出成功', 'settings.importToast': '导入成功', 'settings.deleteToast': '所有数据已删除', 'title.settings': '设置', 'settings.exportHelp': '上次导出：{date} · {count} 个资产',
+    'settings.importInvalid': 'JSON 文件无效（版本必须为 4）。', 'settings.importPreview': '文件包含 {n} 个资产、{m} 个存储位置', 'settings.neverExport': '从未', 'settings.loadConfirm': '加载 50 个示例资产？当前数据将被替换。', 'trash.emptyConfirm': '删除回收站中的所有项目？此操作无法撤销。', 'card.link': '查看并添加位置', 'act.addAsset': '+ 添加资产', 'act.addStorage': '+ 添加存储位置', 'act.addCopy': '+ 添加', 'act.edit': '编辑', 'act.detail': '详情', 'sum.0': '无副本', 'sum.1': '1 个副本', 'sum.2': '2 个副本', 'sum.total': '个资产仍不完整', 'sum.media': '介质不同', 'sum.offsiteYes': '有异地副本', 'sum.offsiteNo': '无异地副本', 'meta.aktif': 'N 个使用中', 'meta.item': 'N 个项目', 'meta.terarsip': 'N 个已归档', 'meta.loc': 'N 个位置', 'meta.dipakai': 'N 个被使用', 'meta.aset': 'N 个资产', 'loc.unused': '未使用', 'loc.archived': '(已归档)', 'loc.moreSuffix': '更多', 'type.other': '其他', 'btn.smTitleEdit': '编辑存储位置', 'filter.typeAll': '所有类型', 'h2.active': '使用中的资产', 'h2.backupWarn': '提醒', 'btn.exportJson': '下载 JSON 副本（资产 + 存储位置）。', 'btn.importReplace': '用 JSON 文件替换数据。', 'btn.loadDemo': '填充 50 个示例资产以测试显示。', 'btn.dangerWarn': '此操作无法撤销。', 'kpi.totalLoc': '位置总数', 'btn.addCopyLabel': '添加副本', 'btn.addAsset': '添加资产', 'meta.backupHint': '点击资产以查看并添加位置。', 'prefs.label': '偏好设置', 'dark.help': '为整个应用启用深色模式。', 'about.title': '关于', 'about.data': '数据存储在此设备的本地。无服务器。', 'm2.tags': '标签（以逗号分隔）', 'm2.notes': '备注', 'm2.storageName': '存储名称', 'm2.storageType': '存储类型', 'm2.storagePath': '存储通用路径', 'm2.storagePathHint': '通用路径或存储链接。每个资产的特定文件夹/文件路径在添加副本时设置。', 'm2.locHint': '选择存储，然后填写此资产的特定文件夹/文件路径。', 'm2.goStorage': '在存储位置页面管理', 'about.text': 'Vault 记录您的文件和文件夹所存储的位置。存储位置在存储位置页面统一管理，资产只需从下拉菜单中选择位置。每个副本都有主副本、次副本或异地副本角色，用于 3-2-1 策略。',
     'brand.workspace': '工作区', 'brand.pribadi': '个人', 'lang.label': '语言',
     'aset.nama': '资产名称', 'aset.salinan': '副本', 'aset.penyimpanan': '存储', 'aset.tag': '标签', 'aset.aksi': '操作', 'aset.pilih': '选择',
     'kpi.total': '资产总数', 'kpi.patuh': '符合 3-2-1', 'kpi.belum': '未完成', 'kpi.salinan': '副本总数',
@@ -99,7 +107,7 @@ const I18N = {
     'title.backup': '备份 3-2-1', 'sub.backup': '尚未拥有 3 份副本（2 种介质 + 1 份异地）的资产。',
     'title.arsip': '归档', 'sub.arsip': '不再使用的资产。',
     'title.sampah': '回收站', 'sub.sampah': '已删除的资产和位置。30 天后自动清空。',
-    'title.pengaturan': '设置', 'sub.pengaturan': '数据、导出、导入。',
+    'title.pengaturan': '设置', 'sub.pengaturan': '管理数据和偏好',
     'loc.pen': '存储', 'loc.tipe': '类型', 'loc.path': '通用路径', 'loc.pakai': '被使用',
     'tr.nama': '名称', 'tr.dihapus': '删除于',
     'p.arsip': '已归档资产', 'p.trash': '已删除项目',
@@ -115,7 +123,7 @@ const I18N = {
 };
 let lang = 'id';
 try { const saved = localStorage.getItem('vault.lang'); if (I18N[saved]) lang = saved; } catch (e) {}
-function t(key) { const d = I18N[lang] || I18N.id; return d[key] || I18N.id[key] || key; }
+function t(key) { const d = I18N[lang] || I18N.en; return d[key] || I18N.en[key] || key; }
 function tn(key, n) { return t(key).replace('N', String(n)); }
 TYPE_LABEL.other = t('type.other');
 function applyLang() {
@@ -127,6 +135,7 @@ function applyLang() {
   $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
   const sel = $('#langSelect');
   if (sel) sel.value = lang;
+  if (typeof updateLastExportInfo === 'function') updateLastExportInfo();
 }
 function setLang(next) {
   if (!I18N[next]) return;
@@ -1492,12 +1501,26 @@ function renderBackup() {
 }
 
 /* ---------- export/import/clear ---------- */
+let pendingImportData = null;
+let importMode = 'replace';
 function doExport() {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = 'vault-backup.json'; a.click();
   URL.revokeObjectURL(url);
+  try { localStorage.setItem('vault.lastExport', new Date().toISOString()); } catch (e) {}
+  updateLastExportInfo();
+  showToast(t('settings.exportToast'));
+}
+function mergeData(existing, incoming) {
+  const sMap = new Map();
+  (existing.storage || []).forEach(s => sMap.set(s.id, s));
+  (incoming.storage || []).forEach(s => sMap.set(s.id, s));
+  const assetsMap = new Map();
+  (existing.assets || []).forEach(a => assetsMap.set(a.id, a));
+  (incoming.assets || []).forEach(a => assetsMap.set(a.id, a));
+  return { version: 4, storage: Array.from(sMap.values()), assets: Array.from(assetsMap.values()), trash: (existing.trash || []) };
 }
 function parseImport(parsed) {
   if (Array.isArray(parsed)) return migrateV2(parsed);
@@ -1515,40 +1538,114 @@ $('#importFile').addEventListener('change', (e) => {
   const reader = new FileReader();
   reader.onload = () => {
     try {
-      data = parseImport(JSON.parse(reader.result));
-      save();
-      refreshCurrent();
-      alert('Data berhasil diimpor.');
+      const parsed = parseImport(JSON.parse(reader.result));
+      pendingImportData = parsed;
+      importMode = 'replace';
+      const n = (parsed.assets ? parsed.assets.length : 0);
+      const m = (parsed.storage ? parsed.storage.length : 0);
+      $('#importConfirmPreview').textContent = t('settings.importPreview').replace('{n}', String(n)).replace('{m}', String(m));
+      const rb = $('#importConfirmReplaceBtn'), mb = $('#importConfirmMergeBtn');
+      if (rb) rb.setAttribute('aria-pressed', 'true');
+      if (mb) mb.setAttribute('aria-pressed', 'false');
+      $('#importConfirmBackdrop').hidden = false;
     } catch (err) {
-      alert('File tidak valid.');
+      showToast(t('settings.importInvalid'), 'error');
     }
   };
   reader.readAsText(file);
   e.target.value = '';
 });
 $('#clearBtn').addEventListener('click', () => {
-  if (confirm('Hapus semua data? Tindakan ini tidak dapat dibatalkan.')) {
-    data = emptyState();
-    save();
-    refreshCurrent();
-  }
+  $('#deleteConfirmBackdrop').hidden = false;
+  const di = $('#deleteConfirmInput');
+  if (di) { di.value = ''; di.focus(); }
+  const dd = $('#deleteConfirmDoBtn');
+  if (dd) dd.disabled = true;
+});
+$('#deleteConfirmInput').addEventListener('input', (e) => {
+  const dd = $('#deleteConfirmDoBtn');
+  if (dd) dd.disabled = (e.target.value.trim() !== 'DELETE');
+});
+$('#deleteConfirmInput').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const dd = $('#deleteConfirmDoBtn');
+  if (dd && !dd.disabled) dd.click();
+});
+$('#deleteConfirmDoBtn').addEventListener('click', () => {
+  data = emptyState();
+  save();
+  refreshCurrent();
+  updateLastExportInfo();
+  $('#deleteConfirmBackdrop').hidden = true;
+  showToast(t('settings.deleteToast'));
+});
+$('#importConfirmReplaceBtn').addEventListener('click', (e) => { importMode = 'replace'; e.currentTarget.setAttribute('aria-pressed', 'true'); const mb = $('#importConfirmMergeBtn'); if (mb) mb.setAttribute('aria-pressed', 'false'); });
+$('#importConfirmMergeBtn').addEventListener('click', (e) => { importMode = 'merge'; e.currentTarget.setAttribute('aria-pressed', 'true'); const rb = $('#importConfirmReplaceBtn'); if (rb) rb.setAttribute('aria-pressed', 'false'); });
+$('#importConfirmDoBtn').addEventListener('click', () => {
+  if (!pendingImportData) return;
+  if (importMode === 'merge') data = mergeData(data, pendingImportData);
+  else data = pendingImportData;
+  save();
+  refreshCurrent();
+  updateLastExportInfo();
+  $('#importConfirmBackdrop').hidden = true;
+  showToast(t('settings.importToast'));
+});
+$('#importConfirmCancelBtn').addEventListener('click', () => { $('#importConfirmBackdrop').hidden = true; });
+$('#importConfirmClose').addEventListener('click', () => { $('#importConfirmBackdrop').hidden = true; });
+$('#deleteConfirmCancelBtn').addEventListener('click', () => { $('#deleteConfirmBackdrop').hidden = true; });
+$('#viewFormatLink').addEventListener('click', (e) => { e.preventDefault(); $('#jsonFormatModalBackdrop').hidden = false; });
+$('#jsonFormatModalClose').addEventListener('click', () => { $('#jsonFormatModalBackdrop').hidden = true; });
+$('#copyTemplateBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.querySelector('.json-format-example').textContent); } catch (e) {}
+});
+$('#downloadTemplateBtn').addEventListener('click', () => {
+  const pre = document.querySelector('.json-format-example');
+  if (!pre) return;
+  const blob = new Blob([pre.textContent], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'vault-backup-template.json'; a.click();
+  URL.revokeObjectURL(url);
 });
 $('#seedDemoBtn').addEventListener('click', () => {
-  if (confirm('Muat 50 data contoh? Data saat ini akan diganti.')) {
+  if (confirm(t('settings.loadConfirm'))) {
     data = demoData();
     save();
     refreshCurrent();
+    updateLastExportInfo();
     if (location.hash !== '#/bookmarks') location.hash = '#/bookmarks';
   }
 });
 $('#emptyTrashBtn').addEventListener('click', () => {
-  if (confirm('Hapus semua item di tempat sampah? Tindakan ini tidak dapat dibatalkan.')) {
+  if (confirm(t('trash.emptyConfirm'))) {
     data.trash = [];
     save();
     refreshCurrent();
   }
 });
 
+function showToast(message, kind) {
+  const container = $('#toastContainer');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = kind === 'error' ? 'toast error' : 'toast';
+  div.textContent = message;
+  container.appendChild(div);
+  setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, 3000);
+}
+function updateLastExportInfo() {
+  const el = $('#exportHelp');
+  if (!el) return;
+  let date = t('settings.neverExport');
+  try {
+    const raw = localStorage.getItem('vault.lastExport');
+    if (raw) date = new Date(raw).toLocaleDateString(lang === 'id' ? 'id-ID' : lang === 'zh' ? 'zh-CN' : 'en-US');
+  } catch (e) {}
+  const count = Array.isArray(data.assets) ? data.assets.length : 0;
+  const msg = t('settings.exportHelp');
+  el.textContent = msg.replace('{date}', date).replace('{count}', String(count));
+}
 /* ---------- collapsible sidebar (icon rail) + mobile menu ---------- */
 const SIDEBAR_KEY = 'vault.sidebarCollapsed';
 let sidebarCollapsed = false;
@@ -1600,5 +1697,6 @@ if (langSelect) {
 applyLang();
 
 /* ---------- init ---------- */
+updateLastExportInfo();
 route();
 if (!location.hash) location.hash = '#/bookmarks';

@@ -32,7 +32,6 @@
       <strong class="switcher-name" data-i18n="brand.pribadi">Pribadi</strong>
     </div>
     <nav class="nav" aria-label="Utama">
-      <span class="group-label" data-i18n="group.lokasi">Lokasi</span>
       <a class="nav-item" href="#/bookmarks" data-view="bookmarks" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16l-7-4-7 4V4z" stroke-linejoin="round"/></svg>
         <span class="nav-label" data-i18n="nav.aset">Aset</span>
@@ -49,25 +48,15 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M5 7v12h14V7M10 11h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="nav-label" data-i18n="nav.arsip">Arsip</span>
       </a>
-      <span class="group-label" data-i18n="group.pengaturan">Pengaturan</span>
-      <a class="nav-item" href="#/settings" data-view="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linejoin="round"/></svg>
-        <span class="nav-label" data-i18n="nav.pengaturan">Pengaturan</span>
-      </a>
-      <span class="group-label" data-i18n="group.sampah">Sampah</span>
       <a class="nav-item" href="#/trash" data-view="trash">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M10 11v6M14 11v6"/></svg>
         <span class="nav-label" data-i18n="nav.sampah">Tempat sampah</span>
       </a>
+      <a class="nav-item" href="#/settings" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linejoin="round"/></svg>
+        <span class="nav-label" data-i18n="nav.pengaturan">Pengaturan</span>
+      </a>
     </nav>
-    <div class="lang-switcher">
-      <label class="lang-label" for="langSelect" data-i18n="lang.label">Bahasa</label>
-      <select id="langSelect" class="input lang-select" aria-label="Bahasa">
-        <option value="id">Indonesia</option>
-        <option value="en">English</option>
-        <option value="zh">Mandarin (simplified)</option>
-      </select>
-    </div>
   </aside>
 
   <main class="canvas">
@@ -327,74 +316,80 @@
 
     <!-- SETTINGS VIEW -->
     <section class="view" id="view-settings" hidden>
-      <div class="title-row">
-        <div>
-          <h1 data-i18n="title.pengaturan">Pengaturan</h1>
-          <p class="sub" data-i18n="sub.pengaturan">Data, ekspor, impor.</p>
-        </div>
+      <div class="settings-header">
+        <h1 data-i18n="title.settings">Settings</h1>
+        <p data-i18n="sub.settingsNew">Manage your data and preferences</p>
       </div>
-      <div class="grid" style="grid-template-columns:1fr;">
-        <div class="panel">
-          <header><h2>Data</h2></header>
-          <div class="rows">
-            <div class="row">
-              <div style="flex:1;">
-                <div style="font-weight:500;" data-i18n="btn.arsihall">Ekspor semua data</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.exportJson">Unduh salinan JSON (aset + lokasi penyimpanan).</div>
-              </div>
-              <button class="btn" id="exportBtn2" type="button">Ekspor
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
+      <div class="cards">
+        <div class="card" id="card-data">
+          <div class="card-label" data-i18n="settings.cardData">Data and backup</div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.exportTitle">Export all data</div>
+              <div class="row-help" id="exportHelp">Last export: Never · 0 assets</div>
             </div>
-            <div class="row">
-              <div style="flex:1;">
-                <div style="font-weight:500;" data-i18n="btn.imporall">Impor data</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.importReplace">Ganti data dengan file JSON.</div>
-              </div>
-              <button class="btn" id="importBtn2" type="button">Impor
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-            <div class="row">
-              <div style="flex:1;">
-                <div style="font-weight:500;" data-i18n="btn.mudata">Muat data contoh</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.loadDemo">Isi 50 aset dummy untuk uji tampilan live.</div>
-              </div>
-              <button class="btn" id="seedDemoBtn" type="button" data-i18n="btn.mudata">Muat 50</button>
-            </div>
-            <div class="row">
-              <div style="flex:1;">
-                <div style="font-weight:500;" data-i18n="btn.hapusall">Hapus semua data</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="btn.dangerWarn">Tindakan ini tidak dapat dibatalkan.</div>
-              </div>
-              <button class="btn" id="clearBtn" type="button" data-i18n="btn.hapus" style="color:var(--negative);border-color:var(--negative);">Hapus</button>
-            </div>
+            <button class="btn btn-primary" id="exportBtn2" type="button"><span data-i18n="settings.exportBtn">Export</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </div>
-          <input type="file" id="importFile" accept="application/json" hidden>
-        </div>
-        <div class="panel">
-          <header><h2 data-i18n="prefs.label">Preferensi</h2></header>
-          <div class="rows">
-            <div class="row">
-              <div style="flex:1;">
-                <div style="font-weight:500;">Dark mode</div>
-                <div class="sub" style="color:var(--muted);font-size:var(--fs-small);margin-top:2px;" data-i18n="dark.help">Aktifkan tampilan gelap untuk seluruh aplikasi.</div>
-              </div>
-              <input type="checkbox" id="darkModeToggle" class="switch" aria-label="Dark mode">
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.importTitle">Import data</div>
+              <div class="row-help" data-i18n="settings.importHelp">Replace or merge from a JSON file</div>
             </div>
+            <button class="btn btn-secondary" id="importBtn2" type="button"><span data-i18n="settings.importBtn">Import</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" aria-hidden="true"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a href="#" id="viewFormatLink" data-i18n="settings.viewFormat">View format</a>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+        <div class="card" id="card-prefs">
+          <div class="card-label" data-i18n="settings.cardPrefs">Preferences</div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.langTitle">Language</div>
+            </div>
+            <select id="langSelect" class="input lang-select" aria-label="Language">
+              <option value="en">English</option>
+              <option value="id">Indonesia</option>
+              <option value="zh">Chinese Mandarin (Simplified)</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.darkTitle">Dark mode</div>
+            </div>
+            <input type="checkbox" id="darkModeToggle" class="switch" aria-label="Dark mode">
           </div>
         </div>
-        <div class="panel">
-          <header><h2>Tentang</h2></header>
-          <p data-i18n="about.text" style="color:var(--muted);font-size:var(--fs-body);line-height:1.5;">
-            Vault mencatat di mana file dan folder Anda disimpan. Lokasi penyimpanan dikelola sekali di halaman
-            Lokasi penyimpanan, lalu aset cukup memilih lokasi dari dropdown. Setiap salinan punya peran
-            primary, secondary, atau offsite untuk strategi backup 3-2-1.
-          </p>
-          <p class="sub" style="margin-top:8px;color:var(--faint);" data-i18n="about.data">Data disimpan lokal di perangkat ini. Tidak ada server.</p>
+        <div class="card" id="card-dev">
+          <div class="card-label" data-i18n="settings.cardDev">Developer</div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.loadTitle">Load sample data</div>
+              <div class="row-help" data-i18n="settings.loadHelp">Fill 50 dummy assets for testing</div>
+            </div>
+            <button class="btn btn-secondary" id="seedDemoBtn" type="button" data-i18n="settings.loadBtn">Load</button>
+          </div>
+        </div>
+        <div class="card card-danger" id="card-danger">
+          <div class="card-label card-danger-label" data-i18n="settings.cardDanger">Danger zone</div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.deleteTitle">Delete all data</div>
+              <div class="row-help" data-i18n="settings.deleteHelp">Permanent. Type DELETE to confirm.</div>
+            </div>
+            <button class="btn btn-danger-outline" id="clearBtn" type="button" data-i18n="settings.deleteBtn">Delete</button>
+          </div>
         </div>
       </div>
+      <footer class="settings-footer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" aria-hidden="true" class="footer-check"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9.5"/></svg>
+        <span data-i18n="settings.footer">Data is stored locally on this device. No server.</span>
+      </footer>
     </section>
+
   </main>
 </div>
 
@@ -496,6 +491,75 @@
   </div>
 </div>
 
+<!-- JSON FORMAT MODAL -->
+<div class="modal-backdrop" id="jsonFormatModalBackdrop" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="jsonFormatTitle">
+    <header>
+      <h2 id="jsonFormatTitle" data-i18n="settings.jsonFormatTitle">JSON format</h2>
+      <button class="btn ghost" id="jsonFormatModalClose" type="button" data-i18n="action.tutup">Close</button>
+    </header>
+    <div class="json-format-body">
+      <pre class="json-format-example">{
+  "version": 4,
+  "storage": [
+    { "id": "s0", "name": "Main drive", "type": "cloud", "path": "D:\\Vault", "note": "" }
+  ],
+  "assets": [
+    {
+      "id": "a0",
+      "title": "Project files",
+      "tags": ["work"],
+      "notes": "",
+      "archived": false,
+      "copies": [
+        { "locationId": "s0", "role": "primary", "path": "D:\\Vault\\Project" }
+      ]
+    }
+  ]
+}</pre>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="copyTemplateBtn" type="button" data-i18n="settings.copy">Copy</button>
+      <button class="btn btn-secondary" id="downloadTemplateBtn" type="button" data-i18n="settings.downloadTemplate">Download template</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMPORT CONFIRM MODAL -->
+<div class="modal-backdrop" id="importConfirmBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importConfirmTitle">
+    <header>
+      <h2 id="importConfirmTitle" data-i18n="settings.importConfirmTitle">Import data</h2>
+      <button class="btn ghost" id="importConfirmClose" type="button" data-i18n="action.tutup">Close</button>
+    </header>
+    <div id="importConfirmPreview" class="modal-text"></div>
+    <div class="import-choice">
+      <button class="btn btn-secondary" id="importConfirmReplaceBtn" type="button" data-i18n="settings.importReplace" aria-pressed="false">Replace</button>
+      <button class="btn btn-secondary" id="importConfirmMergeBtn" type="button" data-i18n="settings.importMerge" aria-pressed="false">Merge</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="importConfirmCancelBtn" type="button" data-i18n="action.batal">Cancel</button>
+      <button class="btn btn-primary" id="importConfirmDoBtn" type="button" data-i18n="settings.importConfirm">Confirm import</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-backdrop" id="deleteConfirmBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+    <header>
+      <h2 id="deleteConfirmTitle" data-i18n="settings.deleteConfirmTitle">Delete all data</h2>
+      <button class="btn ghost" id="deleteConfirmCancelBtn" type="button" data-i18n="action.batal">Cancel</button>
+    </header>
+    <p id="deleteConfirmText" data-i18n="settings.deleteConfirmText">Type DELETE to confirm.</p>
+    <input type="text" class="input" id="deleteConfirmInput" autocomplete="off" placeholder="DELETE">
+    <div class="modal-actions">
+      <button class="btn btn-danger-outline" id="deleteConfirmDoBtn" type="button" data-i18n="settings.deleteConfirmDo" disabled>Confirm delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
 <script src="assets/app.js"></script>
 <script>
   if ('serviceWorker' in navigator) {

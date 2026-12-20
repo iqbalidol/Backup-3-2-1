@@ -40,7 +40,7 @@
   --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-title: 24px; --fs-section: 16px; --fs-kpi: 30px; --fs-body: 14px; --fs-small: 12px;
 
-  --sidebar-width: 240px;
+  --sidebar-width: 184px; /* spec asked 168px, but the longest nav label needs 131px; 168 truncated it in every language */
   --pad: 24px;
   --gap: 12px;
   --card-pad: 20px;
@@ -423,4 +423,52 @@ th[data-sort] { cursor: pointer; }
   .copy-add-row .btn,
   .copy-add-row select.input,
   .copy-add-row select.role-select { width: 100%; max-width: none; }
+}
+
+/* ---------- settings redesign (uses the app theme tokens) ---------- */
+:root { --nav-active-bg: #dbeafe; --nav-active-ink: #2563eb; } /* taste-skill-ignore -- spec-requested active-nav blue */
+:root[data-theme="dark"] { --nav-active-bg: rgba(37, 99, 235, 0.18); --nav-active-ink: #93c5fd; }
+.sidebar { padding: 16px 8px; }
+.nav-item { padding: 0 4px; gap: 8px; }
+.nav-item[aria-current="page"] { background: var(--nav-active-bg); color: var(--nav-active-ink); }
+.nav-item[aria-current="page"]:hover { background: var(--nav-active-bg); color: var(--nav-active-ink); }
+.nav-label { overflow: hidden; text-overflow: ellipsis; }
+.sidebar .nav { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
+.nav-item[data-view="settings"] { margin-top: auto; }
+.settings-header { margin-bottom: 20px; }
+.settings-header h1 { font-size: var(--fs-title); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+.settings-header p { margin-top: 4px; color: var(--muted); }
+.cards { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--card-pad); }
+.card-label { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: var(--fs-body); font-weight: 500; }
+.row-help { font-size: var(--fs-small); color: var(--muted); margin-top: 2px; }
+.card-danger { border: 1px solid var(--negative); border-color: color-mix(in srgb, var(--negative) 55%, var(--border)); }
+.card-danger-label { color: var(--negative); }
+.btn.btn-primary { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.btn.btn-danger-outline, .btn.danger { border-color: var(--negative); color: var(--negative); background: var(--surface); }
+.btn.btn-danger-outline:hover, .btn.danger:hover { background: var(--pill-negative-bg); }
+#view-settings .btn svg { width: 16px; height: 16px; flex: none; }
+#viewFormatLink { color: var(--chart-3); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#viewFormatLink:hover { color: var(--text); }
+:root[data-theme="dark"] #viewFormatLink { color: var(--nav-active-ink); }
+#langSelect { width: 220px; max-width: 100%; }
+.switch { border: 1px solid var(--faint); }
+.settings-footer { display: flex; align-items: center; gap: 8px; margin-top: 14px; max-width: 720px; color: var(--muted); font-size: 13px; }
+.settings-footer .footer-check { color: var(--positive); flex: none; }
+.modal-wide { width: min(720px, 100%); }
+.modal-text { color: var(--muted); }
+.json-format-example { font-family: "Geist Mono", ui-monospace, monospace; /* taste-skill-ignore -- literal JSON code sample */ font-size: var(--fs-small); background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 12px; overflow: auto; margin: 0; }
+.import-choice { display: flex; gap: 8px; flex-wrap: wrap; }
+.import-choice .btn[aria-pressed="true"] { background: var(--active); border-color: var(--text); color: var(--text); }
+.modal-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toast-container { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px); }
+.toast { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--positive); border-radius: var(--radius-control); padding: 10px 14px; font-size: 13px; font-weight: 500; color: var(--text); }
+.toast.error { border-left-color: var(--negative); }
+@media (max-width: 767px) {
+  #view-settings .row { flex-direction: column; align-items: stretch; }
+  #view-settings .row .btn { align-self: flex-start; }
+  #langSelect { width: 100%; }
+  .card { padding: 16px; }
 }
