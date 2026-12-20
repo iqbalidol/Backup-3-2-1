@@ -1,0 +1,30 @@
+# Generated QA artifacts (taste-skill screenshots & reports, regenerated locally)
+.taste-skill/
+
+# Dependencies and build output (none yet; preventive)
+node_modules/
+dist/
+build/
+.vercel/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temp files
+*.log
+*.tmp
+tmp/
