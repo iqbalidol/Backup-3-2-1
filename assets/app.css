@@ -537,12 +537,12 @@ th[data-sort] { cursor: pointer; }
 .asset-card.st-risk { border-left-color: var(--negative); }
 .asset-card.st-warn { border-left-color: var(--warning); }
 .asset-card.is-selected { border-color: var(--control); }
-.asset-card-check-wrap { position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; background: var(--surface); border-radius: 6px; padding: 2px; opacity: 0; transition: opacity var(--t-hover) ease; }
+.asset-card-check-wrap { position: absolute; top: -11px; left: 10px; z-index: 2; display: inline-flex; background: var(--surface); border-radius: 6px; padding: 2px; opacity: 0; transition: opacity var(--t-hover) ease; }
 .asset-card:hover .asset-card-check-wrap,
 .asset-card:focus-within .asset-card-check-wrap,
 .asset-card-grid.bulk-active .asset-card-check-wrap,
 .asset-card:has(.asset-card-check:checked) .asset-card-check-wrap { opacity: 1; }
-.asset-card-top { display: flex; align-items: flex-start; gap: 8px; padding-left: 26px; }
+.asset-card-top { display: flex; align-items: flex-start; gap: 8px; }
 .asset-card-title { flex: 1; min-width: 0; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .asset-card-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .asset-card-notes { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -556,7 +556,17 @@ th[data-sort] { cursor: pointer; }
 .asset-card-menu button.danger { color: var(--negative); }
 .asset-card-copies { display: flex; flex-direction: column; gap: 5px; }
 .asset-card-copy { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--muted); font-size: 13px; }
-.asset-card-copy svg { width: 14px; height: 14px; flex: none; }
+.asset-card-copy svg { width: 16px; height: 16px; flex: none; }
 .asset-card-copy-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 500; }
 .asset-card-more { font-size: var(--fs-small); color: var(--muted); }
-.asset-card-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: auto; }
+.asset-card-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+/* ---------- card v2: badge reasons, copy roles, footer ---------- */
+.asset-card .pill svg { width: 12px; height: 12px; flex: none; }
+.asset-card-copy-name { flex: 1; }
+.asset-card-copy-role { margin-left: auto; flex: none; color: var(--muted); font-size: var(--fs-small); }
+.asset-card-footer { display: flex; align-items: center; gap: 8px; margin-top: auto; border-top: 1px solid var(--rule); padding-top: 10px; }
+.asset-card-date { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.asset-card-detail { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--chart-3); cursor: pointer; flex: none; }
+.asset-card-detail:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="dark"] .asset-card-detail { color: var(--nav-active-ink); }
