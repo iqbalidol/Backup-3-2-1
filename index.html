@@ -6,17 +6,54 @@
 <meta name="theme-color" content="#141414">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Catat di mana file Anda disimpan. Kelola lokasi penyimpanan sekali, lalu pilih dari dropdown saat menambah aset. Strategi backup 3-2-1.">
-<title>Vault - Backup 3-2-1</title>
+<meta name="description" content="Vault mencatat di mana setiap file disimpan dan memeriksa aturan backup 3-2-1: 3 salinan, 2 media berbeda, 1 offsite. Kelola storage sekali, pantau kelengkapan backup per aset, ekspor/impor katalog JSON — semua data lokal di perangkat Anda.">
+<meta name="application-name" content="Vault">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vault">
+<meta property="og:title" content="Vault - Katalog penyimpanan & backup 3-2-1">
+<meta property="og:description" content="Catat lokasi setiap file dan pastikan backup 3-2-1: 3 salinan, 2 media, 1 offsite. Data tersimpan lokal, tanpa server.">
+<meta property="og:image" content="assets/icon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vault - Katalog penyimpanan & backup 3-2-1">
+<meta name="twitter:description" content="Catat lokasi setiap file dan pastikan backup 3-2-1: 3 salinan, 2 media, 1 offsite.">
+<title>Vault - Katalog penyimpanan & backup 3-2-1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vault",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+  "description": "Katalog penyimpanan file dan pemeriksa aturan backup 3-2-1 (3 salinan, 2 media berbeda, 1 offsite). Data tersimpan lokal di perangkat.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+  "featureList": [
+    "Manajemen lokasi penyimpanan (cloud, HDD, SSD, SD card, NAS, object storage, tape, optical)",
+    "Pemeriksaan kepatuhan backup 3-2-1 per aset",
+    "Pemeriksaan integritas data (judul duplikat, path duplikat)",
+    "Ekspor dan impor katalog JSON",
+    "Antarmuka bahasa Indonesia, Inggris dan Mandarin",
+    "Mode gelap dan dukungan offline (PWA)"
+  ]
+}
+</script>
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Lewati ke konten</a>
+<noscript>
+  <div class="noscript-note">
+    <h1>Vault — Katalog penyimpanan &amp; backup 3-2-1</h1>
+    <p>Vault mencatat di mana setiap file dan folder disimpan, lalu memeriksa aturan backup 3-2-1: 3 salinan, 2 media berbeda, 1 salinan offsite. Kelola storage sekali di halaman Storage, pantau kelengkapan backup tiap aset, dan ekspor atau impor katalog sebagai JSON.</p>
+    <p>Semua data tersimpan lokal di perangkat Anda, tanpa server. Aplikasi ini membutuhkan JavaScript untuk interaktif penuh.</p>
+  </div>
+</noscript>
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="Navigasi">
     <div class="brand">
@@ -41,7 +78,7 @@
         <span class="nav-label" data-i18n="nav.lokasi">Lokasi penyimpanan</span>
       </a>
       <a class="nav-item" href="#/backup" data-view="backup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12a8 8 0 0 1 16 0M4 12v4h4M20 12v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="nav-label" data-i18n="nav.backup">Backup 3-2-1</span>
       </a>
       <a class="nav-item" href="#/archive" data-view="archive">
@@ -59,7 +96,7 @@
     </nav>
   </aside>
 
-  <main class="canvas">
+  <main class="canvas" id="main">
     <button class="btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">Menu</button>
 
     <!-- ASETS VIEW -->

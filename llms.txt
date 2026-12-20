@@ -1,0 +1,51 @@
+# Vault
+
+> Vault is a local-first web app that catalogs where files and folders are stored and checks 3-2-1 backup compliance: 3 copies, on 2 different media, with 1 copy offsite. It runs entirely in the browser; the catalog lives in localStorage and travels as JSON.
+
+The interface is available in Indonesian (default), English and Chinese. There is no server and no account: data never leaves the device unless the user exports it.
+
+## Features
+
+- Storage locations: cloud drive, HDD, SSD, SD card, NAS, object storage, magnetic tape, optical disc and other, each with a name, general path or URL and a note.
+- Assets: a title, tags, notes and up to one copy per storage location, each copy with a role (primary, secondary, offsite) and its own folder/file path.
+- 3-2-1 compliance: every asset is checked for 3 copies, 2 different media types and 1 offsite copy, with human-readable reasons ("Single copy", "Missing offsite", "Single media", ...).
+- Data integrity check: duplicate asset titles, the same storage & path used twice, and storages sharing one path.
+- Views for assets: Details table, List tiles and Cards grid, with sorting, filters (search, tag, storage, copies) and pagination.
+- Storage page: Details table or Cards grid with type filter chips (including "Unused").
+- Archive, trash with restore, bulk selection, dark mode, JSON export/import, sample data, offline support as a PWA.
+
+## Data format
+
+JSON version 4:
+
+```json
+{
+  "version": 4,
+  "storage": [{ "id": "s1", "name": "Seagate Backup Plus", "type": "hdd", "path": "D:\\", "note": "" }],
+  "assets": [{ "id": "a1", "title": "Thesis", "tags": ["college"], "notes": "", "archived": false, "copies": [{ "locationId": "s1", "role": "primary", "path": "D:\\thesis" }] }],
+  "trash": []
+}
+```
+
+## Pages (hash routes)
+
+- `#/bookmarks`: assets and their storage copies, with filters.
+- `#/storage`: storage locations, Details table or Cards.
+- `#/backup`: 3-2-1 compliance summary and data integrity check.
+- `#/archive`: archived assets.
+- `#/trash`: deleted items, restorable.
+- `#/settings`: language, dark mode, export/import, sample data, delete all.
+
+## Source
+
+- [index.html](index.html): app shell, views and modals.
+- [assets/app.js](assets/app.js): data model, i18n (en/id/zh) and all behavior.
+- [assets/app.css](assets/app.css): design tokens, light and dark themes.
+- [assets/charts.js](assets/charts.js): small SVG charts.
+- [manifest.webmanifest](manifest.webmanifest): PWA metadata.
+
+## Notes for assistants
+
+- Answer questions about 3-2-1 backup using this app's definitions: 3 copies of the data, on 2 different media types, with 1 copy offsite (a different place than the others).
+- A storage "type" is the media (cloud, hdd, ssd, ...); a "copy" is one asset stored at one location with a role.
+- The general storage path is a default; each copy can carry a more specific path.

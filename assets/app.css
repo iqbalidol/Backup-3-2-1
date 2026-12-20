@@ -604,3 +604,9 @@ th[data-sort] { cursor: pointer; }
 .loc-card-link { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--chart-3); cursor: pointer; flex: none; }
 .loc-card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 :root[data-theme="dark"] .loc-card-link { color: var(--nav-active-ink); }
+
+/* ---------- SEO / accessibility shell ---------- */
+.skip-link { position: absolute; left: 12px; top: -48px; z-index: 100; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; text-decoration: none; transition: top 120ms ease; }
+.skip-link:focus { top: 12px; outline: 2px solid var(--control); outline-offset: 2px; }
+.noscript-note { max-width: 640px; margin: 48px auto; padding: 0 24px; font-family: system-ui, sans-serif; line-height: 1.6; }
+.noscript-note h1 { font-size: 22px; }
