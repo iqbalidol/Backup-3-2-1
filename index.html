@@ -509,7 +509,9 @@
       <pre class="json-format-example">{
   "version": 4,
   "storage": [
-    { "id": "s0", "name": "Main drive", "type": "cloud", "path": "D:\\Vault", "note": "" }
+    { "id": "s0", "name": "Main drive", "type": "hdd", "path": "D:\\Vault", "note": "" },
+    { "id": "s1", "name": "Backup SSD", "type": "ssd", "path": "E:\\Backup", "note": "" },
+    { "id": "s2", "name": "Cloud drive", "type": "cloud", "path": "https://drive.google.com", "note": "" }
   ],
   "assets": [
     {
@@ -519,7 +521,9 @@
       "notes": "",
       "archived": false,
       "copies": [
-        { "locationId": "s0", "role": "primary", "path": "D:\\Vault\\Project" }
+        { "locationId": "s0", "role": "primary", "path": "D:\\Vault\\Project" },
+        { "locationId": "s1", "role": "secondary", "path": "E:\\Backup\\Project" },
+        { "locationId": "s2", "role": "offsite", "path": "https://drive.google.com/drive/folders/Project" }
       ]
     }
   ]
