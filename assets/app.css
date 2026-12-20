@@ -479,3 +479,13 @@ th[data-sort] { cursor: pointer; }
 .integrity-row:first-child { padding-top: 0; }
 .integrity-row + .integrity-row { border-top: 1px solid var(--rule); }
 .integrity-row .path-cell { max-width: 40ch; }
+
+/* ---------- integrity tabs + show more ---------- */
+.integrity-tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.integrity-tab { position: relative; padding: 10px 8px; border: 0; background: none; color: var(--muted); cursor: pointer; font-weight: 500; font-family: inherit; transition: color var(--t-hover) ease; }
+.integrity-tab:hover { color: var(--text); }
+.integrity-tab[aria-selected="true"] { color: var(--text); }
+.integrity-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--text); }
+.integrity-count { font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
+.integrity-tab[aria-selected="true"] .integrity-count { color: var(--text); }
+.integrity-more { display: flex; justify-content: center; padding-top: 12px; }

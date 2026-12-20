@@ -29,7 +29,7 @@ const I18N = {
     'group.lokasi': 'Locations', 'group.pengaturan': 'Settings', 'group.sampah': 'Trash',
     'sub.settingsNew': 'Manage your data and preferences', 'settings.cardData': 'Data and backup', 'settings.cardPrefs': 'Preferences', 'settings.cardDev': 'Developer', 'settings.cardDanger': 'Danger zone', 'settings.exportTitle': 'Export all data', 'settings.exportHelpPrefix': 'Last export: ', 'settings.importTitle': 'Import data', 'settings.importHelp': 'Replace or merge from a JSON file', 'settings.viewFormat': 'View format', 'settings.exportBtn': 'Export', 'settings.importBtn': 'Import', 'settings.langTitle': 'Language', 'settings.darkTitle': 'Dark mode', 'settings.loadTitle': 'Load sample data', 'settings.loadHelp': 'Fill 50 dummy assets for testing', 'settings.loadBtn': 'Load', 'settings.deleteTitle': 'Delete all data', 'settings.deleteHelp': 'Permanent. Type DELETE to confirm.', 'settings.deleteBtn': 'Delete', 'settings.footer': 'Data is stored locally on this device. No server.', 'settings.jsonFormatTitle': 'JSON format', 'settings.copy': 'Copy', 'settings.downloadTemplate': 'Download template', 'settings.importPreviewPrefix': 'File contains ', 'settings.importReplace': 'Replace', 'settings.importMerge': 'Merge', 'settings.importConfirmTitle': 'Import data', 'settings.importConfirm': 'Confirm import', 'settings.deleteConfirmTitle': 'Delete all data', 'settings.deleteConfirmText': 'Type DELETE to confirm.', 'settings.deleteConfirmDo': 'Confirm delete', 'settings.exportToast': 'Export successful', 'settings.importToast': 'Import successful', 'settings.deleteToast': 'All data deleted', 'title.settings': 'Settings', 'settings.exportHelp': 'Last export: {date} · {count} assets',
     'settings.importInvalid': 'Invalid JSON file (version must be 4).',
-    'settings.importPreview': 'File contains {n} assets, {m} storage locations', 'settings.neverExport': 'Never', 'pager.of': 'of', 'pager.prev': 'Previous', 'pager.next': 'Next', 'pager.prevAria': 'Previous page', 'pager.nextAria': 'Next page', 'm2.copyPathTitle': 'Click to edit path', 'empty.backupNone': 'No assets match this filter.', 'loc.searchPh': 'Search name or path…', 'loc.listTitle': 'Storage location list', 'integrity.title': 'Data integrity check', 'integrity.dupTitle': 'Duplicate title', 'integrity.samePath': 'Same storage & path', 'integrity.dupStorage': 'Storages share this path', 'settings.loadConfirm': 'Load 50 sample assets? Current data will be replaced.', 'trash.emptyConfirm': 'Delete all items in trash? This cannot be undone.',
+    'settings.importPreview': 'File contains {n} assets, {m} storage locations', 'settings.neverExport': 'Never', 'pager.of': 'of', 'pager.prev': 'Previous', 'pager.next': 'Next', 'pager.prevAria': 'Previous page', 'pager.nextAria': 'Next page', 'm2.copyPathTitle': 'Click to edit path', 'empty.backupNone': 'No assets match this filter.', 'loc.searchPh': 'Search name or path…', 'loc.listTitle': 'Storage location list', 'integrity.title': 'Data integrity check', 'integrity.dupTitle': 'Duplicate title', 'integrity.samePath': 'Same storage & path', 'integrity.dupStorage': 'Storages share this path', 'integrity.tabAll': 'All', 'integrity.showMore': 'Show more', 'settings.loadConfirm': 'Load 50 sample assets? Current data will be replaced.', 'trash.emptyConfirm': 'Delete all items in trash? This cannot be undone.',
     'brand.workspace': 'Workspace', 'brand.pribadi': 'Personal', 'lang.label': 'Language',
     'aset.nama': 'Asset name', 'aset.salinan': 'Copies', 'aset.penyimpanan': 'Storage', 'aset.tag': 'Tags', 'aset.aksi': 'Actions', 'aset.pilih': 'Select',
     'kpi.total': 'Total assets', 'kpi.patuh': '3-2-1 compliant', 'kpi.belum': 'Incomplete', 'kpi.salinan': 'Total copies',
@@ -62,7 +62,7 @@ const I18N = {
     'group.lokasi': 'Lokasi', 'group.pengaturan': 'Pengaturan', 'group.sampah': 'Sampah',
     'sub.settingsNew': 'Kelola data dan preferensi', 'settings.cardData': 'Data dan backup', 'settings.cardPrefs': 'Preferensi', 'settings.cardDev': 'Pengembang', 'settings.cardDanger': 'Zona bahaya', 'settings.exportTitle': 'Ekspor semua data', 'settings.exportHelpPrefix': 'Ekspor terakhir: ', 'settings.importTitle': 'Impor data', 'settings.importHelp': 'Ganti atau gabung dari file JSON', 'settings.viewFormat': 'Lihat format', 'settings.exportBtn': 'Ekspor', 'settings.importBtn': 'Impor', 'settings.langTitle': 'Bahasa', 'settings.darkTitle': 'Tampilan gelap', 'settings.loadTitle': 'Muat data contoh', 'settings.loadHelp': 'Isi 50 aset dummy untuk uji tampilan live.', 'settings.loadBtn': 'Muat', 'settings.deleteTitle': 'Hapus semua data', 'settings.deleteHelp': 'Tindakan ini tidak dapat dibatalkan. Ketik DELETE untuk mengonfirmasi.', 'settings.deleteBtn': 'Hapus', 'settings.footer': 'Data disimpan lokal di perangkat ini. Tidak ada server.', 'settings.jsonFormatTitle': 'Format JSON', 'settings.copy': 'Salin', 'settings.downloadTemplate': 'Unduh templat', 'settings.importPreviewPrefix': 'File berisi ', 'settings.importReplace': 'Ganti', 'settings.importMerge': 'Gabung', 'settings.importConfirmTitle': 'Import data', 'settings.importConfirm': 'Konfirmasi impor', 'settings.deleteConfirmTitle': 'Hapus semua data', 'settings.deleteConfirmText': 'Ketik DELETE untuk mengonfirmasi.', 'settings.deleteConfirmDo': 'Konfirmasi hapus', 'settings.exportToast': 'Ekspor berhasil', 'settings.importToast': 'Impor berhasil', 'settings.deleteToast': 'Semua data dihapus', 'title.settings': 'Pengaturan', 'settings.exportHelp': 'Ekspor terakhir: {date} · {count} item',
     'settings.importInvalid': 'File JSON tidak valid (versi harus 4).',
-    'settings.importPreview': 'File berisi {n} aset, {m} lokasi penyimpanan', 'settings.neverExport': 'Belum pernah', 'pager.of': 'dari', 'pager.prev': 'Sebelumnya', 'pager.next': 'Berikutnya', 'pager.prevAria': 'Halaman sebelumnya', 'pager.nextAria': 'Halaman berikutnya', 'm2.copyPathTitle': 'Klik untuk mengubah path', 'empty.backupNone': 'Tidak ada aset yang cocok dengan filter ini.', 'loc.searchPh': 'Cari nama atau path…', 'loc.listTitle': 'Daftar lokasi penyimpanan', 'integrity.title': 'Pemeriksaan integritas data', 'integrity.dupTitle': 'Judul duplikat', 'integrity.samePath': 'Storage & path sama', 'integrity.dupStorage': 'Penyimpanan berbagi path ini', 'settings.loadConfirm': 'Muat 50 data contoh? Data saat ini akan diganti.', 'trash.emptyConfirm': 'Hapus semua item di tempat sampah? Tindakan ini tidak dapat dibatalkan.',
+    'settings.importPreview': 'File berisi {n} aset, {m} lokasi penyimpanan', 'settings.neverExport': 'Belum pernah', 'pager.of': 'dari', 'pager.prev': 'Sebelumnya', 'pager.next': 'Berikutnya', 'pager.prevAria': 'Halaman sebelumnya', 'pager.nextAria': 'Halaman berikutnya', 'm2.copyPathTitle': 'Klik untuk mengubah path', 'empty.backupNone': 'Tidak ada aset yang cocok dengan filter ini.', 'loc.searchPh': 'Cari nama atau path…', 'loc.listTitle': 'Daftar lokasi penyimpanan', 'integrity.title': 'Pemeriksaan integritas data', 'integrity.dupTitle': 'Judul duplikat', 'integrity.samePath': 'Storage & path sama', 'integrity.dupStorage': 'Penyimpanan berbagi path ini', 'integrity.tabAll': 'Semua', 'integrity.showMore': 'Muat lebih banyak', 'settings.loadConfirm': 'Muat 50 data contoh? Data saat ini akan diganti.', 'trash.emptyConfirm': 'Hapus semua item di tempat sampah? Tindakan ini tidak dapat dibatalkan.',
     'brand.workspace': 'Ruang kerja', 'brand.pribadi': 'Pribadi', 'lang.label': 'Bahasa',
     'aset.nama': 'Nama aset', 'aset.salinan': 'Salinan', 'aset.penyimpanan': 'Penyimpanan', 'aset.tag': 'Tag', 'aset.aksi': 'Aksi', 'aset.pilih': 'Pilih',
     'kpi.total': 'Total aset', 'kpi.patuh': 'Patuh 3-2-1', 'kpi.belum': 'Belum lengkap', 'kpi.salinan': 'Salinan total',
@@ -95,7 +95,7 @@ const I18N = {
     'nav.aset': '资产', 'nav.lokasi': '存储位置', 'nav.backup': '备份 3-2-1', 'nav.arsip': '归档', 'nav.pengaturan': '设置', 'nav.sampah': '回收站',
     'group.lokasi': '位置', 'group.pengaturan': '设置', 'group.sampah': '回收站',
     'sub.settingsNew': '管理数据和偏好', 'settings.cardData': '数据与备份', 'settings.cardPrefs': '偏好设置', 'settings.cardDev': '开发者', 'settings.cardDanger': '危险区域', 'settings.exportTitle': '导出所有数据', 'settings.exportHelpPrefix': '上次导出：', 'settings.importTitle': '导入数据', 'settings.importHelp': '从 JSON 文件替换或合并', 'settings.viewFormat': '查看格式', 'settings.exportBtn': '导出', 'settings.importBtn': '导入', 'settings.langTitle': '语言', 'settings.darkTitle': '深色模式', 'settings.loadTitle': '加载示例数据', 'settings.loadHelp': '填充 50 个示例资产以测试显示', 'settings.loadBtn': '加载', 'settings.deleteTitle': '删除所有数据', 'settings.deleteHelp': '此操作不可逆。输入 DELETE 以确认。', 'settings.deleteBtn': '删除', 'settings.footer': '数据存储在此设备的本地。无服务器。', 'settings.jsonFormatTitle': 'JSON 格式', 'settings.copy': '复制', 'settings.downloadTemplate': '下载模板', 'settings.importPreviewPrefix': '文件包含 ', 'settings.importReplace': '替换', 'settings.importMerge': '合并', 'settings.importConfirmTitle': '导入数据', 'settings.importConfirm': '确认导入', 'settings.deleteConfirmTitle': '删除所有数据', 'settings.deleteConfirmText': '输入 DELETE 以确认。', 'settings.deleteConfirmDo': '确认删除', 'settings.exportToast': '导出成功', 'settings.importToast': '导入成功', 'settings.deleteToast': '所有数据已删除', 'title.settings': '设置', 'settings.exportHelp': '上次导出：{date} · {count} 个资产',
-    'settings.importInvalid': 'JSON 文件无效（版本必须为 4）。', 'settings.importPreview': '文件包含 {n} 个资产、{m} 个存储位置', 'settings.neverExport': '从未', 'pager.of': '共', 'pager.prev': '上一页', 'pager.next': '下一页', 'pager.prevAria': '上一页', 'pager.nextAria': '下一页', 'm2.copyPathTitle': '点击编辑路径', 'empty.backupNone': '没有符合此筛选条件的资产。', 'loc.searchPh': '搜索名称或路径…', 'loc.listTitle': '存储位置列表', 'integrity.title': '数据完整性检查', 'integrity.dupTitle': '重复标题', 'integrity.samePath': '相同存储与路径', 'integrity.dupStorage': '存储共用此路径', 'settings.loadConfirm': '加载 50 个示例资产？当前数据将被替换。', 'trash.emptyConfirm': '删除回收站中的所有项目？此操作无法撤销。', 'card.link': '查看并添加位置', 'act.addAsset': '+ 添加资产', 'act.addStorage': '+ 添加存储位置', 'act.addCopy': '+ 添加', 'act.edit': '编辑', 'act.detail': '详情', 'sum.0': '无副本', 'sum.1': '1 个副本', 'sum.2': '2 个副本', 'sum.total': '个资产仍不完整', 'sum.media': '介质不同', 'sum.offsiteYes': '有异地副本', 'sum.offsiteNo': '无异地副本', 'meta.aktif': 'N 个使用中', 'meta.item': 'N 个项目', 'meta.terarsip': 'N 个已归档', 'meta.loc': 'N 个位置', 'meta.dipakai': 'N 个被使用', 'meta.aset': 'N 个资产', 'loc.unused': '未使用', 'loc.archived': '(已归档)', 'loc.moreSuffix': '更多', 'type.other': '其他', 'btn.smTitleEdit': '编辑存储位置', 'filter.typeAll': '所有类型', 'h2.active': '使用中的资产', 'h2.backupWarn': '提醒', 'btn.exportJson': '下载 JSON 副本（资产 + 存储位置）。', 'btn.importReplace': '用 JSON 文件替换数据。', 'btn.loadDemo': '填充 50 个示例资产以测试显示。', 'btn.dangerWarn': '此操作无法撤销。', 'kpi.totalLoc': '位置总数', 'btn.addCopyLabel': '添加副本', 'btn.addAsset': '添加资产', 'meta.backupHint': '点击资产以查看并添加位置。', 'prefs.label': '偏好设置', 'dark.help': '为整个应用启用深色模式。', 'about.title': '关于', 'about.data': '数据存储在此设备的本地。无服务器。', 'm2.tags': '标签（以逗号分隔）', 'm2.notes': '备注', 'm2.storageName': '存储名称', 'm2.storageType': '存储类型', 'm2.storagePath': '存储通用路径', 'm2.storagePathHint': '通用路径或存储链接。每个资产的特定文件夹/文件路径在添加副本时设置。', 'm2.locHint': '选择存储，然后填写此资产的特定文件夹/文件路径。', 'm2.goStorage': '在存储位置页面管理', 'about.text': 'Vault 记录您的文件和文件夹所存储的位置。存储位置在存储位置页面统一管理，资产只需从下拉菜单中选择位置。每个副本都有主副本、次副本或异地副本角色，用于 3-2-1 策略。',
+    'settings.importInvalid': 'JSON 文件无效（版本必须为 4）。', 'settings.importPreview': '文件包含 {n} 个资产、{m} 个存储位置', 'settings.neverExport': '从未', 'pager.of': '共', 'pager.prev': '上一页', 'pager.next': '下一页', 'pager.prevAria': '上一页', 'pager.nextAria': '下一页', 'm2.copyPathTitle': '点击编辑路径', 'empty.backupNone': '没有符合此筛选条件的资产。', 'loc.searchPh': '搜索名称或路径…', 'loc.listTitle': '存储位置列表', 'integrity.title': '数据完整性检查', 'integrity.dupTitle': '重复标题', 'integrity.samePath': '相同存储与路径', 'integrity.dupStorage': '存储共用此路径', 'integrity.tabAll': '全部', 'integrity.showMore': '显示更多', 'settings.loadConfirm': '加载 50 个示例资产？当前数据将被替换。', 'trash.emptyConfirm': '删除回收站中的所有项目？此操作无法撤销。', 'card.link': '查看并添加位置', 'act.addAsset': '+ 添加资产', 'act.addStorage': '+ 添加存储位置', 'act.addCopy': '+ 添加', 'act.edit': '编辑', 'act.detail': '详情', 'sum.0': '无副本', 'sum.1': '1 个副本', 'sum.2': '2 个副本', 'sum.total': '个资产仍不完整', 'sum.media': '介质不同', 'sum.offsiteYes': '有异地副本', 'sum.offsiteNo': '无异地副本', 'meta.aktif': 'N 个使用中', 'meta.item': 'N 个项目', 'meta.terarsip': 'N 个已归档', 'meta.loc': 'N 个位置', 'meta.dipakai': 'N 个被使用', 'meta.aset': 'N 个资产', 'loc.unused': '未使用', 'loc.archived': '(已归档)', 'loc.moreSuffix': '更多', 'type.other': '其他', 'btn.smTitleEdit': '编辑存储位置', 'filter.typeAll': '所有类型', 'h2.active': '使用中的资产', 'h2.backupWarn': '提醒', 'btn.exportJson': '下载 JSON 副本（资产 + 存储位置）。', 'btn.importReplace': '用 JSON 文件替换数据。', 'btn.loadDemo': '填充 50 个示例资产以测试显示。', 'btn.dangerWarn': '此操作无法撤销。', 'kpi.totalLoc': '位置总数', 'btn.addCopyLabel': '添加副本', 'btn.addAsset': '添加资产', 'meta.backupHint': '点击资产以查看并添加位置。', 'prefs.label': '偏好设置', 'dark.help': '为整个应用启用深色模式。', 'about.title': '关于', 'about.data': '数据存储在此设备的本地。无服务器。', 'm2.tags': '标签（以逗号分隔）', 'm2.notes': '备注', 'm2.storageName': '存储名称', 'm2.storageType': '存储类型', 'm2.storagePath': '存储通用路径', 'm2.storagePathHint': '通用路径或存储链接。每个资产的特定文件夹/文件路径在添加副本时设置。', 'm2.locHint': '选择存储，然后填写此资产的特定文件夹/文件路径。', 'm2.goStorage': '在存储位置页面管理', 'about.text': 'Vault 记录您的文件和文件夹所存储的位置。存储位置在存储位置页面统一管理，资产只需从下拉菜单中选择位置。每个副本都有主副本、次副本或异地副本角色，用于 3-2-1 策略。',
     'brand.workspace': '工作区', 'brand.pribadi': '个人', 'lang.label': '语言',
     'aset.nama': '资产名称', 'aset.salinan': '副本', 'aset.penyimpanan': '存储', 'aset.tag': '标签', 'aset.aksi': '操作', 'aset.pilih': '选择',
     'kpi.total': '资产总数', 'kpi.patuh': '符合 3-2-1', 'kpi.belum': '未完成', 'kpi.salinan': '副本总数',
@@ -582,7 +582,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------- pagination ---------- */
 const PAGE_SIZE = 10;
-const pageState = { bookmarks: 1, storage: 1, archive: 1, trash: 1 };
+const pageState = { bookmarks: 1, storage: 1, archive: 1, trash: 1, backup: 1 };
 /* ---------- selection (Gmail-style) ---------- */
 const selection = { bookmarks: new Set(), storage: new Set(), archive: new Set(), trash: new Set() };
 const viewportIds = { bookmarks: [], storage: [], archive: [], trash: [] };
@@ -1256,6 +1256,7 @@ document.addEventListener('click', (e) => {
   if (action === 'backup-filter') {
     const k = btn.dataset.k;
     backupFilter = backupFilter === k ? null : k;
+    pageState.backup = 1;
     renderBackup();
   }
   if (action === 'delete') {
@@ -1437,18 +1438,20 @@ function groupPush(map, key, val) {
   const arr = map.get(key);
   if (arr) arr.push(val); else map.set(key, [val]);
 }
+let integrityTab = 'all';
+let integrityLimit = 5;
 function renderIntegrity() {
-  const card = $('#integrityCard'), list = $('#integrityList');
+  const card = $('#integrityCard'), list = $('#integrityList'), tabs = $('#integrityTabs'), moreWrap = $('#integrityMoreWrap');
   if (!card || !list) return;
   const assetBtn = (a) => '<button class="card-link" data-action="detail" data-id="' + escapeHtml(a.id) + '" type="button">' + escapeHtml(a.title) + '</button>';
-  const rows = [];
+  const titleRows = [], pathRows = [], storageRows = [];
   const byTitle = new Map();
   for (const a of data.assets) {
     const k = String(a.title || '').trim().toLowerCase();
     if (k) groupPush(byTitle, k, a);
   }
   byTitle.forEach(group => {
-    if (group.length > 1) rows.push({ label: t('integrity.dupTitle'), html: group.map(assetBtn).join('') });
+    if (group.length > 1) titleRows.push({ label: t('integrity.dupTitle'), html: group.map(assetBtn).join('') });
   });
   const byPath = new Map();
   for (const a of data.assets) {
@@ -1461,7 +1464,7 @@ function renderIntegrity() {
     }
   }
   byPath.forEach(entry => {
-    if (entry.assets.length > 1) rows.push({ label: t('integrity.samePath'), html: '<span class="path-cell">' + escapeHtml(entry.np) + '</span>' + entry.assets.map(assetBtn).join('') });
+    if (entry.assets.length > 1) pathRows.push({ label: t('integrity.samePath'), html: '<span class="path-cell">' + escapeHtml(entry.np) + '</span>' + entry.assets.map(assetBtn).join('') });
   });
   const byGen = new Map();
   for (const s of data.storage) {
@@ -1469,14 +1472,38 @@ function renderIntegrity() {
     if (np) groupPush(byGen, np, s);
   }
   byGen.forEach(group => {
-    if (group.length > 1) rows.push({ label: t('integrity.dupStorage'), html: group.map(s => '<a class="card-link" href="#/storage">' + escapeHtml(s.name) + '</a>').join('') });
+    if (group.length > 1) storageRows.push({ label: t('integrity.dupStorage'), html: group.map(s => '<a class="card-link" href="#/storage">' + escapeHtml(s.name) + '</a>').join('') });
   });
-  card.hidden = rows.length === 0;
-  if (!rows.length) { list.innerHTML = ''; return; }
+  const cats = [
+    { key: 'title', label: t('integrity.dupTitle'), rows: titleRows },
+    { key: 'path', label: t('integrity.samePath'), rows: pathRows },
+    { key: 'storage', label: t('integrity.dupStorage'), rows: storageRows },
+  ];
+  const total = cats.reduce((sum, c) => sum + c.rows.length, 0);
+  card.hidden = total === 0;
+  if (!total) { list.innerHTML = ''; if (tabs) tabs.innerHTML = ''; if (moreWrap) moreWrap.hidden = true; return; }
+  if (integrityTab !== 'all' && !cats.some(c => c.key === integrityTab && c.rows.length)) integrityTab = 'all';
+  const tabBtn = (key, label, count) => '<button type="button" role="tab" class="integrity-tab" data-integrity-tab="' + key + '" aria-selected="' + (integrityTab === key) + '">' + escapeHtml(label) + ' <span class="integrity-count">' + count + '</span></button>';
+  if (tabs) tabs.innerHTML = tabBtn('all', t('integrity.tabAll'), total) + cats.filter(c => c.rows.length).map(c => tabBtn(c.key, c.label, c.rows.length)).join('');
+  const visible = integrityTab === 'all' ? cats.flatMap(c => c.rows) : cats.find(c => c.key === integrityTab).rows;
+  list.innerHTML = visible.slice(0, integrityLimit).map(r => '<div class="integrity-row"><span class="pill warn">' + escapeHtml(r.label) + '</span>' + r.html + '</div>').join('');
+  if (moreWrap) moreWrap.hidden = visible.length <= integrityLimit;
   const meta = $('#integrityMeta');
-  if (meta) meta.textContent = tn('meta.item', rows.length);
-  list.innerHTML = rows.map(r => '<div class="integrity-row"><span class="pill warn">' + escapeHtml(r.label) + '</span>' + r.html + '</div>').join('');
+  if (meta) meta.textContent = tn('meta.item', total);
 }
+const integrityTabsEl = $('#integrityTabs');
+if (integrityTabsEl) integrityTabsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-integrity-tab]');
+  if (!btn) return;
+  integrityTab = btn.dataset.integrityTab;
+  integrityLimit = 5;
+  renderIntegrity();
+});
+const integrityMoreEl = $('#integrityShowMore');
+if (integrityMoreEl) integrityMoreEl.addEventListener('click', () => {
+  integrityLimit += 10;
+  renderIntegrity();
+});
 function renderBackup() {
   const incompleteAll = data.assets.filter(a => !a.archived && !compliance(a).ok);
   const list = $('#backupList');
@@ -1488,6 +1515,7 @@ function renderBackup() {
     $('#emptyBackup').hidden = false;
     summary.hidden = true;
     summary.innerHTML = '';
+    renderPager('backupPager', 'backup', { page: 1, pages: 1, total: 0, start: 0 });
     return;
   }
   $('#emptyBackup').hidden = true;
@@ -1514,10 +1542,12 @@ function renderBackup() {
   }
   if (incomplete.length === 0) {
     list.innerHTML = `<p class="sub" style="padding:16px;">${t('empty.backupNone')}</p>`;
+    renderPager('backupPager', 'backup', { page: 1, pages: 1, total: 0, start: 0 });
     return;
   }
 
-  list.innerHTML = incomplete.map(a => {
+  const m = pageSlice('backup', incomplete);
+  list.innerHTML = m.rows.map(a => {
     const c = compliance(a);
     const st = copyStatus(c.n);
     return `
@@ -1549,6 +1579,7 @@ function renderBackup() {
       </div>
     `;
   }).join('');
+  renderPager('backupPager', 'backup', m);
 }
 
 /* ---------- export/import/clear ---------- */

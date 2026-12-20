@@ -243,7 +243,11 @@
           <h2 data-i18n="integrity.title">Pemeriksaan integritas data</h2>
           <span class="meta" id="integrityMeta"></span>
         </header>
+        <div class="integrity-tabs" id="integrityTabs" role="tablist"></div>
         <div id="integrityList"></div>
+        <div class="integrity-more" id="integrityMoreWrap" hidden>
+          <button class="btn" id="integrityShowMore" type="button" data-i18n="integrity.showMore">Muat lebih banyak</button>
+        </div>
       </div>
       <div class="panel">
         <header>
@@ -251,6 +255,7 @@
           <span class="meta" data-i18n="meta.backupHint">Klik aset untuk melihat & menambah lokasi</span>
         </header>
         <div id="backupList"></div>
+        <div class="pager" id="backupPager" hidden></div>
         <div id="emptyBackup" class="empty" hidden data-i18n="empty.backup">Semua aset sudah patuh 3-2-1.</div>
       </div>
     </section>
