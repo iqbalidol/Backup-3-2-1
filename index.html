@@ -162,7 +162,13 @@
           <h1 data-i18n="title.lokasi">Lokasi penyimpanan</h1>
           <p class="sub" data-i18n="sub.lokasi">Kelola tempat penyimpanan sekali di sini, lalu pilih dari dropdown saat menambah aset.</p>
         </div>
-        <button class="btn primary" id="addStorageBtn" type="button" data-i18n="act.addStorage">+ Tambah lokasi</button>
+        <div class="title-actions">
+          <div class="view-switch" id="storageViewSwitch" role="group" aria-label="View">
+            <button type="button" data-storage-mode="details" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg><span class="seg-label" data-i18n="view.details">Detail</span></button>
+            <button type="button" data-storage-mode="cards" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="seg-label" data-i18n="view.cards">Kartu</span></button>
+          </div>
+          <button class="btn primary" id="addStorageBtn" type="button" data-i18n="act.addStorage">+ Tambah lokasi</button>
+        </div>
       </div>
 
       <div class="kpis" role="group" aria-label="Ringkasan lokasi">
@@ -217,10 +223,12 @@
           <option value="tape">Magnetic Tape</option>
           <option value="optical">Optical Disc</option>
           <option value="other" data-i18n="type.other">Lainnya</option>
+          <option value="unused" data-i18n="loc.unusedChip">Tidak dipakai</option>
         </select>
         <div class="spacer"></div>
         <span class="stamp" id="locResultCount"></span>
       </div>
+      <div class="loc-chip-row" id="locFilterChips" hidden></div>
 
       <div class="panel">
         <header>
@@ -228,7 +236,7 @@
           <span class="meta" id="locMeta"></span>
         </header>
         <div class="bulkbar" id="locBulk" hidden></div>
-        <div class="table-wrap">
+        <div class="table-wrap" id="locTableWrap">
           <table>
             <thead>
               <tr>
@@ -243,6 +251,7 @@
             <tbody id="locRows"></tbody>
           </table>
         </div>
+        <div class="loc-card-grid" id="locCardsView" hidden></div>
         <div class="pager" id="locPager" hidden></div>
         <div id="emptyLocations" class="empty" hidden data-i18n="empty.loc">Belum ada lokasi penyimpanan. Tambahkan yang pertama.</div>
       </div>
@@ -503,6 +512,7 @@
           <option value="tape">Magnetic Tape</option>
           <option value="optical">Optical Disc</option>
           <option value="other" data-i18n="type.other">Lainnya</option>
+          <option value="unused" data-i18n="loc.unusedChip">Tidak dipakai</option>
         </select>
       </div>
       <div class="field">

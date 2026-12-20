@@ -570,3 +570,37 @@ th[data-sort] { cursor: pointer; }
 .asset-card-detail { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--chart-3); cursor: pointer; flex: none; }
 .asset-card-detail:hover { text-decoration: underline; text-underline-offset: 3px; }
 :root[data-theme="dark"] .asset-card-detail { color: var(--nav-active-ink); }
+
+/* ---------- storage view: view switcher, type chips, cards ---------- */
+.loc-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.loc-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.loc-chip:hover { border-color: var(--control); }
+.loc-chip.is-active { background: var(--text); border-color: var(--text); color: var(--surface); }
+.loc-chip-n { opacity: .7; font-variant-numeric: tabular-nums; }
+.loc-card-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .loc-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .loc-card-grid { grid-template-columns: minmax(0, 1fr); } }
+.loc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.loc-card-top { display: flex; align-items: flex-start; gap: 10px; }
+.loc-card-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--raised); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); flex: none; }
+.loc-card-icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
+.loc-card-name { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; flex: 1; min-width: 0; overflow-wrap: anywhere; padding-top: 2px; }
+.loc-card-menu-wrap { position: relative; flex: none; display: inline-flex; }
+.loc-card-menu-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.loc-card-menu-btn:hover { background: var(--raised); color: var(--text); }
+.loc-card-menu-btn svg { width: 16px; height: 16px; }
+.loc-card-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 6; display: block; min-width: 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px; }
+.loc-card-menu button { display: flex; width: 100%; align-items: center; padding: 7px 10px; background: none; border: 0; border-radius: 6px; color: var(--text); cursor: pointer; text-align: left; font-family: inherit; }
+.loc-card-menu button:hover { background: var(--raised); }
+.loc-card-menu button.danger { color: var(--negative); }
+.loc-card-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.loc-card-path { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loc-card-count { display: flex; align-items: baseline; gap: 6px; }
+.loc-card-count strong { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; font-weight: 600; }
+.loc-card-count span { color: var(--muted); font-size: 13px; }
+.loc-card-assets { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.loc-card-footer { margin-top: auto; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--rule); padding-top: 10px; min-width: 0; }
+.loc-card-note { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.loc-card-link { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--chart-3); cursor: pointer; flex: none; }
+.loc-card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-theme="dark"] .loc-card-link { color: var(--nav-active-ink); }
