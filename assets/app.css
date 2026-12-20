@@ -56,7 +56,7 @@
 /* dark: one true-neutral ground, elevation by lightness; two greys that read apart (not #aaa beside #969696) */
 :root[data-theme="dark"] {
   --ground: #000000; --surface: #111111; --raised: #222222; --active: #222222;
-  --border: #1a1a1a; --rule: #161616; --control: #444444;
+  --border: #2b2b2b; --rule: #242424; --control: #444444;
   --text: #ffffff; --muted: #b4b4b4; --faint: #949494;
   --primary: #ffffff; --primary-ink: #000000;
   --positive: #3fc07a; --negative: #e5566f; --warning: #e5a93b;  /* a green or yellow-green accent is also --positive */
