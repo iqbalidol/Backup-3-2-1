@@ -532,11 +532,11 @@ th[data-sort] { cursor: pointer; }
 @media (max-width: 1200px) { .asset-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .asset-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .asset-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.asset-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.asset-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .asset-card:hover { border-color: var(--control); }
-.asset-card.st-risk { border-left-color: var(--negative); }
-.asset-card.st-warn { border-left-color: var(--warning); }
 .asset-card.is-selected { border-color: var(--control); }
+.asset-card.st-risk { border-color: var(--negative); }
+.asset-card.st-warn { border-color: var(--warning); }
 .asset-card-check-wrap { position: absolute; top: -11px; left: 10px; z-index: 2; display: inline-flex; background: var(--surface); border-radius: 6px; padding: 2px; opacity: 0; transition: opacity var(--t-hover) ease; }
 .asset-card:hover .asset-card-check-wrap,
 .asset-card:focus-within .asset-card-check-wrap,
