@@ -1,66 +1,66 @@
 # Vault
 
-Katalog penyimpanan file dan pemeriksa aturan backup **3-2-1** (3 salinan, 2 media berbeda, 1 offsite). Vault mencatat di mana setiap file atau folder disimpan, lalu menunjukkan aset mana yang backup-nya belum lengkap.
+File storage catalog and 3-2-1 backup checker: know where every file lives, and whether each asset has **3 copies, on 2 different media, with 1 offsite copy**.
 
-Local-first: semua data tersimpan di perangkat Anda (`localStorage`), tanpa server dan tanpa akun. Antarmuka tersedia dalam Bahasa Indonesia (bawaan), Inggris, dan Mandarin.
+Local-first: all data stays on your device (`localStorage`), with no server and no account. The interface is available in Indonesian (default), English and Chinese.
 
-![Halaman Aset dengan data contoh](docs/screenshot-aset.png)
+![Assets page with sample data](docs/screenshot-aset.png)
 
-## Fitur
+## Features
 
-- **Lokasi penyimpanan** — cloud drive, HDD, SSD, SD card, NAS, object storage, tape, optical disc, dan lainnya; masing-masing punya nama, path/URL umum, dan catatan.
-- **Aset** — judul, tag, catatan, dan maksimal satu salinan per lokasi penyimpanan, dengan peran (primer, sekunder, offsite) serta path-nya sendiri.
-- **Pemeriksaan 3-2-1** — tiap aset dicek: 3 salinan, 2 jenis media berbeda, 1 salinan offsite, lengkap dengan alasan yang mudah dibaca ("Salinan tunggal", "Offsite belum ada", ...).
-- **Pemeriksaan integritas data** — judul aset duplikat, lokasi & path yang sama dipakai dua kali, dan penyimpanan yang berbagi satu path.
-- **Tiga tampilan aset** — tabel Detail, Daftar, dan Kartu, dengan pengurutan, filter (cari, tag, penyimpanan, jumlah salinan), dan paginasi.
-- **Halaman lain** — Arsip, Tempat sampah (bisa dipulihkan), Pengaturan.
-- **Ekspor/impor katalog JSON**, data contoh, mode gelap, dan dukungan offline sebagai PWA.
+- **Storage locations** — cloud drive, HDD, SSD, SD card, NAS, object storage, magnetic tape, optical disc and more; each with a name, a general path or URL, and a note.
+- **Assets** — title, tags, notes and up to one copy per storage location, each copy with a role (primary, secondary, offsite) and its own folder/file path.
+- **3-2-1 compliance** — every asset is checked for 3 copies, 2 different media types and 1 offsite copy, with human-readable reasons ("Single copy", "Missing offsite", "Single media", ...).
+- **Data integrity check** — duplicate asset titles, the same storage & path used twice, and storages sharing one path.
+- **Three asset views** — Details table, List and Cards grid, with sorting, filters (search, tag, storage, copies) and pagination.
+- **More pages** — Archive, Trash (restorable), Settings.
+- **JSON catalog export/import**, sample data, dark mode, and offline support as a PWA.
 
-Halaman Backup 3-2-1 menunjukkan aset yang belum lengkap beserta pemeriksaan integritas data:
+The 3-2-1 page shows which assets are incomplete, plus the integrity check:
 
-![Pemeriksaan backup 3-2-1](docs/screenshot-backup.png)
+![3-2-1 backup page](docs/screenshot-backup.png)
 
-## Menjalankan
+## Running
 
-Tanpa build step dan tanpa dependensi. Cukup sajikan folder ini sebagai situs statis:
+No build step and no dependencies. Just serve this folder as a static site:
 
 ```bash
 npx serve .
 ```
 
-lalu buka alamat yang ditampilkan. Membuka `index.html` langsung lewat `file://` juga bisa untuk sebagian besar fitur, tetapi *service worker* (mode offline) hanya aktif via `http://localhost` atau HTTPS.
+Then open the address it prints. Opening `index.html` directly over `file://` works for most features, but the service worker (offline mode) only runs on `http://localhost` or HTTPS.
 
-Untuk deploy: hosting statis apa pun (GitHub Pages, Netlify, Vercel, dll.).
+To deploy: any static host (GitHub Pages, Netlify, Vercel, ...).
 
-## Struktur proyek
+## Project structure
 
 ```
-index.html              # app shell, semua view dan modal
+index.html              # app shell, all views and modals
 assets/
-  app.css               # design tokens, tema terang dan gelap
-  app.js                # model data, i18n (id/en/zh), seluruh perilaku
-  charts.js             # grafik SVG kecil
-  icon.svg              # ikon aplikasi
-manifest.webmanifest    # metadata PWA
-sw.js                   # service worker (cache offline)
-llms.txt                # ringkasan aplikasi untuk asisten AI
-robots.txt              # aturan crawler
+  app.css               # design tokens, light and dark themes
+  app.js                # data model, i18n (id/en/zh), all behavior
+  charts.js             # small SVG charts
+  icon.svg              # app icon
+manifest.webmanifest    # PWA metadata
+sw.js                   # service worker (offline cache)
+llms.txt                # app summary for AI assistants
+robots.txt              # crawler rules
 ```
 
-## Halaman (hash route)
+## Pages (hash routes)
 
-| Rute | Isi |
+| Route | Contents |
 | --- | --- |
-| `#/bookmarks` | Aset dan salinannya di tiap penyimpanan, dengan filter |
-| `#/storage` | Lokasi penyimpanan (tabel Detail atau Kartu) |
-| `#/backup` | Ringkasan kepatuhan 3-2-1 dan cek integritas data |
-| `#/archive` | Aset yang diarsipkan |
-| `#/trash` | Item terhapus, bisa dipulihkan |
-| `#/settings` | Bahasa, mode gelap, ekspor/impor, data contoh, hapus semua |
+| `#/bookmarks` | Assets and their copies per storage, with filters |
+| `#/storage` | Storage locations (Details table or Cards) |
+| `#/backup` | 3-2-1 compliance summary and data integrity check |
+| `#/archive` | Archived assets |
+| `#/trash` | Deleted items, restorable |
+| `#/settings` | Language, dark mode, export/import, sample data, delete all |
 
-## Format data
+## Data format
 
-Ekspor/impor memakai JSON versi 4:
+Export/import uses JSON version 4:
 
 ```json
 {
@@ -71,25 +71,23 @@ Ekspor/impor memakai JSON versi 4:
   "assets": [
     {
       "id": "a1",
-      "title": "Skripsi",
-      "tags": ["kuliah"],
+      "title": "Thesis",
+      "tags": ["college"],
       "notes": "",
       "archived": false,
-      "copies": [{ "locationId": "s1", "role": "primary", "path": "D:\\skripsi" }]
+      "copies": [{ "locationId": "s1", "role": "primary", "path": "D:\\thesis" }]
     }
   ],
   "trash": []
 }
 ```
 
-## Privasi
+## Privacy
 
-Tidak ada server, tidak ada akun, tidak ada analytics. Data hanya keluar dari perangkat jika Anda sendiri mengekspornya.
+No server, no account, no analytics. Data only leaves the device if you export it yourself.
 
-## Lisensi
+## License
 
 [GPL-3.0](LICENSE) © 2026 Vault contributors
 
-Bebas dipakai, diubah, dan didistribusikan ulang, dengan syarat versi turunan yang didistribusikan tetap open source di bawah lisensi yang sama.
-
-
+Free to use, modify and redistribute, provided that distributed derivative versions stay open source under the same license.
