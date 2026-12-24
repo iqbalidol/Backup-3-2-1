@@ -147,6 +147,7 @@
         <select class="input" id="tagFilter" style="max-width:160px;" data-i18n-ph="filter.tag">
           <option value="" data-i18n="filter.tag">Semua tag</option>
         </select>
+        <button class="btn" id="manageTagsBtn" type="button" data-i18n="tags.manage">Kelola tag</button>
         <select class="input" id="storageFilter" aria-label="Filter penyimpanan" style="max-width:240px;" data-i18n-ph="filter.penyimpanan">
           <option value="" data-i18n="filter.penyimpanan">Semua penyimpanan</option>
         </select>
@@ -310,6 +311,13 @@
         </div>
       </div>
       <div class="backup-summary" id="backupSummary" hidden></div>
+      <div class="panel" id="verifyCard" hidden>
+        <header>
+          <h2 data-i18n="verify.overviewTitle">Salinan perlu diverifikasi</h2>
+          <span class="meta" id="verifyMeta"></span>
+        </header>
+        <div id="verifyList"></div>
+      </div>
       <div class="panel integrity-card" id="integrityCard" hidden>
         <header>
           <h2 data-i18n="integrity.title">Pemeriksaan integritas data</h2>
@@ -426,6 +434,13 @@
             </button>
             <a href="#" id="viewFormatLink" data-i18n="settings.viewFormat">View format</a>
           </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.exportCsvTitle">Export CSV</div>
+              <div class="row-help" data-i18n="settings.exportCsvHelp">One row per copy, for spreadsheets.</div>
+            </div>
+            <button class="btn btn-secondary" id="exportCsvBtn2" type="button" data-i18n="settings.exportCsvBtn">Export CSV</button>
+          </div>
           <div class="row" id="snapshotRow">
             <div class="row-main">
               <div class="row-title" data-i18n="settings.snapshotTitle">Snapshot sebelum impor</div>
@@ -511,6 +526,19 @@
         <button type="submit" class="btn primary" data-i18n="btn.simpan">Simpan</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- MANAGE TAGS MODAL -->
+<div class="modal-backdrop" id="tagModalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle">
+    <header>
+      <h2 id="tagModalTitle" data-i18n="tags.title">Kelola tag</h2>
+      <button class="btn ghost" id="tagModalClose" type="button" data-i18n="btn.tutup">Tutup</button>
+    </header>
+    <p class="sub" data-i18n="tags.hint">Ubah nama, gabungkan ke tag yang sudah ada, atau hapus tag dari semua aset.</p>
+    <div id="tagManagerList" class="tag-manager-list"></div>
+    <div id="tagManagerEmpty" class="empty" hidden data-i18n="tags.empty">Belum ada tag.</div>
   </div>
 </div>
 

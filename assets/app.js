@@ -45,7 +45,7 @@ const I18N = {
     'p.arsip': 'Archived assets', 'p.trash': 'Deleted items',
     'opt.copy0': '0 copies', 'opt.copy1': '1 copy', 'opt.copy2': '2 copies', 'opt.copy3': '3+ copies',
     'bulk.dipilih': 'N selected', 'bulk.arsip': 'Archive', 'action.permanent': 'Delete permanently',
-    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'settings.saveFailed': 'Could not save data. Export a backup now.', 'settings.snapshotTitle': 'Pre-import snapshot', 'settings.snapshotHelp': 'Restore the data from before the last import or demo load.', 'settings.restoreSnapshot': 'Restore', 'settings.restoreSnapshotConfirm': 'Restore the snapshot? Current data will be replaced.', 'settings.snapshotRestored': 'Snapshot restored', 'settings.importSnapshotNote': 'A snapshot of your current data will be saved first and can be restored from Settings.', 'settings.exportReminderNever': 'You have never exported your catalog. Export a JSON backup so it survives this browser.', 'settings.exportReminderOld': 'Last export was {days} days ago. Export a fresh backup.', 'integrity.copyNoPath': 'Copy without a path', 'badge.sameDomain': 'Same failure domain', 'sum.domainOk': 'domains differ', 'verify.markOk': 'Mark verified', 'verify.markFailed': 'Mark failed', 'verify.never': 'Not verified yet', 'verify.failed': 'Verification failed', 'verify.overdue': 'Last verified over 90 days ago', 'verify.on': 'Verified {date}', 'verify.attention': '{n} copies need (re-)verification', 'm2.storageDomain': 'Failure domain (optional)', 'm2.storageDomainHint': 'Provider + account or physical location shared by storages. Copies in the same domain are not independent backups. Leave blank if not applicable.', 'aset.nosal': 'No copies yet.',
+    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'tags.manage': 'Manage tags', 'tags.title': 'Manage tags', 'tags.hint': 'Rename, merge into an existing tag, or remove a tag from every asset.', 'tags.empty': 'No tags yet.', 'tags.count': '{n} assets', 'tags.rename': 'Rename', 'tags.delete': 'Delete', 'tags.save': 'Save', 'tags.cancel': 'Cancel', 'tags.deleteConfirm': 'Remove tag "{tag}" from {n} assets?', 'tags.renamed': 'Tag updated', 'tags.deleted': 'Tag removed', 'bulk.verify': 'Mark verified', 'bulk.done': '{n} items updated', 'undo.action': 'Undo', 'undo.done': 'Change undone', 'verify.overviewTitle': 'Copies to verify', 'verify.none': 'All copies have been verified recently.', 'settings.exportCsvTitle': 'Export CSV', 'settings.exportCsvHelp': 'One row per copy, for spreadsheets.', 'settings.exportCsvBtn': 'Export CSV', 'settings.exportCsvToast': 'CSV exported', 'csv.asset': 'Asset', 'csv.tags': 'Tags', 'csv.notes': 'Notes', 'csv.storage': 'Storage', 'csv.type': 'Type', 'csv.role': 'Role', 'csv.path': 'Path', 'csv.verified': 'Last verified', 'csv.verifyStatus': 'Verify status', 'csv.none': 'No copies', 'csv.archived': 'Archived', 'settings.saveFailed': 'Could not save data. Export a backup now.', 'settings.snapshotTitle': 'Pre-import snapshot', 'settings.snapshotHelp': 'Restore the data from before the last import or demo load.', 'settings.restoreSnapshot': 'Restore', 'settings.restoreSnapshotConfirm': 'Restore the snapshot? Current data will be replaced.', 'settings.snapshotRestored': 'Snapshot restored', 'settings.importSnapshotNote': 'A snapshot of your current data will be saved first and can be restored from Settings.', 'settings.exportReminderNever': 'You have never exported your catalog. Export a JSON backup so it survives this browser.', 'settings.exportReminderOld': 'Last export was {days} days ago. Export a fresh backup.', 'integrity.copyNoPath': 'Copy without a path', 'badge.sameDomain': 'Same failure domain', 'sum.domainOk': 'domains differ', 'verify.markOk': 'Mark verified', 'verify.markFailed': 'Mark failed', 'verify.never': 'Not verified yet', 'verify.failed': 'Verification failed', 'verify.overdue': 'Last verified over 90 days ago', 'verify.on': 'Verified {date}', 'verify.attention': '{n} copies need (re-)verification', 'm2.storageDomain': 'Failure domain (optional)', 'm2.storageDomainHint': 'Provider + account or physical location shared by storages. Copies in the same domain are not independent backups. Leave blank if not applicable.', 'aset.nosal': 'No copies yet.',
     'pick.assets': 'Select all assets', 'pick.loc': 'Select all locations', 'pick.archive': 'Select all archived', 'pick.trash': 'Select all items',
     'empty.loc': 'No storage locations yet. Add the first one.', 'empty.backup': 'All assets are 3-2-1 compliant.',
     'btn.tutup': 'Close', 'btn.batal': 'Cancel', 'btn.simpan': 'Save', 'btn.ubahaset': 'Edit asset', 'btn.detailaset': 'Asset details',
@@ -78,7 +78,7 @@ const I18N = {
     'p.arsip': 'Aset terarsip', 'p.trash': 'Item terhapus',
     'opt.copy0': '0 salinan', 'opt.copy1': '1 salinan', 'opt.copy2': '2 salinan', 'opt.copy3': '3 salinan dan lebih',
     'bulk.dipilih': 'N dipilih', 'bulk.arsip': 'Arsipkan', 'action.permanent': 'Hapus permanen',
-    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'settings.saveFailed': 'Gagal menyimpan data. Segera export backup.', 'settings.snapshotTitle': 'Snapshot sebelum impor', 'settings.snapshotHelp': 'Pulihkan data sebelum impor atau muat contoh terakhir.', 'settings.restoreSnapshot': 'Pulihkan', 'settings.restoreSnapshotConfirm': 'Pulihkan snapshot? Data saat ini akan diganti.', 'settings.snapshotRestored': 'Snapshot dipulihkan', 'settings.importSnapshotNote': 'Snapshot data saat ini akan disimpan lebih dulu dan bisa dipulihkan dari Pengaturan.', 'settings.exportReminderNever': 'Katalogmu belum pernah di-export. Export backup JSON agar tidak hilang bersama browser ini.', 'settings.exportReminderOld': 'Export terakhir {days} hari lalu. Export backup terbaru.', 'integrity.copyNoPath': 'Salinan tanpa path', 'badge.sameDomain': 'Domain kegagalan sama', 'sum.domainOk': 'domain berbeda', 'verify.markOk': 'Tandai terverifikasi', 'verify.markFailed': 'Tandai gagal', 'verify.never': 'Belum diverifikasi', 'verify.failed': 'Verifikasi gagal', 'verify.overdue': 'Terakhir diverifikasi >90 hari lalu', 'verify.on': 'Terverifikasi {date}', 'verify.attention': '{n} salinan perlu (re)verifikasi', 'm2.storageDomain': 'Domain kegagalan (opsional)', 'm2.storageDomainHint': 'Provider + akun atau lokasi fisik yang dipakai bersama beberapa storage. Salinan dalam satu domain yang sama bukan backup yang independen. Kosongkan jika tidak berlaku.', 'aset.nosal': 'Belum ada salinan.',
+    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'tags.manage': 'Kelola tag', 'tags.title': 'Kelola tag', 'tags.hint': 'Ubah nama, gabungkan ke tag yang sudah ada, atau hapus tag dari semua aset.', 'tags.empty': 'Belum ada tag.', 'tags.count': '{n} aset', 'tags.rename': 'Ubah', 'tags.delete': 'Hapus', 'tags.save': 'Simpan', 'tags.cancel': 'Batal', 'tags.deleteConfirm': 'Hapus tag "{tag}" dari {n} aset?', 'tags.renamed': 'Tag diperbarui', 'tags.deleted': 'Tag dihapus', 'bulk.verify': 'Tandai terverifikasi', 'bulk.done': '{n} item diperbarui', 'undo.action': 'Urungkan', 'undo.done': 'Perubahan dibatalkan', 'verify.overviewTitle': 'Salinan perlu diverifikasi', 'verify.none': 'Semua salinan sudah diverifikasi baru-baru ini.', 'settings.exportCsvTitle': 'Ekspor CSV', 'settings.exportCsvHelp': 'Satu baris per salinan, untuk spreadsheet.', 'settings.exportCsvBtn': 'Ekspor CSV', 'settings.exportCsvToast': 'CSV diekspor', 'csv.asset': 'Aset', 'csv.tags': 'Tag', 'csv.notes': 'Catatan', 'csv.storage': 'Penyimpanan', 'csv.type': 'Tipe', 'csv.role': 'Peran', 'csv.path': 'Path', 'csv.verified': 'Terakhir diverifikasi', 'csv.verifyStatus': 'Status verifikasi', 'csv.none': 'Tanpa salinan', 'csv.archived': 'Diarsipkan', 'settings.saveFailed': 'Gagal menyimpan data. Segera export backup.', 'settings.snapshotTitle': 'Snapshot sebelum impor', 'settings.snapshotHelp': 'Pulihkan data sebelum impor atau muat contoh terakhir.', 'settings.restoreSnapshot': 'Pulihkan', 'settings.restoreSnapshotConfirm': 'Pulihkan snapshot? Data saat ini akan diganti.', 'settings.snapshotRestored': 'Snapshot dipulihkan', 'settings.importSnapshotNote': 'Snapshot data saat ini akan disimpan lebih dulu dan bisa dipulihkan dari Pengaturan.', 'settings.exportReminderNever': 'Katalogmu belum pernah di-export. Export backup JSON agar tidak hilang bersama browser ini.', 'settings.exportReminderOld': 'Export terakhir {days} hari lalu. Export backup terbaru.', 'integrity.copyNoPath': 'Salinan tanpa path', 'badge.sameDomain': 'Domain kegagalan sama', 'sum.domainOk': 'domain berbeda', 'verify.markOk': 'Tandai terverifikasi', 'verify.markFailed': 'Tandai gagal', 'verify.never': 'Belum diverifikasi', 'verify.failed': 'Verifikasi gagal', 'verify.overdue': 'Terakhir diverifikasi >90 hari lalu', 'verify.on': 'Terverifikasi {date}', 'verify.attention': '{n} salinan perlu (re)verifikasi', 'm2.storageDomain': 'Domain kegagalan (opsional)', 'm2.storageDomainHint': 'Provider + akun atau lokasi fisik yang dipakai bersama beberapa storage. Salinan dalam satu domain yang sama bukan backup yang independen. Kosongkan jika tidak berlaku.', 'aset.nosal': 'Belum ada salinan.',
     'pick.assets': 'Pilih semua aset', 'pick.loc': 'Pilih semua lokasi', 'pick.archive': 'Pilih semua arsip', 'pick.trash': 'Pilih semua item',
     'empty.loc': 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.', 'empty.backup': 'Semua aset sudah patuh 3-2-1.',
     'btn.tutup': 'Tutup', 'btn.batal': 'Batal', 'btn.simpan': 'Simpan', 'btn.ubahaset': 'Ubah aset', 'btn.detailaset': 'Detail aset',
@@ -111,7 +111,7 @@ const I18N = {
     'p.arsip': '已归档资产', 'p.trash': '已删除项目',
     'opt.copy0': '0 副本', 'opt.copy1': '1 副本', 'opt.copy2': '2 副本', 'opt.copy3': '3 副本及以上',
     'bulk.dipilih': '已选择 N 项', 'bulk.arsip': '归档', 'action.permanent': '永久删除',
-    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'settings.saveFailed': '无法保存数据。请立即导出备份。', 'settings.snapshotTitle': '导入前快照', 'settings.snapshotHelp': '恢复上次导入或加载示例数据之前的数据。', 'settings.restoreSnapshot': '恢复', 'settings.restoreSnapshotConfirm': '恢复快照？当前数据将被替换。', 'settings.snapshotRestored': '快照已恢复', 'settings.importSnapshotNote': '将先保存当前数据的快照，可在设置中恢复。', 'settings.exportReminderNever': '您从未导出过目录。导出 JSON 备份，以免随浏览器一起丢失。', 'settings.exportReminderOld': '上次导出已是 {days} 天前。导出最新备份。', 'integrity.copyNoPath': '副本缺少路径', 'badge.sameDomain': '同一故障域', 'sum.domainOk': '故障域不同', 'verify.markOk': '标记为已验证', 'verify.markFailed': '标记为失败', 'verify.never': '尚未验证', 'verify.failed': '验证失败', 'verify.overdue': '已超过 90 天未验证', 'verify.on': '已验证 {date}', 'verify.attention': '{n} 份副本需要（重新）验证', 'm2.storageDomain': '故障域（可选）', 'm2.storageDomainHint': '多个存储共用的提供商+账户或物理位置。同一故障域内的副本不算独立备份。不适用时留空。', 'aset.nosal': '暂无副本。',
+    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'tags.manage': '管理标签', 'tags.title': '管理标签', 'tags.hint': '重命名、合并到现有标签，或从所有资产中删除标签。', 'tags.empty': '暂无标签。', 'tags.count': '{n} 个资产', 'tags.rename': '重命名', 'tags.delete': '删除', 'tags.save': '保存', 'tags.cancel': '取消', 'tags.deleteConfirm': '从 {n} 个资产中删除标签“{tag}”？', 'tags.renamed': '标签已更新', 'tags.deleted': '标签已删除', 'bulk.verify': '标记为已验证', 'bulk.done': '{n} 项已更新', 'undo.action': '撤销', 'undo.done': '更改已撤销', 'verify.overviewTitle': '需要验证的副本', 'verify.none': '所有副本最近均已验证。', 'settings.exportCsvTitle': '导出 CSV', 'settings.exportCsvHelp': '每份副本一行，便于表格处理。', 'settings.exportCsvBtn': '导出 CSV', 'settings.exportCsvToast': 'CSV 已导出', 'csv.asset': '资产', 'csv.tags': '标签', 'csv.notes': '备注', 'csv.storage': '存储', 'csv.type': '类型', 'csv.role': '角色', 'csv.path': '路径', 'csv.verified': '上次验证', 'csv.verifyStatus': '验证状态', 'csv.none': '无副本', 'csv.archived': '已归档', 'settings.saveFailed': '无法保存数据。请立即导出备份。', 'settings.snapshotTitle': '导入前快照', 'settings.snapshotHelp': '恢复上次导入或加载示例数据之前的数据。', 'settings.restoreSnapshot': '恢复', 'settings.restoreSnapshotConfirm': '恢复快照？当前数据将被替换。', 'settings.snapshotRestored': '快照已恢复', 'settings.importSnapshotNote': '将先保存当前数据的快照，可在设置中恢复。', 'settings.exportReminderNever': '您从未导出过目录。导出 JSON 备份，以免随浏览器一起丢失。', 'settings.exportReminderOld': '上次导出已是 {days} 天前。导出最新备份。', 'integrity.copyNoPath': '副本缺少路径', 'badge.sameDomain': '同一故障域', 'sum.domainOk': '故障域不同', 'verify.markOk': '标记为已验证', 'verify.markFailed': '标记为失败', 'verify.never': '尚未验证', 'verify.failed': '验证失败', 'verify.overdue': '已超过 90 天未验证', 'verify.on': '已验证 {date}', 'verify.attention': '{n} 份副本需要（重新）验证', 'm2.storageDomain': '故障域（可选）', 'm2.storageDomainHint': '多个存储共用的提供商+账户或物理位置。同一故障域内的副本不算独立备份。不适用时留空。', 'aset.nosal': '暂无副本。',
     'pick.assets': '选择所有资产', 'pick.loc': '选择所有位置', 'pick.archive': '选择所有已归档资产', 'pick.trash': '选择所有已删除项目',
     'empty.loc': '暂无存储位置。请添加第一个。', 'empty.backup': '所有资产均已满足 3-2-1。',
     'btn.tutup': '关闭', 'btn.batal': '取消', 'btn.simpan': '保存', 'btn.ubahaset': '编辑资产', 'btn.detailaset': '资产详情',
@@ -526,6 +526,7 @@ function updateSelectAll(view) {
 }
 const bulkActions = {
   bookmarks: [
+    { action: 'bulk-verify', label: t('bulk.verify') },
     { action: 'bulk-archive', label: t('bulk.arsip') },
     { action: 'bulk-delete', label: t('action.hapus'), cls: 'danger' },
   ],
@@ -549,11 +550,38 @@ function renderBulk(elId, view) {
     bulkActions[view].map(a => `<button class="bulk-btn ${a.cls || ''}" data-action="${a.action}" data-view="${view}" type="button">${a.label}</button>`).join('') +
     `<button class="bulk-btn clear" data-action="bulk-clear" data-view="${view}" type="button">${t('action.batal')}</button>`;
 }
+let undoState = null;
+function takeUndoSnapshot() {
+  try { undoState = JSON.parse(JSON.stringify(data)); } catch (e) { undoState = null; }
+}
+function applyUndo() {
+  if (!undoState) return;
+  data = normalizeState(undoState);
+  undoState = null;
+  save();
+  refreshCurrent();
+  updateLastExportInfo();
+  showToast(t('undo.done'));
+}
 function handleBulk(action, view) {
   if (action === 'bulk-clear') { selection[view].clear(); refreshCurrent(); return; }
   const ids = [...selection[view]];
   if (!ids.length) return;
-  if (action === 'bulk-archive') {
+  takeUndoSnapshot();
+  if (action === 'bulk-verify') {
+    data.assets.forEach(a => {
+      if (!ids.includes(a.id)) return;
+      let changed = false;
+      (a.copies || []).forEach(c => {
+        if (!String(c.path || '').trim()) return;
+        c.verifyStatus = 'ok';
+        c.lastVerifiedAt = now();
+        changed = true;
+      });
+      if (changed) a.updatedAt = now();
+    });
+    save();
+  } else if (action === 'bulk-archive') {
     data.assets.forEach(a => { if (ids.includes(a.id) && !a.archived) { a.archived = true; a.updatedAt = now(); } });
     save();
   } else if (action === 'bulk-unarchive') {
@@ -592,6 +620,9 @@ function handleBulk(action, view) {
   }
   selection[view].clear();
   refreshCurrent();
+  if (undoState) {
+    showToast(t('bulk.done').replace('{n}', String(ids.length)), '', { label: t('undo.action'), onAction: applyUndo, duration: 8000 });
+  }
 }
 function pageSlice(view, rows, size) {
   const pageSize = size || PAGE_SIZE;
@@ -819,6 +850,108 @@ function populateTagFilter() {
     });
   }
 }
+
+/* ---------- tag manager: rename, merge and delete tags across every asset ---------- */
+function tagUsage() {
+  const map = new Map();
+  data.assets.forEach(a => (a.tags || []).forEach(tag => map.set(tag, (map.get(tag) || 0) + 1)));
+  return map;
+}
+function renderTagManager() {
+  const list = $('#tagManagerList');
+  const empty = $('#tagManagerEmpty');
+  if (!list) return;
+  const usage = [...tagUsage().entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  if (empty) empty.hidden = usage.length > 0;
+  list.innerHTML = usage.map(([tag, n]) => `
+    <div class="tag-manager-row" data-tag="${escapeHtml(tag)}">
+      <span class="tag">${escapeHtml(tag)}</span>
+      <span class="sub">${escapeHtml(t('tags.count').replace('{n}', String(n)))}</span>
+      <span class="tag-manager-actions">
+        <button type="button" class="btn btn-sm" data-tag-action="rename">${t('tags.rename')}</button>
+        <button type="button" class="btn btn-sm" data-tag-action="delete">${t('tags.delete')}</button>
+      </span>
+    </div>`).join('');
+}
+function openTagManager() {
+  renderTagManager();
+  $('#tagModalBackdrop').hidden = false;
+  activateModalTrap($('#tagModalBackdrop'));
+}
+function closeTagManager() {
+  $('#tagModalBackdrop').hidden = true;
+  deactivateModalTrap($('#tagModalBackdrop'));
+}
+function renameTag(oldTag, rawNew) {
+  const next = parseTags([rawNew])[0];
+  if (!next || next === oldTag) return false;
+  data.assets.forEach(a => {
+    if (!(a.tags || []).includes(oldTag)) return;
+    a.tags = parseTags(a.tags.map(tag => tag === oldTag ? next : tag));
+    a.updatedAt = now();
+  });
+  save();
+  return true;
+}
+function deleteTag(tag) {
+  const n = tagUsage().get(tag) || 0;
+  if (!n) return false;
+  if (!confirm(t('tags.deleteConfirm').replace('{tag}', tag).replace('{n}', String(n)))) return false;
+  data.assets.forEach(a => {
+    if (!(a.tags || []).includes(tag)) return;
+    a.tags = (a.tags || []).filter(x => x !== tag);
+    a.updatedAt = now();
+  });
+  save();
+  return true;
+}
+function afterTagChange(message) {
+  populateTagFilter();
+  refreshCurrent();
+  renderTagManager();
+  showToast(message);
+}
+$('#manageTagsBtn').addEventListener('click', openTagManager);
+$('#tagModalClose').addEventListener('click', closeTagManager);
+$('#tagModalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'tagModalBackdrop') closeTagManager(); });
+$('#tagManagerList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-tag-action]');
+  if (!btn) return;
+  const row = btn.closest('.tag-manager-row');
+  if (!row) return;
+  const tag = row.dataset.tag;
+  const action = btn.dataset.tagAction;
+  if (action === 'rename') {
+    row.innerHTML = `
+      <input class="input tag-manager-input" type="text" value="${escapeHtml(tag)}" aria-label="${escapeHtml(t('tags.rename'))}">
+      <span class="tag-manager-actions">
+        <button type="button" class="btn btn-sm btn-primary" data-tag-action="save">${t('tags.save')}</button>
+        <button type="button" class="btn btn-sm" data-tag-action="cancel">${t('tags.cancel')}</button>
+      </span>`;
+    const input = row.querySelector('.tag-manager-input');
+    if (input) { input.focus(); input.select(); }
+  } else if (action === 'save') {
+    const input = row.querySelector('.tag-manager-input');
+    if (input && renameTag(tag, input.value)) afterTagChange(t('tags.renamed'));
+    else renderTagManager();
+  } else if (action === 'cancel') {
+    renderTagManager();
+  } else if (action === 'delete') {
+    if (deleteTag(tag)) afterTagChange(t('tags.deleted'));
+  }
+});
+$('#tagManagerList').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== 'Escape') return;
+  const input = e.target.closest('.tag-manager-input');
+  if (!input) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const row = input.closest('.tag-manager-row');
+  if (e.key === 'Escape') { renderTagManager(); return; }
+  const tag = row.dataset.tag;
+  if (renameTag(tag, input.value)) afterTagChange(t('tags.renamed'));
+  else renderTagManager();
+});
 
 function populateStorageFilter() {
   const sel = $('#storageFilter');
@@ -1734,6 +1867,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (!$('#storageModalBackdrop').hidden) closeStorageModal();
+  else if (!$('#tagModalBackdrop').hidden) closeTagManager();
   else if (!$('#detailBackdrop').hidden) closeDetail();
   else if (!$('#assetModalBackdrop').hidden) closeAssetModal();
 });
@@ -1835,7 +1969,37 @@ if (integrityMoreEl) integrityMoreEl.addEventListener('click', () => {
   integrityLimit += 10;
   renderIntegrity();
 });
+function verifyOverviewRows() {
+  const rows = [];
+  for (const a of data.assets) {
+    if (a.archived) continue;
+    for (const r of assetCopies(a)) {
+      if (!r.path) continue;
+      if (copyVerifyState(r) === 'ok') continue;
+      rows.push({ asset: a, copy: r });
+    }
+  }
+  return rows;
+}
+function renderVerifyOverview() {
+  const card = $('#verifyCard'), list = $('#verifyList'), meta = $('#verifyMeta');
+  if (!card || !list) return;
+  const rows = verifyOverviewRows();
+  card.hidden = rows.length === 0;
+  if (meta) meta.textContent = rows.length ? t('verify.attention').replace('{n}', String(rows.length)) : '';
+  list.innerHTML = rows.slice(0, 12).map(({ asset, copy }) => `
+    <div class="verify-overview-row">
+      <button type="button" class="card-link" data-action="detail" data-id="${asset.id}">${escapeHtml(asset.title)}</button>
+      <span class="storage-cell">${typeIcon(copy.storage.type)}<span>${escapeHtml(copy.storage.name)}</span></span>
+      ${verifyStateHtml(copy)}
+      <span class="tag-manager-actions">
+        <button type="button" class="btn btn-sm" data-action="verify-ok" data-asset="${asset.id}" data-loc="${copy.locationId}">${t('verify.markOk')}</button>
+        <button type="button" class="btn btn-sm" data-action="verify-fail" data-asset="${asset.id}" data-loc="${copy.locationId}">${t('verify.markFailed')}</button>
+      </span>
+    </div>`).join('');
+}
 function renderBackup() {
+  renderVerifyOverview();
   const incompleteAll = data.assets.filter(a => !a.archived && !compliance(a).ok);
   const list = $('#backupList');
   const summary = $('#backupSummary');
@@ -1971,6 +2135,33 @@ function doExport() {
   updateLastExportInfo();
   showToast(t('settings.exportToast'));
 }
+function csvCell(value) {
+  const s = String(value == null ? '' : value);
+  return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function doExportCsv() {
+  const headers = [t('csv.asset'), t('csv.tags'), t('csv.notes'), t('csv.storage'), t('csv.type'), t('csv.role'), t('csv.path'), t('csv.verified'), t('csv.verifyStatus'), t('csv.archived')];
+  const rows = [headers];
+  const fmtDate = (raw) => raw ? new Date(raw).toLocaleDateString(lang === 'id' ? 'id-ID' : lang === 'zh' ? 'zh-CN' : 'en-US') : '';
+  for (const a of data.assets) {
+    const base = [a.title, (a.tags || []).join(', '), a.notes || ''];
+    const copies = assetCopies(a);
+    if (!copies.length) {
+      rows.push([...base, '', '', '', '', '', '', a.archived ? 'yes' : 'no']);
+      continue;
+    }
+    for (const c of copies) {
+      rows.push([...base, c.storage.name, TYPE_LABEL[c.storage.type] || c.storage.type, ROLE_LABEL[c.role] || c.role, c.path, fmtDate(c.lastVerifiedAt), c.verifyStatus || '', a.archived ? 'yes' : 'no']);
+    }
+  }
+  const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'vault-assets.csv'; a.click();
+  URL.revokeObjectURL(url);
+  showToast(t('settings.exportCsvToast'));
+}
 function parseImport(parsed) {
   if (Array.isArray(parsed)) return migrateV2(parsed);
   if (parsed && typeof parsed === 'object' && Array.isArray(parsed.storage) && Array.isArray(parsed.assets)) {
@@ -1980,6 +2171,7 @@ function parseImport(parsed) {
   throw new Error('format');
 }
 $('#exportBtn2').addEventListener('click', doExport);
+$('#exportCsvBtn2').addEventListener('click', doExportCsv);
 $('#exportReminderBtn').addEventListener('click', doExport);
 $('#exportReminderDismiss').addEventListener('click', () => { exportReminderDismissed = true; syncExportReminder(); });
 $('#restoreSnapshotBtn').addEventListener('click', () => {
@@ -2095,14 +2287,27 @@ $('#emptyTrashBtn').addEventListener('click', () => {
   }
 });
 
-function showToast(message, kind) {
+function showToast(message, kind, action) {
   const container = $('#toastContainer');
   if (!container) return;
   const div = document.createElement('div');
   div.className = kind === 'error' ? 'toast error' : 'toast';
-  div.textContent = message;
+  const text = document.createElement('span');
+  text.textContent = message;
+  div.appendChild(text);
+  if (action && typeof action.onAction === 'function') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-action';
+    btn.textContent = action.label;
+    btn.addEventListener('click', () => {
+      action.onAction();
+      if (div.parentNode) div.parentNode.removeChild(div);
+    });
+    div.appendChild(btn);
+  }
   container.appendChild(div);
-  setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, 3000);
+  setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, (action && action.duration) || 3000);
 }
 function updateLastExportInfo() {
   const el = $('#exportHelp');

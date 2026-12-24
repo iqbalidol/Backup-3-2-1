@@ -285,7 +285,63 @@ async function main() {
     })()`);
     check('save: localStorage failure surfaces an error toast', saveFail.toasts.length > 0 && saveFail.toasts[0].trim().length > 0, JSON.stringify(saveFail));
 
-    // 8. name column alignment for wrapped titles (table view)
+    // 8. tag manager: rename a tag across every asset
+    const tags = await evalJs(`(() => {
+      document.querySelector('#manageTagsBtn').click();
+      const rows = [...document.querySelectorAll('#tagManagerList .tag-manager-row')];
+      const row = rows.find(r => r.dataset.tag === 'foto');
+      const before = row ? row.dataset.tag : null;
+      row.querySelector('[data-tag-action="rename"]').click();
+      const input = row.querySelector('.tag-manager-input');
+      input.value = 'foto-baru';
+      row.querySelector('[data-tag-action="save"]').click();
+      const after = data.assets.flatMap(a => a.tags || []).filter(t => t === 'foto-baru').length;
+      const oldLeft = data.assets.flatMap(a => a.tags || []).filter(t => t === 'foto').length;
+      const filterHas = [...document.querySelectorAll('#tagFilter option')].some(o => o.value === 'foto-baru');
+      document.querySelector('#tagModalClose').click();
+      return { before, after, oldLeft, filterHas };
+    })()`);
+    check('tags: rename updates every asset + filter', tags.before === 'foto' && tags.after > 0 && tags.oldLeft === 0 && tags.filterHas, JSON.stringify(tags));
+
+    // 9. bulk verify: select an asset, mark all copies verified
+    const bulkVerify = await evalJs(`(() => {
+      const a = data.assets.find(x => x.title === 'Foto liburan Bali 2024');
+      selection.bookmarks.add(a.id);
+      renderAssets();
+      document.querySelector('[data-action="bulk-verify"]').click();
+      const copies = data.assets.find(x => x.id === a.id).copies;
+      return { n: copies.length, allOk: copies.every(c => c.verifyStatus === 'ok' && c.lastVerifiedAt), undoToast: !!document.querySelector('.toast-action') };
+    })()`);
+    check('bulk: mark verified sets every copy verified', bulkVerify.n > 0 && bulkVerify.allOk && bulkVerify.undoToast, JSON.stringify(bulkVerify));
+
+    // 10. undo: bulk archive then undo restores it
+    const undo = await evalJs(`(() => {
+      const a = data.assets.find(x => x.title === 'Foto liburan Bali 2024');
+      selection.bookmarks.add(a.id);
+      renderAssets();
+      document.querySelector('[data-action="bulk-archive"]').click();
+      const archived = data.assets.find(x => x.id === a.id).archived;
+      const btn = document.querySelector('.toast-action');
+      btn.click();
+      const restored = data.assets.find(x => x.id === a.id).archived;
+      return { archived, restored };
+    })()`);
+    check('undo: bulk archive is reversible from the toast', undo.archived === true && undo.restored === false, JSON.stringify(undo));
+
+    // 11. CSV export contains a header and one row per copy
+    const csv = await evalJs(`(async () => {
+      const orig = URL.createObjectURL;
+      let blob = null;
+      URL.createObjectURL = (b) => { blob = b; return 'blob:test'; };
+      document.querySelector('#exportCsvBtn2').click();
+      URL.createObjectURL = orig;
+      const text = blob ? await blob.text() : '';
+      const lines = text.replace(/^\\uFEFF/, '').split(/\\r?\\n/).filter(Boolean);
+      return { lines: lines.length, header: lines[0], hasAsset: lines.some(l => l.includes('Foto liburan Bali 2024')) };
+    })()`);
+    check('csv: export writes header + one row per copy', csv.lines > 1 && /Aset|Asset/.test(csv.header) && csv.hasAsset, JSON.stringify(csv));
+
+    // 12. name column alignment for wrapped titles (table view)
     const align = await evalJs(`(() => {
       closeDetail(); closeAssetModal();
       if (location.hash !== '#/bookmarks') location.hash = '#/bookmarks';
