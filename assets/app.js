@@ -6,9 +6,7 @@ const LEGACY_V2_KEY = 'vault.v2';
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-const TYPES = ['cloud', 'hdd', 'ssd', 'sdcard', 'nas', 'object', 'tape', 'optical', 'other'];
-const ROLES = ['primary', 'secondary', 'offsite'];
-const TYPE_LABEL = { cloud: 'Cloud drive', hdd: 'HDD', ssd: 'SSD', sdcard: 'SD Card', nas: 'NAS', object: 'Object Storage', tape: 'Magnetic Tape', optical: 'Optical Disc', other: 'Lainnya' };
+const { TYPES, ROLES, TYPE_LABEL, uid, sid, now, parseTags, emptyState, migrateV2, normalizeState, migrateV3, mergeData, normPathKey, complianceFor } = window.VaultCore;
 const ROLE_LABEL = { primary: 'Primary', secondary: 'Secondary', offsite: 'Offsite' };
 const TYPE_ICON = {
   cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18z" stroke-linejoin="round"/></svg>',
@@ -47,7 +45,7 @@ const I18N = {
     'p.arsip': 'Archived assets', 'p.trash': 'Deleted items',
     'opt.copy0': '0 copies', 'opt.copy1': '1 copy', 'opt.copy2': '2 copies', 'opt.copy3': '3+ copies',
     'bulk.dipilih': 'N selected', 'bulk.arsip': 'Archive', 'action.permanent': 'Delete permanently',
-    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'aset.nosal': 'No copies yet.',
+    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'settings.saveFailed': 'Could not save data. Export a backup now.', 'settings.snapshotTitle': 'Pre-import snapshot', 'settings.snapshotHelp': 'Restore the data from before the last import or demo load.', 'settings.restoreSnapshot': 'Restore', 'settings.restoreSnapshotConfirm': 'Restore the snapshot? Current data will be replaced.', 'settings.snapshotRestored': 'Snapshot restored', 'settings.importSnapshotNote': 'A snapshot of your current data will be saved first and can be restored from Settings.', 'settings.exportReminderNever': 'You have never exported your catalog. Export a JSON backup so it survives this browser.', 'settings.exportReminderOld': 'Last export was {days} days ago. Export a fresh backup.', 'integrity.copyNoPath': 'Copy without a path', 'badge.sameDomain': 'Same failure domain', 'sum.domainOk': 'domains differ', 'verify.markOk': 'Mark verified', 'verify.markFailed': 'Mark failed', 'verify.never': 'Not verified yet', 'verify.failed': 'Verification failed', 'verify.overdue': 'Last verified over 90 days ago', 'verify.on': 'Verified {date}', 'verify.attention': '{n} copies need (re-)verification', 'm2.storageDomain': 'Failure domain (optional)', 'm2.storageDomainHint': 'Provider + account or physical location shared by storages. Copies in the same domain are not independent backups. Leave blank if not applicable.', 'aset.nosal': 'No copies yet.',
     'pick.assets': 'Select all assets', 'pick.loc': 'Select all locations', 'pick.archive': 'Select all archived', 'pick.trash': 'Select all items',
     'empty.loc': 'No storage locations yet. Add the first one.', 'empty.backup': 'All assets are 3-2-1 compliant.',
     'btn.tutup': 'Close', 'btn.batal': 'Cancel', 'btn.simpan': 'Save', 'btn.ubahaset': 'Edit asset', 'btn.detailaset': 'Asset details',
@@ -80,7 +78,7 @@ const I18N = {
     'p.arsip': 'Aset terarsip', 'p.trash': 'Item terhapus',
     'opt.copy0': '0 salinan', 'opt.copy1': '1 salinan', 'opt.copy2': '2 salinan', 'opt.copy3': '3 salinan dan lebih',
     'bulk.dipilih': 'N dipilih', 'bulk.arsip': 'Arsipkan', 'action.permanent': 'Hapus permanen',
-    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'aset.nosal': 'Belum ada salinan.',
+    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'settings.saveFailed': 'Gagal menyimpan data. Segera export backup.', 'settings.snapshotTitle': 'Snapshot sebelum impor', 'settings.snapshotHelp': 'Pulihkan data sebelum impor atau muat contoh terakhir.', 'settings.restoreSnapshot': 'Pulihkan', 'settings.restoreSnapshotConfirm': 'Pulihkan snapshot? Data saat ini akan diganti.', 'settings.snapshotRestored': 'Snapshot dipulihkan', 'settings.importSnapshotNote': 'Snapshot data saat ini akan disimpan lebih dulu dan bisa dipulihkan dari Pengaturan.', 'settings.exportReminderNever': 'Katalogmu belum pernah di-export. Export backup JSON agar tidak hilang bersama browser ini.', 'settings.exportReminderOld': 'Export terakhir {days} hari lalu. Export backup terbaru.', 'integrity.copyNoPath': 'Salinan tanpa path', 'badge.sameDomain': 'Domain kegagalan sama', 'sum.domainOk': 'domain berbeda', 'verify.markOk': 'Tandai terverifikasi', 'verify.markFailed': 'Tandai gagal', 'verify.never': 'Belum diverifikasi', 'verify.failed': 'Verifikasi gagal', 'verify.overdue': 'Terakhir diverifikasi >90 hari lalu', 'verify.on': 'Terverifikasi {date}', 'verify.attention': '{n} salinan perlu (re)verifikasi', 'm2.storageDomain': 'Domain kegagalan (opsional)', 'm2.storageDomainHint': 'Provider + akun atau lokasi fisik yang dipakai bersama beberapa storage. Salinan dalam satu domain yang sama bukan backup yang independen. Kosongkan jika tidak berlaku.', 'aset.nosal': 'Belum ada salinan.',
     'pick.assets': 'Pilih semua aset', 'pick.loc': 'Pilih semua lokasi', 'pick.archive': 'Pilih semua arsip', 'pick.trash': 'Pilih semua item',
     'empty.loc': 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.', 'empty.backup': 'Semua aset sudah patuh 3-2-1.',
     'btn.tutup': 'Tutup', 'btn.batal': 'Batal', 'btn.simpan': 'Simpan', 'btn.ubahaset': 'Ubah aset', 'btn.detailaset': 'Detail aset',
@@ -113,7 +111,7 @@ const I18N = {
     'p.arsip': '已归档资产', 'p.trash': '已删除项目',
     'opt.copy0': '0 副本', 'opt.copy1': '1 副本', 'opt.copy2': '2 副本', 'opt.copy3': '3 副本及以上',
     'bulk.dipilih': '已选择 N 项', 'bulk.arsip': '归档', 'action.permanent': '永久删除',
-    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'aset.nosal': '暂无副本。',
+    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'settings.saveFailed': '无法保存数据。请立即导出备份。', 'settings.snapshotTitle': '导入前快照', 'settings.snapshotHelp': '恢复上次导入或加载示例数据之前的数据。', 'settings.restoreSnapshot': '恢复', 'settings.restoreSnapshotConfirm': '恢复快照？当前数据将被替换。', 'settings.snapshotRestored': '快照已恢复', 'settings.importSnapshotNote': '将先保存当前数据的快照，可在设置中恢复。', 'settings.exportReminderNever': '您从未导出过目录。导出 JSON 备份，以免随浏览器一起丢失。', 'settings.exportReminderOld': '上次导出已是 {days} 天前。导出最新备份。', 'integrity.copyNoPath': '副本缺少路径', 'badge.sameDomain': '同一故障域', 'sum.domainOk': '故障域不同', 'verify.markOk': '标记为已验证', 'verify.markFailed': '标记为失败', 'verify.never': '尚未验证', 'verify.failed': '验证失败', 'verify.overdue': '已超过 90 天未验证', 'verify.on': '已验证 {date}', 'verify.attention': '{n} 份副本需要（重新）验证', 'm2.storageDomain': '故障域（可选）', 'm2.storageDomainHint': '多个存储共用的提供商+账户或物理位置。同一故障域内的副本不算独立备份。不适用时留空。', 'aset.nosal': '暂无副本。',
     'pick.assets': '选择所有资产', 'pick.loc': '选择所有位置', 'pick.archive': '选择所有已归档资产', 'pick.trash': '选择所有已删除项目',
     'empty.loc': '暂无存储位置。请添加第一个。', 'empty.backup': '所有资产均已满足 3-2-1。',
     'btn.tutup': '关闭', 'btn.batal': '取消', 'btn.simpan': '保存', 'btn.ubahaset': '编辑资产', 'btn.detailaset': '资产详情',
@@ -146,10 +144,6 @@ function setLang(next) {
   if (typeof renderLocations === 'function' && currentView === 'storage') renderLocations();
 }
 
-function uid() { return 'a_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
-function sid() { return 's_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
-function now() { return new Date().toISOString(); }
-
 /* ---------- state ---------- */
 let data = load();
 purgeTrash();
@@ -158,8 +152,6 @@ let editingStorageId = null;
 let detailId = null;
 let tagEditing = false;
 let currentView = 'bookmarks';
-
-function emptyState() { return { version: 4, storage: [], assets: [], trash: [] }; }
 
 function load() {
   try {
@@ -182,7 +174,18 @@ function load() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
   return seed;
 }
-function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+let saveFailedShown = false;
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    saveFailedShown = false;
+  } catch (e) {
+    if (!saveFailedShown) {
+      saveFailedShown = true;
+      showToast(t('settings.saveFailed'), 'error');
+    }
+  }
+}
 function purgeTrash() {
   if (!Array.isArray(data.trash)) return;
   const before = data.trash.length;
@@ -190,25 +193,14 @@ function purgeTrash() {
   if (data.trash.length !== before) save();
 }
 
-function generalPath(type, path) {
-  const p = String(path || '').trim();
-  if (!p) return '';
-  if (type === 'cloud') {
-    try { return new URL(p).origin; } catch (e) { return p; }
-  }
-  const m = /^([A-Za-z]:\\)/.exec(p);
-  if (m) return m[1];
-  return p;
-}
-
 function seedData() {
   const t = now();
   const storage = [
-    { id: 's_gdrive', name: 'Google Drive', type: 'cloud', path: 'https://drive.google.com', note: 'Folder foto keluarga.', createdAt: t, updatedAt: t },
+    { id: 's_gdrive', name: 'Google Drive', type: 'cloud', path: 'https://drive.google.com', domain: 'Google Drive · akun pribadi', note: 'Folder foto keluarga.', createdAt: t, updatedAt: t },
     { id: 's_t7', name: 'Samsung T7 1TB', type: 'ssd', path: 'D:\\Backup', note: 'SSD eksternal di meja kerja.', createdAt: t, updatedAt: t },
-    { id: 's_onedrive', name: 'OneDrive', type: 'cloud', path: 'https://onedrive.live.com', note: 'Sinkron otomatis dari laptop.', createdAt: t, updatedAt: t },
+    { id: 's_onedrive', name: 'OneDrive', type: 'cloud', path: 'https://onedrive.live.com', domain: 'Microsoft · akun pribadi', note: 'Sinkron otomatis dari laptop.', createdAt: t, updatedAt: t },
     { id: 's_wd_docs', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\', note: 'HDD internal.', createdAt: t, updatedAt: t },
-    { id: 's_gdrive_kerja', name: 'Google Drive Kerja', type: 'cloud', path: 'https://drive.google.com', note: 'Akun kantor.', createdAt: t, updatedAt: t },
+    { id: 's_gdrive_kerja', name: 'Google Drive Kerja', type: 'cloud', path: 'https://drive.google.com', domain: 'Google Drive · akun kantor', note: 'Akun kantor.', createdAt: t, updatedAt: t },
     { id: 's_crucial', name: 'Crucial MX500', type: 'ssd', path: 'F:\\Projects', note: '', createdAt: t, updatedAt: t },
     { id: 's_wd_iso', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\ISO', note: 'Image installer.', createdAt: t, updatedAt: t },
     { id: 's_samsung980', name: 'Samsung 980', type: 'ssd', path: 'D:\\Media', note: '', createdAt: t, updatedAt: t },
@@ -233,11 +225,11 @@ function seedData() {
 function demoData() {
   const t = now();
   const storage = [
-    { id: 's_gdrive', name: 'Google Drive', type: 'cloud', path: 'https://drive.google.com', note: 'Folder foto keluarga.', createdAt: t, updatedAt: t },
+    { id: 's_gdrive', name: 'Google Drive', type: 'cloud', path: 'https://drive.google.com', domain: 'Google Drive · akun pribadi', note: 'Folder foto keluarga.', createdAt: t, updatedAt: t },
     { id: 's_t7', name: 'Samsung T7 1TB', type: 'ssd', path: 'D:\\Backup', note: 'SSD eksternal di meja kerja.', createdAt: t, updatedAt: t },
-    { id: 's_onedrive', name: 'OneDrive', type: 'cloud', path: 'https://onedrive.live.com', note: 'Sinkron otomatis dari laptop.', createdAt: t, updatedAt: t },
+    { id: 's_onedrive', name: 'OneDrive', type: 'cloud', path: 'https://onedrive.live.com', domain: 'Microsoft · akun pribadi', note: 'Sinkron otomatis dari laptop.', createdAt: t, updatedAt: t },
     { id: 's_wd_docs', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\', note: 'HDD internal.', createdAt: t, updatedAt: t },
-    { id: 's_gdrive_kerja', name: 'Google Drive Kerja', type: 'cloud', path: 'https://drive.google.com', note: 'Akun kantor.', createdAt: t, updatedAt: t },
+    { id: 's_gdrive_kerja', name: 'Google Drive Kerja', type: 'cloud', path: 'https://drive.google.com', domain: 'Google Drive · akun kantor', note: 'Akun kantor.', createdAt: t, updatedAt: t },
     { id: 's_crucial', name: 'Crucial MX500', type: 'ssd', path: 'F:\\Projects', note: '', createdAt: t, updatedAt: t },
     { id: 's_wd_iso', name: 'WD Blue 1TB', type: 'hdd', path: 'E:\\ISO', note: 'Image installer.', createdAt: t, updatedAt: t },
     { id: 's_samsung980', name: 'Samsung 980', type: 'ssd', path: 'D:\\Media', note: '', createdAt: t, updatedAt: t },
@@ -281,106 +273,6 @@ function demoData() {
   return { version: 4, storage, assets, trash: [] };
 }
 
-function migrateV2(arr) {
-  const t = now();
-  const storage = [];
-  const byKey = new Map();
-  const assets = [];
-  for (const a of (Array.isArray(arr) ? arr : [])) {
-    if (!a || typeof a !== 'object') continue;
-    const copies = [];
-    const seen = new Set();
-    for (const l of (Array.isArray(a.locations) ? a.locations : [])) {
-      if (!l || typeof l !== 'object') continue;
-      const type = TYPES.includes(l.type) ? l.type : 'other';
-      const name = String(l.provider || '').trim() || TYPE_LABEL[type];
-      const oldPath = String(l.path || '').trim();
-      const general = generalPath(type, oldPath);
-      const key = `${type}|${name.toLowerCase()}|${general.toLowerCase()}`;
-      let s = byKey.get(key);
-      if (!s) {
-        s = { id: sid(), name, type, path: general, note: '', createdAt: t, updatedAt: t };
-        byKey.set(key, s);
-        storage.push(s);
-      }
-      if (seen.has(s.id)) continue;
-      seen.add(s.id);
-      copies.push({ locationId: s.id, role: ROLES.includes(l.role) ? l.role : 'primary', path: oldPath });
-    }
-    assets.push({
-      id: String(a.id || uid()),
-      title: String(a.title || '').trim() || 'Tanpa judul',
-      tags: Array.isArray(a.tags) ? a.tags.map(x => String(x).trim()).filter(Boolean) : [],
-      notes: String(a.notes || ''),
-      archived: !!a.archived,
-      createdAt: a.createdAt || t,
-      updatedAt: a.updatedAt || a.createdAt || t,
-      copies,
-    });
-  }
-  return { version: 4, storage, assets, trash: [] };
-}
-
-function normalizeState(obj, opts = {}) {
-  if (Array.isArray(obj)) return migrateV2(obj);
-  const t = now();
-  const st = obj && typeof obj === 'object' ? obj : {};
-  const legacy = !!opts.legacy;
-  const storageIds = new Set();
-  const oldPathById = new Map();
-  const storage = (Array.isArray(st.storage) ? st.storage : []).filter(s => s && typeof s === 'object').map(s => {
-    let id = String(s.id || '');
-    if (!id || storageIds.has(id)) id = sid();
-    storageIds.add(id);
-    const type = TYPES.includes(s.type) ? s.type : 'other';
-    const oldPath = String(s.path || '').trim();
-    oldPathById.set(id, oldPath);
-    return {
-      id,
-      name: String(s.name || '').trim() || 'Tanpa nama',
-      type,
-      path: legacy ? generalPath(type, oldPath) : oldPath,
-      note: String(s.note || '').trim(),
-      createdAt: s.createdAt || t,
-      updatedAt: s.updatedAt || t,
-    };
-  });
-  const assetIds = new Set();
-  const assets = (Array.isArray(st.assets) ? st.assets : []).filter(a => a && typeof a === 'object').map(a => {
-    let id = String(a.id || '');
-    if (!id || assetIds.has(id)) id = uid();
-    assetIds.add(id);
-    const copies = [];
-    const seen = new Set();
-    for (const c of (Array.isArray(a.copies) ? a.copies : [])) {
-      if (!c || typeof c !== 'object') continue;
-      const locationId = String(c.locationId || '');
-      if (!storageIds.has(locationId) || seen.has(locationId)) continue;
-      seen.add(locationId);
-      const copyPath = String(c.path ?? '').trim() || (legacy ? (oldPathById.get(locationId) || '') : '');
-      copies.push({ locationId, role: ROLES.includes(c.role) ? c.role : 'primary', path: copyPath });
-    }
-    return {
-      id,
-      title: String(a.title || '').trim() || 'Tanpa judul',
-      tags: Array.isArray(a.tags) ? a.tags.map(x => String(x).trim()).filter(Boolean) : [],
-      notes: String(a.notes || ''),
-      archived: !!a.archived,
-      createdAt: a.createdAt || t,
-      updatedAt: a.updatedAt || a.createdAt || t,
-      copies,
-    };
-  });
-  const trash = (Array.isArray(st.trash) ? st.trash : []).filter(e => e && typeof e === 'object' && (e.kind === 'asset' || e.kind === 'storage')).map(e => ({ kind: e.kind, id: String(e.id || ''), trashedAt: e.trashedAt || t, name: String(e.name || ''), payload: e.payload && typeof e.payload === 'object' ? e.payload : null }));
-  return { version: 4, storage, assets, trash };
-}
-
-function migrateV3(obj) {
-  return normalizeState(obj, { legacy: true });
-}
-
-function getStorage(id) { return data.storage.find(s => s.id === id) || null; }
-
 /* ---------- helpers ---------- */
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -398,10 +290,6 @@ function tagDisplayHtml(tags) {
   const list = parseTags(tags);
   return list.length ? tagsHtml(list) : '<span class="tag tag-empty">' + t('aset.tambahTag') + '</span>';
 }
-function parseTags(value) {
-  const list = Array.isArray(value) ? value : String(value || '').split(',');
-  return [...new Set(list.map(s => String(s).trim()).filter(Boolean))];
-}
 function copyStatus(n) {
   const unit = t('aset.salinanUnit');
   if (n >= 3) return { cls: 'pos', text: `${n} ${unit}` };
@@ -413,15 +301,42 @@ function assetCopies(a) {
     locationId: c.locationId,
     role: ROLES.includes(c.role) ? c.role : 'primary',
     path: String(c.path || '').trim(),
+    lastVerifiedAt: c.lastVerifiedAt || '',
+    verifyStatus: c.verifyStatus === 'ok' || c.verifyStatus === 'failed' ? c.verifyStatus : '',
     storage: getStorage(c.locationId),
   })).filter(x => x.storage);
 }
 function compliance(a) {
   const rows = assetCopies(a);
-  const n = rows.length;
-  const media = new Set(rows.map(r => r.storage.type)).size;
-  const hasOffsite = rows.some(r => r.role === 'offsite');
-  return { rows, n, media, hasOffsite, ok: n >= 3 && media >= 2 && hasOffsite };
+  const core = complianceFor(rows.map(r => ({ type: r.storage.type, role: r.role, path: r.path, domain: r.storage.domain || '' })));
+  return { ...core, rows };
+}
+const VERIFY_OVERDUE_DAYS = 90;
+function copyVerifyState(copy) {
+  if (copy.verifyStatus === 'failed') return 'failed';
+  const ts = copy.lastVerifiedAt ? Date.parse(copy.lastVerifiedAt) : NaN;
+  if (isNaN(ts)) return 'never';
+  return (Date.now() - ts) > VERIFY_OVERDUE_DAYS * 24 * 60 * 60 * 1000 ? 'overdue' : 'ok';
+}
+function verifyStateHtml(copy) {
+  const st = copyVerifyState(copy);
+  let txt;
+  if (st === 'failed') txt = t('verify.failed');
+  else if (st === 'never') txt = t('verify.never');
+  else if (st === 'overdue') txt = t('verify.overdue');
+  else txt = t('verify.on').replace('{date}', new Date(copy.lastVerifiedAt).toLocaleDateString(lang === 'id' ? 'id-ID' : lang === 'zh' ? 'zh-CN' : 'en-US'));
+  return `<span class="verify-state ${st}">${escapeHtml(txt)}</span>`;
+}
+function verifyAttentionCount() {
+  let n = 0;
+  for (const a of data.assets) {
+    if (a.archived) continue;
+    for (const r of assetCopies(a)) {
+      if (!r.path) continue;
+      if (copyVerifyState(r) !== 'ok') n++;
+    }
+  }
+  return n;
 }
 function storageNamesSummary(a) {
   const names = [...new Set(assetCopies(a).map(r => r.storage.name))];
@@ -492,7 +407,7 @@ function refreshCurrent() {
 /* ---------- assets view ---------- */
 function renderKpis() {
   const active = data.assets.filter(a => !a.archived);
-  const copies = active.reduce((s, a) => s + assetCopies(a).length, 0);
+  const copies = active.reduce((s, a) => s + countCopies(a), 0);
   const ok = active.filter(a => compliance(a).ok).length;
   $('#kpiTotal').textContent = active.length;
   $('#kpiOk').textContent = ok;
@@ -510,7 +425,7 @@ function getFilteredAssets() {
     if (tag && !(a.tags || []).includes(tag)) return false;
     if (storageId && !assetCopies(a).some(r => r.locationId === storageId)) return false;
     if (copySel) {
-      const n = assetCopies(a).length;
+      const n = countCopies(a);
       if (copySel === '3+') { if (n < 3) return false; }
       else if (n !== Number(copySel)) return false;
     }
@@ -527,7 +442,7 @@ function getFilteredAssets() {
 let sortKey = null;
 let sortDir = 1;
 function countCopies(a) {
-  return assetCopies(a).length;
+  return compliance(a).n;
 }
 function compareSort(a, b) {
   let c = 0;
@@ -726,6 +641,7 @@ function cardBadge(a) {
   else if (c.n === 0) { tone = 'neg'; reasonKey = 'badge.noCopies'; }
   else if (c.n === 1) { tone = 'neg'; reasonKey = 'badge.singleCopy'; }
   else if (c.n === 2) { tone = 'warn'; reasonKey = c.hasOffsite ? 'badge.missingCopies' : 'badge.missingOffsite'; }
+  else if (c.domainConflict) { tone = 'neg'; reasonKey = 'badge.sameDomain'; }
   else if (c.media < 2) { tone = 'warn'; reasonKey = 'badge.singleMedia'; }
   else { tone = 'warn'; reasonKey = 'badge.missingCopies'; }
   const icon = tone === 'pos'
@@ -892,6 +808,15 @@ function populateTagFilter() {
   const current = sel.value;
   sel.innerHTML = '<option value="">' + t('filter.tag') + '</option>' + tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
   if (tags.includes(current)) sel.value = current;
+  const dl = $('#tagSuggestions');
+  if (dl) {
+    dl.replaceChildren();
+    tags.forEach(tag => {
+      const o = document.createElement('option');
+      o.value = tag;
+      dl.appendChild(o);
+    });
+  }
 }
 
 function populateStorageFilter() {
@@ -1043,7 +968,7 @@ function locCardHtml(s) {
         '</span>' +
       '</span>' +
     '</div>' +
-    '<div class="loc-card-line">' + typeBadge(s.type) + '<span class="loc-card-path" title="' + escapeHtml(s.path) + '">' + (escapeHtml(s.path) || '-') + '</span></div>' +
+    '<div class="loc-card-line">' + typeBadge(s.type) + '<span class="loc-card-path" title="' + escapeHtml(s.path) + '">' + (escapeHtml(s.path) || '-') + '</span>' + (s.domain ? '<span class="sub">' + escapeHtml(s.domain) + '</span>' : '') + '</div>' +
     '<div class="loc-card-count"><strong>' + used.length + '</strong> <span>' + escapeHtml(t('loc.assetsUnit')) + '</span></div>' +
     (used.length ? '<p class="loc-card-assets">' + escapeHtml(preview) + '</p>' : '<p class="loc-card-assets sub">' + escapeHtml(t('loc.unused')) + '</p>') +
     '<div class="loc-card-footer">' +
@@ -1078,7 +1003,7 @@ function renderLocations() {
     if (type === 'unused') { if (usageOf(s.id).length > 0) return false; }
     else if (type && s.type !== type) return false;
     if (q) {
-      const hay = [s.name, s.path, TYPE_LABEL[s.type], s.note].join(' ').toLowerCase();
+      const hay = [s.name, s.path, TYPE_LABEL[s.type], s.note, s.domain || ''].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1109,6 +1034,7 @@ function renderLocations() {
       ${selectCell('storage', s.id, s.name)}
       <td class="cell-name" data-label="Penyimpanan">
         <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
+        ${s.domain ? `<span class="sub">${escapeHtml(s.domain)}</span>` : ''}
         ${s.note ? `<span class="sub">${escapeHtml(s.note)}</span>` : ''}
       </td>
       <td data-label="Tipe">${typeBadge(s.type)}</td>
@@ -1145,12 +1071,15 @@ function openStorageModal(id = null) {
   $('#smName').value = s?.name || '';
   $('#smType').value = s?.type || 'cloud';
   $('#smPath').value = s?.path || '';
+  $('#smDomain').value = s?.domain || '';
   $('#smNote').value = s?.note || '';
   $('#storageModalBackdrop').hidden = false;
+  activateModalTrap($('#storageModalBackdrop'));
   $('#smName').focus();
 }
 function closeStorageModal() {
   $('#storageModalBackdrop').hidden = true;
+  deactivateModalTrap($('#storageModalBackdrop'));
   editingStorageId = null;
 }
 $('#addStorageBtn').addEventListener('click', () => openStorageModal());
@@ -1166,6 +1095,7 @@ $('#storageForm').addEventListener('submit', (e) => {
     name,
     type: TYPES.includes($('#smType').value) ? $('#smType').value : 'other',
     path,
+    domain: $('#smDomain').value.trim(),
     note: $('#smNote').value.trim(),
     updatedAt: now(),
   };
@@ -1193,10 +1123,12 @@ function openDetail(id) {
   renderDetailBody(a);
   renderDetailAttach(a);
   $('#detailBackdrop').hidden = false;
+  activateModalTrap($('#detailBackdrop'));
 }
 function closeDetail() {
   tagEditing = false;
   $('#detailBackdrop').hidden = true;
+  deactivateModalTrap($('#detailBackdrop'));
   detailId = null;
 }
 function renderDetailBody(a) {
@@ -1210,16 +1142,23 @@ function renderDetailBody(a) {
       <div class="tag-field">
         <span class="tag-label">Tag</span>
         <button type="button" class="tag-display" id="detailTagsDisplay" aria-label="Ubah tag aset">${tagDisplayHtml(a.tags)}</button>
-        <input class="input tag-input" id="detailTags" type="text" value="${escapeHtml((a.tags || []).join(', '))}" placeholder="pisahkan dengan koma" autocomplete="off" aria-label="Tag" hidden>
+        <div class="tag-box tag-box-detail" id="detailTagBox" hidden>
+          <span class="tag-chips" id="detailTagChips"></span>
+          <input class="tag-text" id="detailTags" type="text" autocomplete="off" list="tagSuggestions" aria-label="Tag">
+        </div>
       </div>
     </div>
     ${a.notes ? `<p style="color:var(--muted);font-size:var(--fs-body);margin-bottom:12px;">${escapeHtml(a.notes)}</p>` : ''}
     <div>
-      ${c.rows.length === 0 ? `<div class="empty">${t('aset.nosal')} Tambahkan dari daftar di bawah.</div>` : c.rows.map(({ storage: s, role, path }) => `
+      ${c.rows.length === 0 ? `<div class="empty">${t('aset.nosal')} Tambahkan dari daftar di bawah.</div>` : c.rows.map(({ storage: s, role, path, lastVerifiedAt, verifyStatus }) => `
         <div class="copy-row">
           <div class="copy-name">
             <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
             <button type="button" class="copy-path copy-path-btn" data-action="editpath" data-asset="${a.id}" data-loc="${s.id}" title="${t('m2.copyPathTitle')}">${escapeHtml(path) || '-'}</button>
+            <div class="verify-row">${verifyStateHtml({ lastVerifiedAt, verifyStatus })}
+              <button type="button" class="verify-btn" data-action="verify-ok" data-asset="${a.id}" data-loc="${s.id}">${t('verify.markOk')}</button>
+              <button type="button" class="verify-btn" data-action="verify-fail" data-asset="${a.id}" data-loc="${s.id}">${t('verify.markFailed')}</button>
+            </div>
           </div>
           ${typeBadge(s.type)}
           ${roleSelectHtml(role, `data-action="detailrole" data-asset="${a.id}" data-loc="${s.id}"`, 'Peran ' + s.name)}
@@ -1276,31 +1215,139 @@ $('#attachForm').addEventListener('submit', (e) => {
 });
 $('#lPath').addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); });
 
-/* detail tag editor: rounded chips stay idle until clicked, then edit and save on Enter or leaving */
+/* tag chip editor (shared): typing comma (then space) commits the word as a bordered chip.
+   Used by the asset modal (#aTagsBox) and the detail modal (#detailTagBox). */
+function tagBoxInput(box) { return box ? box.querySelector('.tag-text') : null; }
+function tagBoxChips(box) { return box ? box.querySelector('.tag-chips') : null; }
+function syncTagPlaceholder(box) {
+  const input = tagBoxInput(box);
+  const wrap = tagBoxChips(box);
+  if (input && wrap) input.placeholder = wrap.children.length ? '' : 'foto, 2024, pribadi';
+}
+function addTagToBox(box, raw) {
+  const tag = String(raw || '').trim();
+  const wrap = tagBoxChips(box);
+  if (!tag || !wrap) return false;
+  if ([...wrap.children].some(c => c.dataset.tag === tag)) return false;
+  const chip = document.createElement('span');
+  chip.className = 'tag-chip';
+  chip.dataset.tag = tag;
+  const label = document.createElement('span');
+  label.textContent = tag;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tag-chip-x';
+  btn.setAttribute('aria-label', t('aset.hapusTag') + ' ' + tag);
+  btn.textContent = '×';
+  chip.append(label, btn);
+  wrap.appendChild(chip);
+  syncTagPlaceholder(box);
+  return true;
+}
+function removeLastTagInBox(box) {
+  const wrap = tagBoxChips(box);
+  const last = wrap && wrap.lastElementChild;
+  if (!last) return false;
+  const input = tagBoxInput(box);
+  if (input) input.value = last.dataset.tag || '';
+  last.remove();
+  syncTagPlaceholder(box);
+  return true;
+}
+function setTagsInBox(box, tags) {
+  const wrap = tagBoxChips(box);
+  const input = tagBoxInput(box);
+  if (!wrap || !input) return;
+  wrap.replaceChildren();
+  input.value = '';
+  parseTags(tags).forEach(tag => addTagToBox(box, tag));
+  syncTagPlaceholder(box);
+}
+function readTagsFromBox(box) {
+  const wrap = tagBoxChips(box);
+  const input = tagBoxInput(box);
+  const committed = wrap ? [...wrap.children].map(c => c.dataset.tag) : [];
+  return parseTags([...committed, input ? input.value : '']);
+}
+function assetTagBox() { return $('#aTagsBox'); }
+function syncAssetTagPlaceholder() { syncTagPlaceholder(assetTagBox()); }
+function addAssetTag(raw) { return addTagToBox(assetTagBox(), raw); }
+function removeLastAssetTag() { return removeLastTagInBox(assetTagBox()); }
+function setAssetTags(tags) { setTagsInBox(assetTagBox(), tags); }
+function readAssetTags() { return readTagsFromBox(assetTagBox()); }
+document.addEventListener('input', (e) => {
+  const input = e.target;
+  if (!input.classList || !input.classList.contains('tag-text')) return;
+  const box = input.closest('.tag-box');
+  if (!box) return;
+  while (input.value.includes(',')) {
+    const idx = input.value.indexOf(',');
+    addTagToBox(box, input.value.slice(0, idx));
+    input.value = input.value.slice(idx + 1).replace(/^\s+/, '');
+  }
+  if (!input.value.trim()) input.value = '';
+  syncTagPlaceholder(box);
+});
+document.addEventListener('keydown', (e) => {
+  const input = e.target;
+  if (!input.classList || !input.classList.contains('tag-text')) return;
+  const box = input.closest('.tag-box');
+  if (!box) return;
+  if (e.key === ',') {
+    e.preventDefault();
+    addTagToBox(box, input.value);
+    input.value = '';
+    syncTagPlaceholder(box);
+  } else if (e.key === 'Backspace' && !input.value) {
+    if (removeLastTagInBox(box)) e.preventDefault();
+  }
+});
+document.addEventListener('click', (e) => {
+  const xBtn = e.target.closest ? e.target.closest('.tag-chip-x') : null;
+  if (xBtn) {
+    const chip = xBtn.closest('.tag-chip');
+    const box = xBtn.closest('.tag-box');
+    if (chip) chip.remove();
+    if (box) {
+      syncTagPlaceholder(box);
+      const inp = tagBoxInput(box);
+      if (inp) inp.focus();
+    }
+    return;
+  }
+  const box = e.target.closest ? e.target.closest('.tag-box') : null;
+  if (box) {
+    const inp = tagBoxInput(box);
+    if (inp && document.activeElement !== inp) inp.focus();
+  }
+});
+
+/* detail tag editor: chips stay idle until clicked, then edit with the shared chip box; save on Enter or leaving */
 function startTagEdit() {
   if (!detailId || tagEditing) return;
-  const input = $('#detailTags');
+  const box = $('#detailTagBox');
   const display = $('#detailTagsDisplay');
   const a = data.assets.find(x => x.id === detailId);
-  if (!input || !display || !a) return;
+  if (!box || !display || !a) return;
   tagEditing = true;
-  input.value = (a.tags || []).join(', ');
+  setTagsInBox(box, a.tags || []);
   display.hidden = true;
-  input.hidden = false;
-  input.focus();
-  input.select();
+  box.hidden = false;
+  const input = tagBoxInput(box);
+  if (input) input.focus();
 }
 function finishTagEdit(commit, refocus) {
   if (!tagEditing) return;
   tagEditing = false;
-  const input = $('#detailTags');
+  const box = $('#detailTagBox');
+  const input = tagBoxInput(box);
   const display = $('#detailTagsDisplay');
   const a = detailId ? data.assets.find(x => x.id === detailId) : null;
   if (input && document.activeElement === input) input.blur();
   if (display && a) {
     let changed = false;
-    if (commit && input) {
-      const next = parseTags(input.value);
+    if (commit && box) {
+      const next = readTagsFromBox(box);
       const prev = a.tags || [];
       changed = next.length !== prev.length || next.some((t, i) => t !== prev[i]);
       if (changed) {
@@ -1309,11 +1356,10 @@ function finishTagEdit(commit, refocus) {
         save();
       }
     }
-    if (input) input.value = (a.tags || []).join(', ');
     display.innerHTML = tagDisplayHtml(a.tags);
     if (changed) refreshCurrent();
   }
-  if (input) input.hidden = true;
+  if (box) box.hidden = true;
   if (display) {
     display.hidden = false;
     if (refocus) display.focus();
@@ -1326,7 +1372,10 @@ document.addEventListener('click', (e) => {
   startTagEdit();
 });
 document.addEventListener('focusout', (e) => {
-  if (e.target && e.target.id === 'detailTags' && tagEditing) finishTagEdit(true, false);
+  if (!e.target || e.target.id !== 'detailTags' || !tagEditing) return;
+  const box = $('#detailTagBox');
+  if (box && e.relatedTarget && box.contains(e.relatedTarget)) return;
+  finishTagEdit(true, false);
 });
 document.addEventListener('keydown', (e) => {
   if (!e.target || e.target.id !== 'detailTags' || !tagEditing) return;
@@ -1341,90 +1390,36 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* asset modal tag editor: typing comma (then space) commits the word as a bordered chip */
-function assetTagChipsEl() { return $('#aTagChips'); }
-function syncAssetTagPlaceholder() {
-  const input = $('#aTags');
-  const wrap = assetTagChipsEl();
-  if (input && wrap) input.placeholder = wrap.children.length ? '' : 'foto, 2024, pribadi';
+/* ---------- modal focus trap: inert behind, trap Tab inside, restore focus on close ---------- */
+let modalTrap = null;
+function modalFocusable(panel) {
+  return [...panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.getClientRects().length > 0);
 }
-function addAssetTag(raw) {
-  const tag = String(raw || '').trim();
-  const wrap = assetTagChipsEl();
-  if (!tag || !wrap) return false;
-  if ([...wrap.children].some(c => c.dataset.tag === tag)) return false;
-  const chip = document.createElement('span');
-  chip.className = 'tag-chip';
-  chip.dataset.tag = tag;
-  const label = document.createElement('span');
-  label.textContent = tag;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'tag-chip-x';
-  btn.setAttribute('aria-label', t('aset.hapusTag') + ' ' + tag);
-  btn.textContent = '×';
-  btn.addEventListener('click', () => {
-    chip.remove();
-    syncAssetTagPlaceholder();
-    const inp = $('#aTags');
-    if (inp) inp.focus();
-  });
-  chip.append(label, btn);
-  wrap.appendChild(chip);
-  syncAssetTagPlaceholder();
-  return true;
+function trapTabHandler(e) {
+  if (e.key !== 'Tab' || !modalTrap) return;
+  const panel = modalTrap.backdrop.querySelector('.modal');
+  const items = panel ? modalFocusable(panel) : [];
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
-function removeLastAssetTag() {
-  const wrap = assetTagChipsEl();
-  const last = wrap && wrap.lastElementChild;
-  if (!last) return false;
-  const input = $('#aTags');
-  if (input) input.value = last.dataset.tag || '';
-  last.remove();
-  syncAssetTagPlaceholder();
-  return true;
+function activateModalTrap(backdrop) {
+  if (!backdrop || (modalTrap && modalTrap.backdrop === backdrop)) return;
+  const prev = document.activeElement;
+  modalTrap = { backdrop, prevFocus: prev && !backdrop.contains(prev) ? prev : null };
+  $$('.app, .modal-backdrop').forEach(el => { if (el !== backdrop) el.inert = true; });
+  backdrop.addEventListener('keydown', trapTabHandler);
 }
-function setAssetTags(tags) {
-  const wrap = assetTagChipsEl();
-  const input = $('#aTags');
-  if (!wrap || !input) return;
-  wrap.replaceChildren();
-  input.value = '';
-  parseTags(tags).forEach(addAssetTag);
-  syncAssetTagPlaceholder();
+function deactivateModalTrap(backdrop) {
+  if (!modalTrap || modalTrap.backdrop !== backdrop) return;
+  backdrop.removeEventListener('keydown', trapTabHandler);
+  $$('.app, .modal-backdrop').forEach(el => { el.inert = false; });
+  const prev = modalTrap.prevFocus;
+  modalTrap = null;
+  if (prev && prev.isConnected && typeof prev.focus === 'function') prev.focus();
 }
-function readAssetTags() {
-  const wrap = assetTagChipsEl();
-  const input = $('#aTags');
-  const committed = wrap ? [...wrap.children].map(c => c.dataset.tag) : [];
-  return parseTags([...committed, input ? input.value : '']);
-}
-$('#aTags').addEventListener('input', () => {
-  const input = $('#aTags');
-  while (input.value.includes(',')) {
-    const idx = input.value.indexOf(',');
-    addAssetTag(input.value.slice(0, idx));
-    input.value = input.value.slice(idx + 1).replace(/^\s+/, '');
-  }
-  if (!input.value.trim()) input.value = '';
-  syncAssetTagPlaceholder();
-});
-$('#aTags').addEventListener('keydown', (e) => {
-  const input = e.target;
-  if (e.key === ',') {
-    e.preventDefault();
-    addAssetTag(input.value);
-    input.value = '';
-    syncAssetTagPlaceholder();
-  } else if (e.key === 'Backspace' && !input.value) {
-    if (removeLastAssetTag()) e.preventDefault();
-  }
-});
-$('#aTagsBox').addEventListener('click', (e) => {
-  if (e.target.classList && e.target.classList.contains('tag-chip-x')) return;
-  const input = $('#aTags');
-  if (input && document.activeElement !== input) input.focus();
-});
 
 /* ---------- asset modal ---------- */
 function openAssetModal(id = null) {
@@ -1435,10 +1430,12 @@ function openAssetModal(id = null) {
   setAssetTags(a?.tags || []);
   $('#aNotes').value = a?.notes || '';
   $('#assetModalBackdrop').hidden = false;
+  activateModalTrap($('#assetModalBackdrop'));
   $('#aTitle').focus();
 }
 function closeAssetModal() {
   $('#assetModalBackdrop').hidden = true;
+  deactivateModalTrap($('#assetModalBackdrop'));
   editingId = null;
 }
 $('#addBtn').addEventListener('click', () => openAssetModal());
@@ -1619,6 +1616,19 @@ document.addEventListener('click', (e) => {
     }
     refreshCurrent();
   }
+  if (action === 'verify-ok' || action === 'verify-fail') {
+    const assetId = btn.dataset.asset || detailId;
+    const a = data.assets.find(x => x.id === assetId);
+    if (!a) return;
+    const copy = (a.copies || []).find(c => c.locationId === btn.dataset.loc);
+    if (!copy) return;
+    copy.verifyStatus = action === 'verify-ok' ? 'ok' : 'failed';
+    copy.lastVerifiedAt = now();
+    a.updatedAt = now();
+    save();
+    if (detailId === assetId) { renderDetailBody(a); renderDetailAttach(a); }
+    refreshCurrent();
+  }
   if (action === 'detach') {
     const assetId = btn.dataset.asset || detailId;
     const a = data.assets.find(x => x.id === assetId);
@@ -1745,12 +1755,6 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- backup 3-2-1 view ---------- */
 let backupFilter = null; // '0' | '1' | '2' | null
-function normPathKey(p) {
-  let s = String(p || '').trim().toLowerCase().split(String.fromCharCode(92)).join('/');
-  while (s.includes('//')) s = s.split('//').join('/');
-  while (s.length > 1 && s.endsWith('/')) s = s.slice(0, -1);
-  return s;
-}
 function groupPush(map, key, val) {
   const arr = map.get(key);
   if (arr) arr.push(val); else map.set(key, [val]);
@@ -1761,7 +1765,7 @@ function renderIntegrity() {
   const card = $('#integrityCard'), list = $('#integrityList'), tabs = $('#integrityTabs'), moreWrap = $('#integrityMoreWrap');
   if (!card || !list) return;
   const assetBtn = (a) => '<button class="card-link" data-action="detail" data-id="' + escapeHtml(a.id) + '" type="button">' + escapeHtml(a.title) + '</button>';
-  const titleRows = [], pathRows = [], storageRows = [];
+  const titleRows = [], pathRows = [], storageRows = [], noPathRows = [];
   const byTitle = new Map();
   for (const a of data.assets) {
     const k = String(a.title || '').trim().toLowerCase();
@@ -1783,6 +1787,14 @@ function renderIntegrity() {
   byPath.forEach(entry => {
     if (entry.assets.length > 1) pathRows.push({ label: t('integrity.samePath'), html: '<span class="path-cell">' + escapeHtml(entry.np) + '</span>' + entry.assets.map(assetBtn).join('') });
   });
+  for (const a of data.assets) {
+    for (const c of (a.copies || [])) {
+      if (!c.locationId || String(c.path || '').trim()) continue;
+      const s = getStorage(c.locationId);
+      if (!s) continue;
+      noPathRows.push({ label: t('integrity.copyNoPath'), html: assetBtn(a) + ' <span>' + escapeHtml(s.name) + '</span>' });
+    }
+  }
   const byGen = new Map();
   for (const s of data.storage) {
     const np = normPathKey(s.path);
@@ -1795,6 +1807,7 @@ function renderIntegrity() {
     { key: 'title', label: t('integrity.dupTitle'), rows: titleRows },
     { key: 'path', label: t('integrity.samePath'), rows: pathRows },
     { key: 'storage', label: t('integrity.dupStorage'), rows: storageRows },
+    { key: 'nopath', label: t('integrity.copyNoPath'), rows: noPathRows },
   ];
   const total = cats.reduce((sum, c) => sum + c.rows.length, 0);
   card.hidden = total === 0;
@@ -1830,8 +1843,9 @@ function renderBackup() {
   if (incompleteAll.length === 0) {
     list.innerHTML = '';
     $('#emptyBackup').hidden = false;
-    summary.hidden = true;
-    summary.innerHTML = '';
+    const attn0 = verifyAttentionCount();
+    summary.hidden = attn0 === 0;
+    summary.innerHTML = attn0 ? `<span class="sum-total">${escapeHtml(t('verify.attention').replace('{n}', String(attn0)))}</span>` : '';
     renderPager('backupPager', 'backup', { page: 1, pages: 1, total: 0, start: 0 });
     return;
   }
@@ -1847,11 +1861,12 @@ function renderBackup() {
     { k: '2', n: partial2, l: '2 salinan' },
   ];
   summary.hidden = false;
+  const attn = verifyAttentionCount();
   summary.innerHTML = items.map(it => `
     <button type="button" class="backup-summary-item" data-action="backup-filter" data-k="${it.k}" aria-pressed="${backupFilter === it.k}" ${it.n === 0 ? 'disabled' : ''}>
       <span class="sum-n">${it.n}</span><span class="sum-l">${t('sum.' + it.k)}</span>
     </button>
-  `).join('') + `<span class="sum-total">${incompleteAll.length} ${t('sum.total')}</span>`;
+  `).join('') + `<span class="sum-total">${incompleteAll.length} ${t('sum.total')}</span>` + (attn ? `<span class="sum-total">${escapeHtml(t('verify.attention').replace('{n}', String(attn)))}</span>` : '');
 
   let incomplete = incompleteAll;
   if (backupFilter !== null) {
@@ -1877,6 +1892,7 @@ function renderBackup() {
           <div class="check ${c.n >= 3 ? 'ok' : ''}"><span class="dot"></span> ${c.n}/3 ${t('aset.salinanUnit')}</div>
           <div class="check ${c.media >= 2 ? 'ok' : ''}"><span class="dot"></span> ${c.media} ${t('sum.media')}</div>
           <div class="check ${c.hasOffsite ? 'ok' : ''}"><span class="dot"></span> ${c.hasOffsite ? t('sum.offsiteYes') : t('sum.offsiteNo')}</div>
+          <div class="check ${c.domainConflict ? '' : 'ok'}"><span class="dot"></span> ${c.domainConflict ? t('badge.sameDomain') : t('sum.domainOk')}</div>
         </div>
         <div style="margin-top:10px;">
           ${c.rows.length === 0 ? `<p class="sub">${t('aset.nosal')}</p>` : c.rows.map(({ storage: s, role, path }) => `
@@ -1900,6 +1916,48 @@ function renderBackup() {
 }
 
 /* ---------- export/import/clear ---------- */
+const SNAPSHOT_KEY = 'vault.preImportSnapshot';
+function saveSnapshot() {
+  try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: now(), data })); } catch (e) {}
+  syncSnapshotRow();
+}
+function readSnapshot() {
+  try {
+    const raw = localStorage.getItem(SNAPSHOT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function syncSnapshotRow() {
+  const btn = $('#restoreSnapshotBtn');
+  const row = $('#snapshotRow');
+  const help = $('#snapshotHelp');
+  if (!btn || !row) return;
+  const snap = readSnapshot();
+  row.hidden = !snap;
+  btn.hidden = !snap;
+  if (help) {
+    let txt = t('settings.snapshotHelp');
+    if (snap && snap.at) txt += ' (' + new Date(snap.at).toLocaleString(lang === 'id' ? 'id-ID' : lang === 'zh' ? 'zh-CN' : 'en-US') + ')';
+    help.textContent = txt;
+  }
+}
+let exportReminderDismissed = false;
+function exportDueDays() {
+  try {
+    const raw = localStorage.getItem('vault.lastExport');
+    if (!raw) return -1;
+    return Math.floor((Date.now() - new Date(raw).getTime()) / 86400000);
+  } catch (e) { return -1; }
+}
+function syncExportReminder() {
+  const el = $('#exportReminder');
+  const txt = $('#exportReminderText');
+  if (!el || !txt) return;
+  const days = exportDueDays();
+  const due = days < 0 || days >= 30;
+  el.hidden = exportReminderDismissed || !due;
+  if (due && !el.hidden) txt.textContent = days < 0 ? t('settings.exportReminderNever') : t('settings.exportReminderOld').replace('{days}', String(days));
+}
 let pendingImportData = null;
 let importMode = 'replace';
 function doExport() {
@@ -1912,15 +1970,6 @@ function doExport() {
   updateLastExportInfo();
   showToast(t('settings.exportToast'));
 }
-function mergeData(existing, incoming) {
-  const sMap = new Map();
-  (existing.storage || []).forEach(s => sMap.set(s.id, s));
-  (incoming.storage || []).forEach(s => sMap.set(s.id, s));
-  const assetsMap = new Map();
-  (existing.assets || []).forEach(a => assetsMap.set(a.id, a));
-  (incoming.assets || []).forEach(a => assetsMap.set(a.id, a));
-  return { version: 4, storage: Array.from(sMap.values()), assets: Array.from(assetsMap.values()), trash: (existing.trash || []) };
-}
 function parseImport(parsed) {
   if (Array.isArray(parsed)) return migrateV2(parsed);
   if (parsed && typeof parsed === 'object' && Array.isArray(parsed.storage) && Array.isArray(parsed.assets)) {
@@ -1930,6 +1979,20 @@ function parseImport(parsed) {
   throw new Error('format');
 }
 $('#exportBtn2').addEventListener('click', doExport);
+$('#exportReminderBtn').addEventListener('click', doExport);
+$('#exportReminderDismiss').addEventListener('click', () => { exportReminderDismissed = true; syncExportReminder(); });
+$('#restoreSnapshotBtn').addEventListener('click', () => {
+  const snap = readSnapshot();
+  if (!snap || !snap.data) return;
+  if (!confirm(t('settings.restoreSnapshotConfirm'))) return;
+  data = normalizeState(snap.data);
+  save();
+  try { localStorage.removeItem(SNAPSHOT_KEY); } catch (e) {}
+  syncSnapshotRow();
+  refreshCurrent();
+  updateLastExportInfo();
+  showToast(t('settings.snapshotRestored'));
+});
 $('#importBtn2').addEventListener('click', () => $('#importFile').click());
 $('#importFile').addEventListener('change', (e) => {
   const file = e.target.files[0];
@@ -1942,11 +2005,12 @@ $('#importFile').addEventListener('change', (e) => {
       importMode = 'replace';
       const n = (parsed.assets ? parsed.assets.length : 0);
       const m = (parsed.storage ? parsed.storage.length : 0);
-      $('#importConfirmPreview').textContent = t('settings.importPreview').replace('{n}', String(n)).replace('{m}', String(m));
+      $('#importConfirmPreview').textContent = t('settings.importPreview').replace('{n}', String(n)).replace('{m}', String(m)) + ' ' + t('settings.importSnapshotNote');
       const rb = $('#importConfirmReplaceBtn'), mb = $('#importConfirmMergeBtn');
       if (rb) rb.setAttribute('aria-pressed', 'true');
       if (mb) mb.setAttribute('aria-pressed', 'false');
       $('#importConfirmBackdrop').hidden = false;
+      activateModalTrap($('#importConfirmBackdrop'));
     } catch (err) {
       showToast(t('settings.importInvalid'), 'error');
     }
@@ -1956,6 +2020,7 @@ $('#importFile').addEventListener('change', (e) => {
 });
 $('#clearBtn').addEventListener('click', () => {
   $('#deleteConfirmBackdrop').hidden = false;
+  activateModalTrap($('#deleteConfirmBackdrop'));
   const di = $('#deleteConfirmInput');
   if (di) { di.value = ''; di.focus(); }
   const dd = $('#deleteConfirmDoBtn');
@@ -1971,30 +2036,34 @@ $('#deleteConfirmInput').addEventListener('keydown', (e) => {
   if (dd && !dd.disabled) dd.click();
 });
 $('#deleteConfirmDoBtn').addEventListener('click', () => {
+  saveSnapshot();
   data = emptyState();
   save();
   refreshCurrent();
   updateLastExportInfo();
   $('#deleteConfirmBackdrop').hidden = true;
+  deactivateModalTrap($('#deleteConfirmBackdrop'));
   showToast(t('settings.deleteToast'));
 });
 $('#importConfirmReplaceBtn').addEventListener('click', (e) => { importMode = 'replace'; e.currentTarget.setAttribute('aria-pressed', 'true'); const mb = $('#importConfirmMergeBtn'); if (mb) mb.setAttribute('aria-pressed', 'false'); });
 $('#importConfirmMergeBtn').addEventListener('click', (e) => { importMode = 'merge'; e.currentTarget.setAttribute('aria-pressed', 'true'); const rb = $('#importConfirmReplaceBtn'); if (rb) rb.setAttribute('aria-pressed', 'false'); });
 $('#importConfirmDoBtn').addEventListener('click', () => {
   if (!pendingImportData) return;
+  saveSnapshot();
   if (importMode === 'merge') data = mergeData(data, pendingImportData);
   else data = pendingImportData;
   save();
   refreshCurrent();
   updateLastExportInfo();
   $('#importConfirmBackdrop').hidden = true;
+  deactivateModalTrap($('#importConfirmBackdrop'));
   showToast(t('settings.importToast'));
 });
-$('#importConfirmCancelBtn').addEventListener('click', () => { $('#importConfirmBackdrop').hidden = true; });
-$('#importConfirmClose').addEventListener('click', () => { $('#importConfirmBackdrop').hidden = true; });
-$('#deleteConfirmCancelBtn').addEventListener('click', () => { $('#deleteConfirmBackdrop').hidden = true; });
-$('#viewFormatLink').addEventListener('click', (e) => { e.preventDefault(); $('#jsonFormatModalBackdrop').hidden = false; });
-$('#jsonFormatModalClose').addEventListener('click', () => { $('#jsonFormatModalBackdrop').hidden = true; });
+$('#importConfirmCancelBtn').addEventListener('click', () => { $('#importConfirmBackdrop').hidden = true; deactivateModalTrap($('#importConfirmBackdrop')); });
+$('#importConfirmClose').addEventListener('click', () => { $('#importConfirmBackdrop').hidden = true; deactivateModalTrap($('#importConfirmBackdrop')); });
+$('#deleteConfirmCancelBtn').addEventListener('click', () => { $('#deleteConfirmBackdrop').hidden = true; deactivateModalTrap($('#deleteConfirmBackdrop')); });
+$('#viewFormatLink').addEventListener('click', (e) => { e.preventDefault(); $('#jsonFormatModalBackdrop').hidden = false; activateModalTrap($('#jsonFormatModalBackdrop')); });
+$('#jsonFormatModalClose').addEventListener('click', () => { $('#jsonFormatModalBackdrop').hidden = true; deactivateModalTrap($('#jsonFormatModalBackdrop')); });
 $('#copyTemplateBtn').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(document.querySelector('.json-format-example').textContent); } catch (e) {}
 });
@@ -2009,6 +2078,7 @@ $('#downloadTemplateBtn').addEventListener('click', () => {
 });
 $('#seedDemoBtn').addEventListener('click', () => {
   if (confirm(t('settings.loadConfirm'))) {
+    saveSnapshot();
     data = demoData();
     save();
     refreshCurrent();
@@ -2044,6 +2114,8 @@ function updateLastExportInfo() {
   const count = Array.isArray(data.assets) ? data.assets.length : 0;
   const msg = t('settings.exportHelp');
   el.textContent = msg.replace('{date}', date).replace('{count}', String(count));
+  syncExportReminder();
+  syncSnapshotRow();
 }
 /* ---------- collapsible sidebar (icon rail) + mobile menu ---------- */
 const SIDEBAR_KEY = 'vault.sidebarCollapsed';

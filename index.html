@@ -98,6 +98,13 @@
 
   <main class="canvas" id="main">
     <button class="btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">Menu</button>
+    <div id="exportReminder" class="export-reminder" hidden>
+      <span id="exportReminderText"></span>
+      <span class="export-reminder-actions">
+        <button class="btn btn-primary btn-sm" id="exportReminderBtn" type="button" data-i18n="settings.exportBtn">Export</button>
+        <button class="btn ghost btn-sm" id="exportReminderDismiss" type="button" data-i18n="btn.tutup">Tutup</button>
+      </span>
+    </div>
 
     <!-- ASETS VIEW -->
     <section class="view" id="view-bookmarks" hidden>
@@ -419,6 +426,13 @@
             </button>
             <a href="#" id="viewFormatLink" data-i18n="settings.viewFormat">View format</a>
           </div>
+          <div class="row" id="snapshotRow">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.snapshotTitle">Snapshot sebelum impor</div>
+              <div class="row-help" id="snapshotHelp" data-i18n="settings.snapshotHelp">Pulihkan data sebelum impor atau muat contoh terakhir.</div>
+            </div>
+            <button class="btn btn-secondary" id="restoreSnapshotBtn" type="button" data-i18n="settings.restoreSnapshot" hidden>Pulihkan</button>
+          </div>
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
         <div class="card" id="card-prefs">
@@ -485,7 +499,7 @@
         <label for="aTags" data-i18n="m2.tags">Tag (pisahkan dengan koma)</label>
         <div class="tag-box" id="aTagsBox">
           <span class="tag-chips" id="aTagChips"></span>
-          <input class="tag-text" id="aTags" placeholder="foto, 2024, pribadi" autocomplete="off">
+          <input class="tag-text" id="aTags" placeholder="foto, 2024, pribadi" autocomplete="off" list="tagSuggestions">
         </div>
       </div>
       <div class="field">
@@ -559,6 +573,11 @@
         <label for="smPath" data-i18n="m2.storagePath">Path umum penyimpanan</label>
         <input class="input" id="smPath" required placeholder="E:\ atau https://drive.google.com">
         <p class="hint" data-i18n="m2.storagePathHint">Path umum atau link penyimpanan. Path spesifik folder atau file tiap aset diisi saat menambah salinan.</p>
+      </div>
+      <div class="field">
+        <label for="smDomain" data-i18n="m2.storageDomain">Domain kegagalan (opsional)</label>
+        <input class="input" id="smDomain" placeholder="Google Drive · akun pribadi, PC rumah…">
+        <p class="hint" data-i18n="m2.storageDomainHint">Provider + akun atau lokasi fisik yang dipakai bersama beberapa storage. Salinan dalam satu domain yang sama bukan backup yang independen. Kosongkan jika tidak berlaku.</p>
       </div>
       <div class="field">
         <label for="smNote" data-i18n="m2.notes">Catatan</label>
@@ -645,6 +664,8 @@
 </div>
 
 <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+<datalist id="tagSuggestions"></datalist>
+<script src="assets/core.js"></script>
 <script src="assets/app.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
