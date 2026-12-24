@@ -1,4 +1,5 @@
-const CACHE = 'vault-v25';
+/* bump on every content change so stale caches (e.g. the old top-level core.js) get purged */
+const CACHE = 'vault-v26';
 const ASSETS = [
   './',
   'index.html',
