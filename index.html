@@ -666,6 +666,28 @@
 <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 <datalist id="tagSuggestions"></datalist>
 <script src="assets/vault-core.js"></script>
+<script>
+  /* Self-heal: a stale service worker may have cached the old top-level core.js.
+     If VaultCore is missing or wrong, unregister all service workers, clear all
+     caches, and hard-reload exactly once so the user recovers without manual steps. */
+  (function () {
+    try {
+      if (window.VaultCore && typeof window.VaultCore.normalizeState === 'function') return;
+      if (sessionStorage.getItem('vault.selfHeal') === '1') return;
+      sessionStorage.setItem('vault.selfHeal', '1');
+      Promise.resolve(navigator.serviceWorker.getRegistrations())
+        .then(function (regs) { return Promise.all(regs.map(function (r) { return r.unregister(); })); })
+        .then(function () { return caches.keys(); })
+        .then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k); })); })
+        .then(function () {
+          var u = new URL(location.href);
+          u.search = '?vaultFresh=1' + (u.search ? '&' + u.search.slice(1) : '');
+          return location.replace(u.toString());
+        })
+        .catch(function () { location.reload(); });
+    } catch (e) { /* non-critical */ }
+  })();
+</script>
 <script src="assets/app.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
