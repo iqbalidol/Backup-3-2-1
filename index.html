@@ -57,7 +57,7 @@
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="Navigasi">
     <div class="brand">
-      <span class="mark" aria-hidden="true"></span>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span>
       <span class="brand-name">Vault</span>
       <button class="btn ghost sidebar-close" id="sidebarClose" type="button" data-i18n="btn.tutup">Tutup</button>
       <button class="btn ghost sidebar-toggle" id="sidebarToggle" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="sidebar" title="Ciutkan sidebar">
@@ -97,7 +97,19 @@
   </aside>
 
   <main class="canvas" id="main">
-    <button class="btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">Menu</button>
+    <div class="topbar">
+      <button class="btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu">Menu</button>
+      <a class="topbar-brand" href="#/bookmarks" aria-label="Vault">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span class="brand-name">Vault</span>
+      </a>
+      <span class="topbar-page" id="topbarPage"></span>
+      <button class="topbar-search" id="paletteBtn" type="button" aria-label="Cari cepat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+        <span class="topbar-search-label" data-i18n="palette.open">Cari cepat</span>
+        <kbd class="kbd">Ctrl K</kbd>
+      </button>
+    </div>
     <div id="exportReminder" class="export-reminder" hidden>
       <span id="exportReminderText"></span>
       <span class="export-reminder-actions">
@@ -135,6 +147,7 @@
         <div class="kpi">
           <div class="kpi-label" data-i18n="kpi.belum">Belum lengkap</div>
           <div class="kpi-value" id="kpiPartial">0</div>
+          <a class="kpi-action" id="kpiPartialLink" href="#/backup" hidden></a>
         </div>
         <div class="kpi">
           <div class="kpi-label" data-i18n="kpi.salinan">Salinan total</div>
@@ -144,11 +157,9 @@
 
       <div class="filters">
         <input class="input" id="searchInput" type="search" data-i18n-ph="filter.cari" placeholder="Cari nama, tag, lokasi…" style="max-width:320px;flex:1;">
-        <button class="btn" id="paletteBtn" type="button"><span data-i18n="palette.open">Cari cepat</span><kbd class="kbd">Ctrl K</kbd></button>
         <select class="input" id="tagFilter" style="max-width:160px;" data-i18n-ph="filter.tag">
           <option value="" data-i18n="filter.tag">Semua tag</option>
         </select>
-        <button class="btn" id="manageTagsBtn" type="button" data-i18n="tags.manage">Kelola tag</button>
         <select class="input" id="storageFilter" aria-label="Filter penyimpanan" style="max-width:240px;" data-i18n-ph="filter.penyimpanan">
           <option value="" data-i18n="filter.penyimpanan">Semua penyimpanan</option>
         </select>
@@ -163,10 +174,26 @@
         <span class="stamp" id="resultCount"></span>
       </div>
 
+      <div class="attention-strip" id="attentionStrip" hidden>
+        <span class="attention-title" data-i18n="attention.title">Perlu perhatian</span>
+        <div class="attention-items" id="attentionItems"></div>
+        <a class="card-link attention-all" href="#/backup" data-i18n="attention.all">Lihat semua</a>
+      </div>
+
       <div class="panel">
         <header>
           <h2 data-i18n="h2.active">Aset aktif</h2>
-          <span class="meta" id="activeMeta"></span>
+          <span class="panel-head-right">
+            <span class="meta" id="activeMeta"></span>
+            <span class="loc-card-menu-wrap">
+              <button type="button" class="loc-card-menu-btn" data-action="locmenu" aria-haspopup="menu" aria-expanded="false" aria-label="Menu panel">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+              </button>
+              <span class="loc-card-menu" role="menu" hidden>
+                <button type="button" role="menuitem" id="manageTagsBtn" data-action="manage-tags" data-i18n="tags.manage">Kelola tag</button>
+              </span>
+            </span>
+          </span>
         </header>
         <div class="bulkbar" id="assetBulk" hidden></div>
         <div class="table-wrap" id="assetTableWrap">
