@@ -483,7 +483,10 @@
       </div>
       <div class="field">
         <label for="aTags" data-i18n="m2.tags">Tag (pisahkan dengan koma)</label>
-        <input class="input" id="aTags" placeholder="foto, 2024, pribadi">
+        <div class="tag-box" id="aTagsBox">
+          <span class="tag-chips" id="aTagChips"></span>
+          <input class="tag-text" id="aTags" placeholder="foto, 2024, pribadi" autocomplete="off">
+        </div>
       </div>
       <div class="field">
         <label for="aNotes" data-i18n="m2.notes">Catatan</label>

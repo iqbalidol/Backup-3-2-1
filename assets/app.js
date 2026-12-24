@@ -47,7 +47,7 @@ const I18N = {
     'p.arsip': 'Archived assets', 'p.trash': 'Deleted items',
     'opt.copy0': '0 copies', 'opt.copy1': '1 copy', 'opt.copy2': '2 copies', 'opt.copy3': '3+ copies',
     'bulk.dipilih': 'N selected', 'bulk.arsip': 'Archive', 'action.permanent': 'Delete permanently',
-    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.nosal': 'No copies yet.',
+    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'aset.nosal': 'No copies yet.',
     'pick.assets': 'Select all assets', 'pick.loc': 'Select all locations', 'pick.archive': 'Select all archived', 'pick.trash': 'Select all items',
     'empty.loc': 'No storage locations yet. Add the first one.', 'empty.backup': 'All assets are 3-2-1 compliant.',
     'btn.tutup': 'Close', 'btn.batal': 'Cancel', 'btn.simpan': 'Save', 'btn.ubahaset': 'Edit asset', 'btn.detailaset': 'Asset details',
@@ -80,7 +80,7 @@ const I18N = {
     'p.arsip': 'Aset terarsip', 'p.trash': 'Item terhapus',
     'opt.copy0': '0 salinan', 'opt.copy1': '1 salinan', 'opt.copy2': '2 salinan', 'opt.copy3': '3 salinan dan lebih',
     'bulk.dipilih': 'N dipilih', 'bulk.arsip': 'Arsipkan', 'action.permanent': 'Hapus permanen',
-    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.nosal': 'Belum ada salinan.',
+    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'aset.nosal': 'Belum ada salinan.',
     'pick.assets': 'Pilih semua aset', 'pick.loc': 'Pilih semua lokasi', 'pick.archive': 'Pilih semua arsip', 'pick.trash': 'Pilih semua item',
     'empty.loc': 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.', 'empty.backup': 'Semua aset sudah patuh 3-2-1.',
     'btn.tutup': 'Tutup', 'btn.batal': 'Batal', 'btn.simpan': 'Simpan', 'btn.ubahaset': 'Ubah aset', 'btn.detailaset': 'Detail aset',
@@ -113,7 +113,7 @@ const I18N = {
     'p.arsip': '已归档资产', 'p.trash': '已删除项目',
     'opt.copy0': '0 副本', 'opt.copy1': '1 副本', 'opt.copy2': '2 副本', 'opt.copy3': '3 副本及以上',
     'bulk.dipilih': '已选择 N 项', 'bulk.arsip': '归档', 'action.permanent': '永久删除',
-    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.nosal': '暂无副本。',
+    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'aset.nosal': '暂无副本。',
     'pick.assets': '选择所有资产', 'pick.loc': '选择所有位置', 'pick.archive': '选择所有已归档资产', 'pick.trash': '选择所有已删除项目',
     'empty.loc': '暂无存储位置。请添加第一个。', 'empty.backup': '所有资产均已满足 3-2-1。',
     'btn.tutup': '关闭', 'btn.batal': '取消', 'btn.simpan': '保存', 'btn.ubahaset': '编辑资产', 'btn.detailaset': '资产详情',
@@ -1341,13 +1341,98 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* asset modal tag editor: typing comma (then space) commits the word as a bordered chip */
+function assetTagChipsEl() { return $('#aTagChips'); }
+function syncAssetTagPlaceholder() {
+  const input = $('#aTags');
+  const wrap = assetTagChipsEl();
+  if (input && wrap) input.placeholder = wrap.children.length ? '' : 'foto, 2024, pribadi';
+}
+function addAssetTag(raw) {
+  const tag = String(raw || '').trim();
+  const wrap = assetTagChipsEl();
+  if (!tag || !wrap) return false;
+  if ([...wrap.children].some(c => c.dataset.tag === tag)) return false;
+  const chip = document.createElement('span');
+  chip.className = 'tag-chip';
+  chip.dataset.tag = tag;
+  const label = document.createElement('span');
+  label.textContent = tag;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tag-chip-x';
+  btn.setAttribute('aria-label', t('aset.hapusTag') + ' ' + tag);
+  btn.textContent = '×';
+  btn.addEventListener('click', () => {
+    chip.remove();
+    syncAssetTagPlaceholder();
+    const inp = $('#aTags');
+    if (inp) inp.focus();
+  });
+  chip.append(label, btn);
+  wrap.appendChild(chip);
+  syncAssetTagPlaceholder();
+  return true;
+}
+function removeLastAssetTag() {
+  const wrap = assetTagChipsEl();
+  const last = wrap && wrap.lastElementChild;
+  if (!last) return false;
+  const input = $('#aTags');
+  if (input) input.value = last.dataset.tag || '';
+  last.remove();
+  syncAssetTagPlaceholder();
+  return true;
+}
+function setAssetTags(tags) {
+  const wrap = assetTagChipsEl();
+  const input = $('#aTags');
+  if (!wrap || !input) return;
+  wrap.replaceChildren();
+  input.value = '';
+  parseTags(tags).forEach(addAssetTag);
+  syncAssetTagPlaceholder();
+}
+function readAssetTags() {
+  const wrap = assetTagChipsEl();
+  const input = $('#aTags');
+  const committed = wrap ? [...wrap.children].map(c => c.dataset.tag) : [];
+  return parseTags([...committed, input ? input.value : '']);
+}
+$('#aTags').addEventListener('input', () => {
+  const input = $('#aTags');
+  while (input.value.includes(',')) {
+    const idx = input.value.indexOf(',');
+    addAssetTag(input.value.slice(0, idx));
+    input.value = input.value.slice(idx + 1).replace(/^\s+/, '');
+  }
+  if (!input.value.trim()) input.value = '';
+  syncAssetTagPlaceholder();
+});
+$('#aTags').addEventListener('keydown', (e) => {
+  const input = e.target;
+  if (e.key === ',') {
+    e.preventDefault();
+    addAssetTag(input.value);
+    input.value = '';
+    syncAssetTagPlaceholder();
+  } else if (e.key === 'Backspace' && !input.value) {
+    if (removeLastAssetTag()) e.preventDefault();
+  }
+});
+$('#aTagsBox').addEventListener('click', (e) => {
+  if (e.target.classList && e.target.classList.contains('tag-chip-x')) return;
+  const input = $('#aTags');
+  if (input && document.activeElement !== input) input.focus();
+});
+
 /* ---------- asset modal ---------- */
 function openAssetModal(id = null) {
   editingId = id;
   const a = id ? data.assets.find(x => x.id === id) : null;
   $('#assetModalTitle').textContent = id ? t('btn.ubahaset') : t('btn.addAsset');
   $('#aTitle').value = a?.title || '';
-  $('#aTags').value = (a?.tags || []).join(', ');
+  setAssetTags(a?.tags || []);
   $('#aNotes').value = a?.notes || '';
   $('#assetModalBackdrop').hidden = false;
   $('#aTitle').focus();
@@ -1363,7 +1448,7 @@ $('#assetForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const title = $('#aTitle').value.trim();
   if (!title) return;
-  const tags = parseTags($('#aTags').value);
+  const tags = readAssetTags();
   const notes = $('#aNotes').value.trim();
   if (editingId) {
     const a = data.assets.find(x => x.id === editingId);
