@@ -341,7 +341,42 @@ async function main() {
     })()`);
     check('csv: export writes header + one row per copy', csv.lines > 1 && /Aset|Asset/.test(csv.header) && csv.hasAsset, JSON.stringify(csv));
 
-    // 12. name column alignment for wrapped titles (table view)
+    // 12. command palette: Ctrl+K opens, filters, Enter opens an asset
+    const palette = await evalJs(`(async () => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }));
+      const open = !document.querySelector('#paletteBackdrop').hidden;
+      const focused = document.activeElement.id === 'paletteInput';
+      const inp = document.querySelector('#paletteInput');
+      inp.value = 'liburan';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      const labels = [...document.querySelectorAll('#paletteList .palette-label')].map(x => x.textContent);
+      inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      const detailShown = !document.querySelector('#detailBackdrop').hidden;
+      const detailTitle = document.querySelector('#detailTitle').textContent;
+      closeDetail();
+      return { open, focused, labels, detailShown, detailTitle };
+    })()`);
+    check('palette: Ctrl+K opens, filters and Enter opens the asset', palette.open && palette.focused && palette.labels.length === 1 && palette.labels[0].includes('liburan') && palette.detailShown && palette.detailTitle.includes('liburan'), JSON.stringify(palette));
+
+    // 13. i18n: mobile data-label follows the selected language
+    const labelsI18n = await evalJs(`(() => {
+      setLang('en');
+      renderAssets();
+      const nameLabel = document.querySelector('#assetRows td.cell-name').dataset.label;
+      const selectLabel = document.querySelector('#assetRows td.select-col').dataset.label;
+      setLang('id');
+      return { nameLabel, selectLabel };
+    })()`);
+    check('i18n: table data-labels translate', labelsI18n.nameLabel === 'Asset name' && labelsI18n.selectLabel === 'Select', JSON.stringify(labelsI18n));
+
+    // 14. storage usage estimate is rendered
+    const usage = await evalJs(`(async () => {
+      await new Promise(r => setTimeout(r, 100));
+      return { text: document.querySelector('#storageUsage').textContent };
+    })()`);
+    check('settings: local storage usage is shown', usage.text && usage.text !== '—' && /B|KB|MB|GB/.test(usage.text), JSON.stringify(usage));
+
+    // 15. name column alignment for wrapped titles (table view)
     const align = await evalJs(`(() => {
       closeDetail(); closeAssetModal();
       if (location.hash !== '#/bookmarks') location.hash = '#/bookmarks';

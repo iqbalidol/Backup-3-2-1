@@ -1,5 +1,5 @@
 /* bump on every content change so stale caches (e.g. the old top-level core.js) get purged */
-const CACHE = 'vault-v26';
+const CACHE = 'vault-v27';
 const ASSETS = [
   './',
   'index.html',
@@ -7,7 +7,6 @@ const ASSETS = [
   'assets/app.css',
   'assets/vault-core.js',
   'assets/app.js',
-  'assets/charts.js',
   'assets/icon.svg'
 ];
 self.addEventListener('install', (e) => {

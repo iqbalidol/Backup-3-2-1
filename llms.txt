@@ -9,8 +9,11 @@ The interface is available in Indonesian (default), English and Chinese. There i
 - Storage locations: cloud drive, HDD, SSD, SD card, NAS, object storage, magnetic tape, optical disc and other, each with a name, general path or URL and a note.
 - Assets: a title, tags, notes and up to one copy per storage location, each copy with a role (primary, secondary, offsite) and its own folder/file path.
 - 3-2-1 compliance: every asset is checked for 3 copies, 2 different media types and 1 offsite copy, with human-readable reasons ("Single copy", "Missing offsite", "Single media", ...).
-- Data integrity check: duplicate asset titles, the same storage & path used twice, and storages sharing one path.
+- Verification: each copy can be marked verified/failed, with a 90-day freshness warning, bulk "Mark verified" and a "Copies to verify" overview.
+- Failure domains: optional per-storage domain so copies sharing one provider/account or physical place are not counted as independent.
+- Data integrity check: duplicate asset titles, the same storage & path used twice, storages sharing one path, and copies without a path.
 - Views for assets: Details table, List tiles and Cards grid, with sorting, filters (search, tag, storage, copies) and pagination.
+- Tag manager (rename/merge/delete across all assets), quick search with Ctrl+K, undo for bulk actions, and a pre-import snapshot.
 - Storage page: Details table or Cards grid with type filter chips (including "Unused").
 - Archive, trash with restore, bulk selection, dark mode, JSON export/import, sample data, offline support as a PWA.
 
@@ -34,14 +37,15 @@ JSON version 4:
 - `#/backup`: 3-2-1 compliance summary and data integrity check.
 - `#/archive`: archived assets.
 - `#/trash`: deleted items, restorable.
-- `#/settings`: language, dark mode, export/import, sample data, delete all.
+- `#/settings`: language, dark mode, JSON/CSV export, import, snapshot restore, local storage usage, sample data, delete all.
+- Ctrl+K opens quick search for assets, storage and pages.
 
 ## Source
 
 - [index.html](index.html): app shell, views and modals.
-- [assets/app.js](assets/app.js): data model, i18n (en/id/zh) and all behavior.
+- [assets/vault-core.js](assets/vault-core.js): pure data model (migration, merge, compliance).
+- [assets/app.js](assets/app.js): i18n (en/id/zh) and all behavior.
 - [assets/app.css](assets/app.css): design tokens, light and dark themes.
-- [assets/charts.js](assets/charts.js): small SVG charts.
 - [manifest.webmanifest](manifest.webmanifest): PWA metadata.
 
 ## Notes for assistants

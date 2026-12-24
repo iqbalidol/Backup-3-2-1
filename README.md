@@ -11,10 +11,15 @@ Local-first: all data stays on your device (`localStorage`), with no server and 
 - **Storage locations** — cloud drive, HDD, SSD, SD card, NAS, object storage, magnetic tape, optical disc and more; each with a name, a general path or URL, and a note.
 - **Assets** — title, tags, notes and up to one copy per storage location, each copy with a role (primary, secondary, offsite) and its own folder/file path.
 - **3-2-1 compliance** — every asset is checked for 3 copies, 2 different media types and 1 offsite copy, with human-readable reasons ("Single copy", "Missing offsite", "Single media", ...).
-- **Data integrity check** — duplicate asset titles, the same storage & path used twice, and storages sharing one path.
+- **Verification** — each copy can be marked verified/failed, with a 90-day freshness warning; bulk "Mark verified" and a "Copies to verify" overview on the 3-2-1 page.
+- **Failure domains** — optional per-storage domain (provider + account, or physical place) so copies that share one failure domain are not counted as independent backups.
+- **Data integrity check** — duplicate asset titles, the same storage & path used twice, storages sharing one path, and copies without a path.
 - **Three asset views** — Details table, List and Cards grid, with sorting, filters (search, tag, storage, copies) and pagination.
+- **Tag manager** — rename a tag across every asset (merging into an existing tag) or delete it everywhere.
+- **Quick search (Ctrl+K)** — jump to an asset, a storage location or a page.
+- **Undo for bulk actions**, a snapshot of the data before an import, and an export reminder.
 - **More pages** — Archive, Trash (restorable), Settings.
-- **JSON catalog export/import**, sample data, dark mode, and offline support as a PWA.
+- **JSON catalog export/import and CSV export**, sample data, dark mode, and offline support as a PWA.
 
 The 3-2-1 page shows which assets are incomplete, plus the integrity check:
 
@@ -38,8 +43,8 @@ To deploy: any static host (GitHub Pages, Netlify, Vercel, ...).
 index.html              # app shell, all views and modals
 assets/
   app.css               # design tokens, light and dark themes
-  app.js                # data model, i18n (id/en/zh), all behavior
-  charts.js             # small SVG charts
+  vault-core.js         # pure data model (migration, merge, compliance)
+  app.js                # i18n (id/en/zh) and all behavior
   icon.svg              # app icon
 manifest.webmanifest    # PWA metadata
 sw.js                   # service worker (offline cache)
@@ -66,7 +71,7 @@ Export/import uses JSON version 4:
 {
   "version": 4,
   "storage": [
-    { "id": "s1", "name": "Seagate Backup Plus", "type": "hdd", "path": "D:\\", "note": "" }
+    { "id": "s1", "name": "Seagate Backup Plus", "type": "hdd", "path": "D:\\", "domain": "", "note": "" }
   ],
   "assets": [
     {
@@ -75,7 +80,7 @@ Export/import uses JSON version 4:
       "tags": ["college"],
       "notes": "",
       "archived": false,
-      "copies": [{ "locationId": "s1", "role": "primary", "path": "D:\\thesis" }]
+      "copies": [{ "locationId": "s1", "role": "primary", "path": "D:\\thesis", "lastVerifiedAt": "", "verifyStatus": "" }]
     }
   ],
   "trash": []

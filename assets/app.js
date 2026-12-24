@@ -45,7 +45,7 @@ const I18N = {
     'p.arsip': 'Archived assets', 'p.trash': 'Deleted items',
     'opt.copy0': '0 copies', 'opt.copy1': '1 copy', 'opt.copy2': '2 copies', 'opt.copy3': '3+ copies',
     'bulk.dipilih': 'N selected', 'bulk.arsip': 'Archive', 'action.permanent': 'Delete permanently',
-    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'tags.manage': 'Manage tags', 'tags.title': 'Manage tags', 'tags.hint': 'Rename, merge into an existing tag, or remove a tag from every asset.', 'tags.empty': 'No tags yet.', 'tags.count': '{n} assets', 'tags.rename': 'Rename', 'tags.delete': 'Delete', 'tags.save': 'Save', 'tags.cancel': 'Cancel', 'tags.deleteConfirm': 'Remove tag "{tag}" from {n} assets?', 'tags.renamed': 'Tag updated', 'tags.deleted': 'Tag removed', 'bulk.verify': 'Mark verified', 'bulk.done': '{n} items updated', 'undo.action': 'Undo', 'undo.done': 'Change undone', 'verify.overviewTitle': 'Copies to verify', 'verify.none': 'All copies have been verified recently.', 'settings.exportCsvTitle': 'Export CSV', 'settings.exportCsvHelp': 'One row per copy, for spreadsheets.', 'settings.exportCsvBtn': 'Export CSV', 'settings.exportCsvToast': 'CSV exported', 'csv.asset': 'Asset', 'csv.tags': 'Tags', 'csv.notes': 'Notes', 'csv.storage': 'Storage', 'csv.type': 'Type', 'csv.role': 'Role', 'csv.path': 'Path', 'csv.verified': 'Last verified', 'csv.verifyStatus': 'Verify status', 'csv.none': 'No copies', 'csv.archived': 'Archived', 'settings.saveFailed': 'Could not save data. Export a backup now.', 'settings.snapshotTitle': 'Pre-import snapshot', 'settings.snapshotHelp': 'Restore the data from before the last import or demo load.', 'settings.restoreSnapshot': 'Restore', 'settings.restoreSnapshotConfirm': 'Restore the snapshot? Current data will be replaced.', 'settings.snapshotRestored': 'Snapshot restored', 'settings.importSnapshotNote': 'A snapshot of your current data will be saved first and can be restored from Settings.', 'settings.exportReminderNever': 'You have never exported your catalog. Export a JSON backup so it survives this browser.', 'settings.exportReminderOld': 'Last export was {days} days ago. Export a fresh backup.', 'integrity.copyNoPath': 'Copy without a path', 'badge.sameDomain': 'Same failure domain', 'sum.domainOk': 'domains differ', 'verify.markOk': 'Mark verified', 'verify.markFailed': 'Mark failed', 'verify.never': 'Not verified yet', 'verify.failed': 'Verification failed', 'verify.overdue': 'Last verified over 90 days ago', 'verify.on': 'Verified {date}', 'verify.attention': '{n} copies need (re-)verification', 'm2.storageDomain': 'Failure domain (optional)', 'm2.storageDomainHint': 'Provider + account or physical location shared by storages. Copies in the same domain are not independent backups. Leave blank if not applicable.', 'aset.nosal': 'No copies yet.',
+    'aset.salinanUnit': 'copies', 'aset.tambahTag': 'Add tag', 'aset.hapusTag': 'Remove tag', 'palette.open': 'Quick search', 'palette.title': 'Quick search', 'palette.placeholder': 'Search assets, storage, or pages…', 'palette.none': 'No results.', 'palette.hint': '↑↓ select · Enter open · Esc close', 'palette.page': 'Page', 'palette.asset': 'Asset', 'palette.storage': 'Storage', 'tags.manage': 'Manage tags', 'tags.title': 'Manage tags', 'tags.hint': 'Rename, merge into an existing tag, or remove a tag from every asset.', 'tags.empty': 'No tags yet.', 'tags.count': '{n} assets', 'tags.rename': 'Rename', 'tags.delete': 'Delete', 'tags.save': 'Save', 'tags.cancel': 'Cancel', 'tags.deleteConfirm': 'Remove tag "{tag}" from {n} assets?', 'tags.renamed': 'Tag updated', 'tags.deleted': 'Tag removed', 'bulk.verify': 'Mark verified', 'bulk.done': '{n} items updated', 'undo.action': 'Undo', 'undo.done': 'Change undone', 'verify.overviewTitle': 'Copies to verify', 'verify.none': 'All copies have been verified recently.', 'settings.exportCsvTitle': 'Export CSV', 'settings.exportCsvHelp': 'One row per copy, for spreadsheets.', 'settings.exportCsvBtn': 'Export CSV', 'settings.exportCsvToast': 'CSV exported', 'settings.storageUsageTitle': 'Local storage', 'settings.storageUsage': '{used} used of {quota}', 'settings.storageUnavailable': 'Not available in this browser', 'csv.asset': 'Asset', 'csv.tags': 'Tags', 'csv.notes': 'Notes', 'csv.storage': 'Storage', 'csv.type': 'Type', 'csv.role': 'Role', 'csv.path': 'Path', 'csv.verified': 'Last verified', 'csv.verifyStatus': 'Verify status', 'csv.none': 'No copies', 'csv.archived': 'Archived', 'settings.saveFailed': 'Could not save data. Export a backup now.', 'settings.snapshotTitle': 'Pre-import snapshot', 'settings.snapshotHelp': 'Restore the data from before the last import or demo load.', 'settings.restoreSnapshot': 'Restore', 'settings.restoreSnapshotConfirm': 'Restore the snapshot? Current data will be replaced.', 'settings.snapshotRestored': 'Snapshot restored', 'settings.importSnapshotNote': 'A snapshot of your current data will be saved first and can be restored from Settings.', 'settings.exportReminderNever': 'You have never exported your catalog. Export a JSON backup so it survives this browser.', 'settings.exportReminderOld': 'Last export was {days} days ago. Export a fresh backup.', 'integrity.copyNoPath': 'Copy without a path', 'badge.sameDomain': 'Same failure domain', 'sum.domainOk': 'domains differ', 'verify.markOk': 'Mark verified', 'verify.markFailed': 'Mark failed', 'verify.never': 'Not verified yet', 'verify.failed': 'Verification failed', 'verify.overdue': 'Last verified over 90 days ago', 'verify.on': 'Verified {date}', 'verify.attention': '{n} copies need (re-)verification', 'm2.storageDomain': 'Failure domain (optional)', 'm2.storageDomainHint': 'Provider + account or physical location shared by storages. Copies in the same domain are not independent backups. Leave blank if not applicable.', 'aset.nosal': 'No copies yet.',
     'pick.assets': 'Select all assets', 'pick.loc': 'Select all locations', 'pick.archive': 'Select all archived', 'pick.trash': 'Select all items',
     'empty.loc': 'No storage locations yet. Add the first one.', 'empty.backup': 'All assets are 3-2-1 compliant.',
     'btn.tutup': 'Close', 'btn.batal': 'Cancel', 'btn.simpan': 'Save', 'btn.ubahaset': 'Edit asset', 'btn.detailaset': 'Asset details',
@@ -78,7 +78,7 @@ const I18N = {
     'p.arsip': 'Aset terarsip', 'p.trash': 'Item terhapus',
     'opt.copy0': '0 salinan', 'opt.copy1': '1 salinan', 'opt.copy2': '2 salinan', 'opt.copy3': '3 salinan dan lebih',
     'bulk.dipilih': 'N dipilih', 'bulk.arsip': 'Arsipkan', 'action.permanent': 'Hapus permanen',
-    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'tags.manage': 'Kelola tag', 'tags.title': 'Kelola tag', 'tags.hint': 'Ubah nama, gabungkan ke tag yang sudah ada, atau hapus tag dari semua aset.', 'tags.empty': 'Belum ada tag.', 'tags.count': '{n} aset', 'tags.rename': 'Ubah', 'tags.delete': 'Hapus', 'tags.save': 'Simpan', 'tags.cancel': 'Batal', 'tags.deleteConfirm': 'Hapus tag "{tag}" dari {n} aset?', 'tags.renamed': 'Tag diperbarui', 'tags.deleted': 'Tag dihapus', 'bulk.verify': 'Tandai terverifikasi', 'bulk.done': '{n} item diperbarui', 'undo.action': 'Urungkan', 'undo.done': 'Perubahan dibatalkan', 'verify.overviewTitle': 'Salinan perlu diverifikasi', 'verify.none': 'Semua salinan sudah diverifikasi baru-baru ini.', 'settings.exportCsvTitle': 'Ekspor CSV', 'settings.exportCsvHelp': 'Satu baris per salinan, untuk spreadsheet.', 'settings.exportCsvBtn': 'Ekspor CSV', 'settings.exportCsvToast': 'CSV diekspor', 'csv.asset': 'Aset', 'csv.tags': 'Tag', 'csv.notes': 'Catatan', 'csv.storage': 'Penyimpanan', 'csv.type': 'Tipe', 'csv.role': 'Peran', 'csv.path': 'Path', 'csv.verified': 'Terakhir diverifikasi', 'csv.verifyStatus': 'Status verifikasi', 'csv.none': 'Tanpa salinan', 'csv.archived': 'Diarsipkan', 'settings.saveFailed': 'Gagal menyimpan data. Segera export backup.', 'settings.snapshotTitle': 'Snapshot sebelum impor', 'settings.snapshotHelp': 'Pulihkan data sebelum impor atau muat contoh terakhir.', 'settings.restoreSnapshot': 'Pulihkan', 'settings.restoreSnapshotConfirm': 'Pulihkan snapshot? Data saat ini akan diganti.', 'settings.snapshotRestored': 'Snapshot dipulihkan', 'settings.importSnapshotNote': 'Snapshot data saat ini akan disimpan lebih dulu dan bisa dipulihkan dari Pengaturan.', 'settings.exportReminderNever': 'Katalogmu belum pernah di-export. Export backup JSON agar tidak hilang bersama browser ini.', 'settings.exportReminderOld': 'Export terakhir {days} hari lalu. Export backup terbaru.', 'integrity.copyNoPath': 'Salinan tanpa path', 'badge.sameDomain': 'Domain kegagalan sama', 'sum.domainOk': 'domain berbeda', 'verify.markOk': 'Tandai terverifikasi', 'verify.markFailed': 'Tandai gagal', 'verify.never': 'Belum diverifikasi', 'verify.failed': 'Verifikasi gagal', 'verify.overdue': 'Terakhir diverifikasi >90 hari lalu', 'verify.on': 'Terverifikasi {date}', 'verify.attention': '{n} salinan perlu (re)verifikasi', 'm2.storageDomain': 'Domain kegagalan (opsional)', 'm2.storageDomainHint': 'Provider + akun atau lokasi fisik yang dipakai bersama beberapa storage. Salinan dalam satu domain yang sama bukan backup yang independen. Kosongkan jika tidak berlaku.', 'aset.nosal': 'Belum ada salinan.',
+    'aset.salinanUnit': 'salinan', 'aset.tambahTag': 'Tambah tag', 'aset.hapusTag': 'Hapus tag', 'palette.open': 'Cari cepat', 'palette.title': 'Pencarian cepat', 'palette.placeholder': 'Cari aset, storage, atau halaman…', 'palette.none': 'Tidak ada hasil.', 'palette.hint': '↑↓ pilih · Enter buka · Esc tutup', 'palette.page': 'Halaman', 'palette.asset': 'Aset', 'palette.storage': 'Storage', 'tags.manage': 'Kelola tag', 'tags.title': 'Kelola tag', 'tags.hint': 'Ubah nama, gabungkan ke tag yang sudah ada, atau hapus tag dari semua aset.', 'tags.empty': 'Belum ada tag.', 'tags.count': '{n} aset', 'tags.rename': 'Ubah', 'tags.delete': 'Hapus', 'tags.save': 'Simpan', 'tags.cancel': 'Batal', 'tags.deleteConfirm': 'Hapus tag "{tag}" dari {n} aset?', 'tags.renamed': 'Tag diperbarui', 'tags.deleted': 'Tag dihapus', 'bulk.verify': 'Tandai terverifikasi', 'bulk.done': '{n} item diperbarui', 'undo.action': 'Urungkan', 'undo.done': 'Perubahan dibatalkan', 'verify.overviewTitle': 'Salinan perlu diverifikasi', 'verify.none': 'Semua salinan sudah diverifikasi baru-baru ini.', 'settings.exportCsvTitle': 'Ekspor CSV', 'settings.exportCsvHelp': 'Satu baris per salinan, untuk spreadsheet.', 'settings.exportCsvBtn': 'Ekspor CSV', 'settings.exportCsvToast': 'CSV diekspor', 'settings.storageUsageTitle': 'Penyimpanan lokal', 'settings.storageUsage': '{used} terpakai dari {quota}', 'settings.storageUnavailable': 'Tidak tersedia di browser ini', 'csv.asset': 'Aset', 'csv.tags': 'Tag', 'csv.notes': 'Catatan', 'csv.storage': 'Penyimpanan', 'csv.type': 'Tipe', 'csv.role': 'Peran', 'csv.path': 'Path', 'csv.verified': 'Terakhir diverifikasi', 'csv.verifyStatus': 'Status verifikasi', 'csv.none': 'Tanpa salinan', 'csv.archived': 'Diarsipkan', 'settings.saveFailed': 'Gagal menyimpan data. Segera export backup.', 'settings.snapshotTitle': 'Snapshot sebelum impor', 'settings.snapshotHelp': 'Pulihkan data sebelum impor atau muat contoh terakhir.', 'settings.restoreSnapshot': 'Pulihkan', 'settings.restoreSnapshotConfirm': 'Pulihkan snapshot? Data saat ini akan diganti.', 'settings.snapshotRestored': 'Snapshot dipulihkan', 'settings.importSnapshotNote': 'Snapshot data saat ini akan disimpan lebih dulu dan bisa dipulihkan dari Pengaturan.', 'settings.exportReminderNever': 'Katalogmu belum pernah di-export. Export backup JSON agar tidak hilang bersama browser ini.', 'settings.exportReminderOld': 'Export terakhir {days} hari lalu. Export backup terbaru.', 'integrity.copyNoPath': 'Salinan tanpa path', 'badge.sameDomain': 'Domain kegagalan sama', 'sum.domainOk': 'domain berbeda', 'verify.markOk': 'Tandai terverifikasi', 'verify.markFailed': 'Tandai gagal', 'verify.never': 'Belum diverifikasi', 'verify.failed': 'Verifikasi gagal', 'verify.overdue': 'Terakhir diverifikasi >90 hari lalu', 'verify.on': 'Terverifikasi {date}', 'verify.attention': '{n} salinan perlu (re)verifikasi', 'm2.storageDomain': 'Domain kegagalan (opsional)', 'm2.storageDomainHint': 'Provider + akun atau lokasi fisik yang dipakai bersama beberapa storage. Salinan dalam satu domain yang sama bukan backup yang independen. Kosongkan jika tidak berlaku.', 'aset.nosal': 'Belum ada salinan.',
     'pick.assets': 'Pilih semua aset', 'pick.loc': 'Pilih semua lokasi', 'pick.archive': 'Pilih semua arsip', 'pick.trash': 'Pilih semua item',
     'empty.loc': 'Belum ada lokasi penyimpanan. Tambahkan yang pertama.', 'empty.backup': 'Semua aset sudah patuh 3-2-1.',
     'btn.tutup': 'Tutup', 'btn.batal': 'Batal', 'btn.simpan': 'Simpan', 'btn.ubahaset': 'Ubah aset', 'btn.detailaset': 'Detail aset',
@@ -111,7 +111,7 @@ const I18N = {
     'p.arsip': '已归档资产', 'p.trash': '已删除项目',
     'opt.copy0': '0 副本', 'opt.copy1': '1 副本', 'opt.copy2': '2 副本', 'opt.copy3': '3 副本及以上',
     'bulk.dipilih': '已选择 N 项', 'bulk.arsip': '归档', 'action.permanent': '永久删除',
-    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'tags.manage': '管理标签', 'tags.title': '管理标签', 'tags.hint': '重命名、合并到现有标签，或从所有资产中删除标签。', 'tags.empty': '暂无标签。', 'tags.count': '{n} 个资产', 'tags.rename': '重命名', 'tags.delete': '删除', 'tags.save': '保存', 'tags.cancel': '取消', 'tags.deleteConfirm': '从 {n} 个资产中删除标签“{tag}”？', 'tags.renamed': '标签已更新', 'tags.deleted': '标签已删除', 'bulk.verify': '标记为已验证', 'bulk.done': '{n} 项已更新', 'undo.action': '撤销', 'undo.done': '更改已撤销', 'verify.overviewTitle': '需要验证的副本', 'verify.none': '所有副本最近均已验证。', 'settings.exportCsvTitle': '导出 CSV', 'settings.exportCsvHelp': '每份副本一行，便于表格处理。', 'settings.exportCsvBtn': '导出 CSV', 'settings.exportCsvToast': 'CSV 已导出', 'csv.asset': '资产', 'csv.tags': '标签', 'csv.notes': '备注', 'csv.storage': '存储', 'csv.type': '类型', 'csv.role': '角色', 'csv.path': '路径', 'csv.verified': '上次验证', 'csv.verifyStatus': '验证状态', 'csv.none': '无副本', 'csv.archived': '已归档', 'settings.saveFailed': '无法保存数据。请立即导出备份。', 'settings.snapshotTitle': '导入前快照', 'settings.snapshotHelp': '恢复上次导入或加载示例数据之前的数据。', 'settings.restoreSnapshot': '恢复', 'settings.restoreSnapshotConfirm': '恢复快照？当前数据将被替换。', 'settings.snapshotRestored': '快照已恢复', 'settings.importSnapshotNote': '将先保存当前数据的快照，可在设置中恢复。', 'settings.exportReminderNever': '您从未导出过目录。导出 JSON 备份，以免随浏览器一起丢失。', 'settings.exportReminderOld': '上次导出已是 {days} 天前。导出最新备份。', 'integrity.copyNoPath': '副本缺少路径', 'badge.sameDomain': '同一故障域', 'sum.domainOk': '故障域不同', 'verify.markOk': '标记为已验证', 'verify.markFailed': '标记为失败', 'verify.never': '尚未验证', 'verify.failed': '验证失败', 'verify.overdue': '已超过 90 天未验证', 'verify.on': '已验证 {date}', 'verify.attention': '{n} 份副本需要（重新）验证', 'm2.storageDomain': '故障域（可选）', 'm2.storageDomainHint': '多个存储共用的提供商+账户或物理位置。同一故障域内的副本不算独立备份。不适用时留空。', 'aset.nosal': '暂无副本。',
+    'aset.salinanUnit': '副本', 'aset.tambahTag': '添加标签', 'aset.hapusTag': '删除标签', 'palette.open': '快速搜索', 'palette.title': '快速搜索', 'palette.placeholder': '搜索资产、存储或页面…', 'palette.none': '无结果。', 'palette.hint': '↑↓ 选择 · Enter 打开 · Esc 关闭', 'palette.page': '页面', 'palette.asset': '资产', 'palette.storage': '存储', 'tags.manage': '管理标签', 'tags.title': '管理标签', 'tags.hint': '重命名、合并到现有标签，或从所有资产中删除标签。', 'tags.empty': '暂无标签。', 'tags.count': '{n} 个资产', 'tags.rename': '重命名', 'tags.delete': '删除', 'tags.save': '保存', 'tags.cancel': '取消', 'tags.deleteConfirm': '从 {n} 个资产中删除标签“{tag}”？', 'tags.renamed': '标签已更新', 'tags.deleted': '标签已删除', 'bulk.verify': '标记为已验证', 'bulk.done': '{n} 项已更新', 'undo.action': '撤销', 'undo.done': '更改已撤销', 'verify.overviewTitle': '需要验证的副本', 'verify.none': '所有副本最近均已验证。', 'settings.exportCsvTitle': '导出 CSV', 'settings.exportCsvHelp': '每份副本一行，便于表格处理。', 'settings.exportCsvBtn': '导出 CSV', 'settings.exportCsvToast': 'CSV 已导出', 'settings.storageUsageTitle': '本地存储', 'settings.storageUsage': '已用 {used}，共 {quota}', 'settings.storageUnavailable': '此浏览器不可用', 'csv.asset': '资产', 'csv.tags': '标签', 'csv.notes': '备注', 'csv.storage': '存储', 'csv.type': '类型', 'csv.role': '角色', 'csv.path': '路径', 'csv.verified': '上次验证', 'csv.verifyStatus': '验证状态', 'csv.none': '无副本', 'csv.archived': '已归档', 'settings.saveFailed': '无法保存数据。请立即导出备份。', 'settings.snapshotTitle': '导入前快照', 'settings.snapshotHelp': '恢复上次导入或加载示例数据之前的数据。', 'settings.restoreSnapshot': '恢复', 'settings.restoreSnapshotConfirm': '恢复快照？当前数据将被替换。', 'settings.snapshotRestored': '快照已恢复', 'settings.importSnapshotNote': '将先保存当前数据的快照，可在设置中恢复。', 'settings.exportReminderNever': '您从未导出过目录。导出 JSON 备份，以免随浏览器一起丢失。', 'settings.exportReminderOld': '上次导出已是 {days} 天前。导出最新备份。', 'integrity.copyNoPath': '副本缺少路径', 'badge.sameDomain': '同一故障域', 'sum.domainOk': '故障域不同', 'verify.markOk': '标记为已验证', 'verify.markFailed': '标记为失败', 'verify.never': '尚未验证', 'verify.failed': '验证失败', 'verify.overdue': '已超过 90 天未验证', 'verify.on': '已验证 {date}', 'verify.attention': '{n} 份副本需要（重新）验证', 'm2.storageDomain': '故障域（可选）', 'm2.storageDomainHint': '多个存储共用的提供商+账户或物理位置。同一故障域内的副本不算独立备份。不适用时留空。', 'aset.nosal': '暂无副本。',
     'pick.assets': '选择所有资产', 'pick.loc': '选择所有位置', 'pick.archive': '选择所有已归档资产', 'pick.trash': '选择所有已删除项目',
     'empty.loc': '暂无存储位置。请添加第一个。', 'empty.backup': '所有资产均已满足 3-2-1。',
     'btn.tutup': '关闭', 'btn.batal': '取消', 'btn.simpan': '保存', 'btn.ubahaset': '编辑资产', 'btn.detailaset': '资产详情',
@@ -134,6 +134,7 @@ function applyLang() {
   const sel = $('#langSelect');
   if (sel) sel.value = lang;
   if (typeof updateLastExportInfo === 'function') updateLastExportInfo();
+  if (typeof updateStorageUsage === 'function') updateStorageUsage();
 }
 function setLang(next) {
   if (!I18N[next]) return;
@@ -345,7 +346,7 @@ function storageNamesSummary(a) {
 }
 function storageChipsHtml(a) {
   const names = [...new Set(assetCopies(a).map(r => r.storage.name))];
-  if (!names.length) return '<span class="tag tag-empty">Tidak ada salinan</span>';
+  if (!names.length) return '<span class="tag tag-empty">' + escapeHtml(t('csv.none')) + '</span>';
   return names.map(n => `<span class="tag">${escapeHtml(n)}</span>`).join('');
 }
 function roleSelectHtml(role, attrs, label) {
@@ -510,7 +511,7 @@ const selection = { bookmarks: new Set(), storage: new Set(), archive: new Set()
 const viewportIds = { bookmarks: [], storage: [], archive: [], trash: [] };
 function selectCell(view, id, label) {
   const on = selection[view].has(id) ? ' checked' : '';
-  return `<td class="select-col" data-label="Pilih"><input type="checkbox" class="gmail-check" data-select="${view}" data-id="${escapeHtml(id)}" aria-label="${escapeHtml('Pilih ' + label)}"${on}></td>`;
+  return `<td class="select-col" data-label="${escapeHtml(t('aset.pilih'))}"><input type="checkbox" class="gmail-check" data-select="${view}" data-id="${escapeHtml(id)}" aria-label="${escapeHtml(t('aset.pilih') + ' ' + label)}"${on}></td>`;
 }
 function pruneSelection(view, ids) {
   const keep = new Set(ids);
@@ -806,14 +807,14 @@ function renderAssets() {
     return `
     <tr${selection.bookmarks.has(a.id) ? ' class="is-selected"' : ''}>
       ${selectCell('bookmarks', a.id, a.title)}
-      <td class="cell-name" data-label="Nama aset">
+      <td class="cell-name" data-label="${escapeHtml(t('aset.nama'))}">
         <button class="card-link" data-action="detail" data-id="${a.id}" type="button" style="font-weight:500;">${escapeHtml(a.title)}</button>
         ${a.notes ? `<span class="sub">${escapeHtml(a.notes)}</span>` : ''}
       </td>
-      <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
-      <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
-      <td data-label="Tag">${tagsHtml(a.tags)}</td>
-      <td class="n" data-label="Aksi">
+      <td data-label="${escapeHtml(t('aset.salinan'))}"><span class="pill ${st.cls}">${st.text}</span></td>
+      <td data-label="${escapeHtml(t('aset.penyimpanan'))}">${storageChipsHtml(a)}</td>
+      <td data-label="${escapeHtml(t('aset.tag'))}">${tagsHtml(a.tags)}</td>
+      <td class="n" data-label="${escapeHtml(t('aset.aksi'))}">
         <button class="action-btn" data-action="detail" data-id="${a.id}" type="button">${t('act.detail')}</button>
         <button class="action-btn" data-action="archive" data-id="${a.id}" type="button">${t('action.arsip')}</button>
         <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">${t('action.hapus')}</button>
@@ -953,6 +954,90 @@ $('#tagManagerList').addEventListener('keydown', (e) => {
   else renderTagManager();
 });
 
+/* ---------- command palette (Ctrl+K): jump to a page, asset or storage ---------- */
+let paletteItemsCache = [];
+let paletteIndex = 0;
+function paletteEntries() {
+  const pages = [
+    { label: t('nav.aset'), view: 'bookmarks' },
+    { label: t('nav.lokasi'), view: 'storage' },
+    { label: t('nav.backup'), view: 'backup' },
+    { label: t('nav.arsip'), view: 'archive' },
+    { label: t('nav.sampah'), view: 'trash' },
+    { label: t('nav.pengaturan'), view: 'settings' },
+  ];
+  const out = pages.map(p => ({ kind: 'page', label: p.label, sub: '', action: () => { location.hash = '#/' + p.view; } }));
+  data.assets.forEach(a => out.push({
+    kind: 'asset', label: a.title, sub: (a.tags || []).join(', '),
+    action: () => openDetail(a.id),
+  }));
+  data.storage.forEach(s => out.push({
+    kind: 'storage', label: s.name,
+    sub: [TYPE_LABEL[s.type] || s.type, s.path].filter(Boolean).join(' · '),
+    action: () => {
+      const q = $('#locSearch');
+      if (q) { q.value = s.name; pageState.storage = 1; }
+      location.hash = '#/storage';
+    },
+  }));
+  return out;
+}
+function renderPalette(query) {
+  const needle = String(query || '').trim().toLowerCase();
+  const all = paletteEntries();
+  paletteItemsCache = (needle ? all.filter(e => (e.label + ' ' + e.sub).toLowerCase().includes(needle)) : all).slice(0, 12);
+  if (paletteIndex >= paletteItemsCache.length) paletteIndex = 0;
+  const list = $('#paletteList');
+  if (!list) return;
+  const none = $('#paletteNone');
+  if (none) none.hidden = paletteItemsCache.length > 0;
+  list.innerHTML = paletteItemsCache.map((e, i) => `
+    <button type="button" role="option" class="palette-item${i === paletteIndex ? ' is-active' : ''}" data-palette-index="${i}" aria-selected="${i === paletteIndex}">
+      <span class="palette-kind">${escapeHtml(t('palette.' + e.kind))}</span>
+      <span class="palette-label">${escapeHtml(e.label)}</span>
+      ${e.sub ? `<span class="palette-sub">${escapeHtml(e.sub)}</span>` : ''}
+    </button>`).join('');
+}
+function openPalette() {
+  const backdrop = $('#paletteBackdrop');
+  if (!backdrop || !backdrop.hidden) return;
+  paletteIndex = 0;
+  $('#paletteInput').value = '';
+  renderPalette('');
+  backdrop.hidden = false;
+  activateModalTrap(backdrop);
+  $('#paletteInput').focus();
+}
+function closePalette() {
+  const backdrop = $('#paletteBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = true;
+  deactivateModalTrap(backdrop);
+}
+function runPalette(i) {
+  const entry = paletteItemsCache[i];
+  if (!entry) return;
+  closePalette();
+  entry.action();
+}
+$('#paletteBtn').addEventListener('click', openPalette);
+$('#paletteClose').addEventListener('click', closePalette);
+$('#paletteBackdrop').addEventListener('click', (e) => { if (e.target.id === 'paletteBackdrop') closePalette(); });
+$('#paletteList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-palette-index]');
+  if (btn) runPalette(Number(btn.dataset.paletteIndex));
+});
+$('#paletteInput').addEventListener('input', (e) => { paletteIndex = 0; renderPalette(e.target.value); });
+$('#paletteInput').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); paletteIndex = Math.min(paletteIndex + 1, paletteItemsCache.length - 1); renderPalette(e.target.value); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); paletteIndex = Math.max(paletteIndex - 1, 0); renderPalette(e.target.value); }
+  else if (e.key === 'Enter') { e.preventDefault(); runPalette(paletteIndex); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closePalette(); }
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPalette(); }
+});
+
 function populateStorageFilter() {
   const sel = $('#storageFilter');
   if (!sel) return;
@@ -977,10 +1062,10 @@ function renderArchive() {
     return `
     <tr${selection.archive.has(a.id) ? ' class="is-selected"' : ''}>
       ${selectCell('archive', a.id, a.title)}
-      <td class="cell-name" data-label="Nama aset"><span style="font-weight:500;">${escapeHtml(a.title)}</span></td>
-      <td data-label="Salinan"><span class="pill ${st.cls}">${st.text}</span></td>
-      <td data-label="Penyimpanan">${storageChipsHtml(a)}</td>
-      <td class="n" data-label="Aksi">
+      <td class="cell-name" data-label="${escapeHtml(t('aset.nama'))}"><span style="font-weight:500;">${escapeHtml(a.title)}</span></td>
+      <td data-label="${escapeHtml(t('aset.salinan'))}"><span class="pill ${st.cls}">${st.text}</span></td>
+      <td data-label="${escapeHtml(t('aset.penyimpanan'))}">${storageChipsHtml(a)}</td>
+      <td class="n" data-label="${escapeHtml(t('aset.aksi'))}">
         <button class="action-btn" data-action="unarchive" data-id="${a.id}" type="button">${t('action.pulihkan')}</button>
         <button class="action-btn danger" data-action="delete" data-id="${a.id}" type="button">${t('action.hapus')}</button>
       </td>
@@ -1031,9 +1116,9 @@ function renderTrash() {
     return `
     <tr${selection.trash.has(e.id) ? ' class="is-selected"' : ''}>
       ${selectCell('trash', e.id, name)}
-      <td class="cell-name" data-label="Nama">${escapeHtml(name)}</td>
-      <td data-label="Dihapus pada">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
-      <td class="n" data-label="Aksi">
+      <td class="cell-name" data-label="${escapeHtml(t('tr.nama'))}">${escapeHtml(name)}</td>
+      <td data-label="${escapeHtml(t('tr.dihapus'))}">${new Date(e.trashedAt || 0).toLocaleDateString()}</td>
+      <td class="n" data-label="${escapeHtml(t('aset.aksi'))}">
         <button class="action-btn" data-action="restore" data-kind="${e.kind}" data-id="${e.id}" type="button">${t('action.pulihkan')}</button>
         <button class="action-btn danger" data-action="permanent" data-kind="${e.kind}" data-id="${e.id}" type="button">${t('action.permanent')}</button>
       </td>
@@ -1166,19 +1251,19 @@ function renderLocations() {
     return `
     <tr${selection.storage.has(s.id) ? ' class="is-selected"' : ''}>
       ${selectCell('storage', s.id, s.name)}
-      <td class="cell-name" data-label="Penyimpanan">
+      <td class="cell-name" data-label="${escapeHtml(t('aset.penyimpanan'))}">
         <div class="storage-cell">${typeIcon(s.type)}<span style="font-weight:500;">${escapeHtml(s.name)}</span></div>
         ${s.domain ? `<span class="sub">${escapeHtml(s.domain)}</span>` : ''}
         ${s.note ? `<span class="sub">${escapeHtml(s.note)}</span>` : ''}
       </td>
-      <td data-label="Tipe">${typeBadge(s.type)}</td>
-      <td data-label="Path umum"><span class="path-cell" title="${escapeHtml(s.path)}">${escapeHtml(s.path) || '-'}</span></td>
-      <td data-label="Dipakai oleh">
+      <td data-label="${escapeHtml(t('loc.tipe'))}">${typeBadge(s.type)}</td>
+      <td data-label="${escapeHtml(t('loc.path'))}"><span class="path-cell" title="${escapeHtml(s.path)}">${escapeHtml(s.path) || '-'}</span></td>
+      <td data-label="${escapeHtml(t('loc.pakai'))}">
         ${used.length
           ? `<div style="min-width:0;"><span style="font-weight:500;">${tn('meta.aset', used.length)}</span><span class="sub" title="${escapeHtml(allNames.join(', '))}">${escapeHtml(names)}</span></div>`
           : '<span class="sub">' + t('loc.unused') + '</span>'}
       </td>
-      <td class="n" data-label="Aksi">
+      <td class="n" data-label="${escapeHtml(t('aset.aksi'))}">
         <button class="action-btn" data-action="editstorage" data-id="${s.id}" type="button">${t('act.edit')}</button>
         <button class="action-btn danger" data-action="delstorage" data-id="${s.id}" type="button">${t('action.hapus')}</button>
       </td>
@@ -1866,7 +1951,8 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (!$('#storageModalBackdrop').hidden) closeStorageModal();
+  if (!$('#paletteBackdrop').hidden) closePalette();
+  else if (!$('#storageModalBackdrop').hidden) closeStorageModal();
   else if (!$('#tagModalBackdrop').hidden) closeTagManager();
   else if (!$('#detailBackdrop').hidden) closeDetail();
   else if (!$('#assetModalBackdrop').hidden) closeAssetModal();
@@ -2309,6 +2395,27 @@ function showToast(message, kind, action) {
   container.appendChild(div);
   setTimeout(() => { if (div.parentNode) div.parentNode.removeChild(div); }, (action && action.duration) || 3000);
 }
+function formatBytes(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v) || v <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  let i = 0, x = v;
+  while (x >= 1024 && i < units.length - 1) { x /= 1024; i++; }
+  return (x >= 10 ? String(Math.round(x)) : x.toFixed(1).replace(/\.0$/, '')) + ' ' + units[i];
+}
+async function updateStorageUsage() {
+  const el = $('#storageUsage');
+  if (!el) return;
+  try {
+    if (!navigator.storage || typeof navigator.storage.estimate !== 'function') throw new Error('unsupported');
+    const est = await navigator.storage.estimate();
+    el.textContent = t('settings.storageUsage')
+      .replace('{used}', formatBytes(est.usage))
+      .replace('{quota}', formatBytes(est.quota));
+  } catch (e) {
+    el.textContent = t('settings.storageUnavailable');
+  }
+}
 function updateLastExportInfo() {
   const el = $('#exportHelp');
   if (!el) return;
@@ -2322,6 +2429,7 @@ function updateLastExportInfo() {
   el.textContent = msg.replace('{date}', date).replace('{count}', String(count));
   syncExportReminder();
   syncSnapshotRow();
+  updateStorageUsage();
 }
 /* ---------- collapsible sidebar (icon rail) + mobile menu ---------- */
 const SIDEBAR_KEY = 'vault.sidebarCollapsed';

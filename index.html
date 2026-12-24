@@ -144,6 +144,7 @@
 
       <div class="filters">
         <input class="input" id="searchInput" type="search" data-i18n-ph="filter.cari" placeholder="Cari nama, tag, lokasi…" style="max-width:320px;flex:1;">
+        <button class="btn" id="paletteBtn" type="button"><span data-i18n="palette.open">Cari cepat</span><kbd class="kbd">Ctrl K</kbd></button>
         <select class="input" id="tagFilter" style="max-width:160px;" data-i18n-ph="filter.tag">
           <option value="" data-i18n="filter.tag">Semua tag</option>
         </select>
@@ -448,6 +449,12 @@
             </div>
             <button class="btn btn-secondary" id="restoreSnapshotBtn" type="button" data-i18n="settings.restoreSnapshot" hidden>Pulihkan</button>
           </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title" data-i18n="settings.storageUsageTitle">Penyimpanan lokal</div>
+              <div class="row-help" id="storageUsage">—</div>
+            </div>
+          </div>
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
         <div class="card" id="card-prefs">
@@ -526,6 +533,20 @@
         <button type="submit" class="btn primary" data-i18n="btn.simpan">Simpan</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="modal-backdrop" id="paletteBackdrop" hidden>
+  <div class="modal palette-modal" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+    <header>
+      <h2 id="paletteTitle" data-i18n="palette.title">Pencarian cepat</h2>
+      <button class="btn ghost" id="paletteClose" type="button" data-i18n="btn.tutup">Tutup</button>
+    </header>
+    <input class="input" id="paletteInput" type="search" data-i18n-ph="palette.placeholder" placeholder="Cari aset, storage, atau halaman…" aria-autocomplete="list" aria-controls="paletteList">
+    <div id="paletteList" class="palette-list" role="listbox" aria-label="Hasil pencarian"></div>
+    <div id="paletteNone" class="empty" hidden data-i18n="palette.none">Tidak ada hasil.</div>
+    <p class="sub palette-hint" data-i18n="palette.hint">↑↓ pilih · Enter buka · Esc tutup</p>
   </div>
 </div>
 

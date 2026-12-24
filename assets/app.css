@@ -500,6 +500,16 @@ th[data-sort] { cursor: pointer; }
 .verify-overview-row:first-child { border-top: 0; }
 .verify-overview-row .card-link { min-width: 0; }
 .verify-overview-row .storage-cell { color: var(--muted); font-size: var(--fs-small); }
+.kbd { font: inherit; font-size: 10px; color: var(--muted); border: 1px solid var(--control); border-radius: 4px; padding: 1px 5px; margin-left: 2px; }
+.palette-modal { width: min(560px, 100%); align-content: start; }
+.palette-list { display: grid; gap: 2px; max-height: 46svh; overflow: auto; }
+.palette-item { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.palette-item:hover { background: var(--raised); }
+.palette-item.is-active { background: var(--active); border-color: var(--control); }
+.palette-kind { flex: none; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 5px; }
+.palette-label { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-sub { margin-left: auto; flex: none; max-width: 45%; font-size: var(--fs-small); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-hint { margin: 0; font-size: var(--fs-small); color: var(--faint); }
 @media (max-width: 767px) {
   #view-settings .row { flex-direction: column; align-items: stretch; }
   #view-settings .row .btn { align-self: flex-start; }
