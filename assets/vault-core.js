@@ -1,4 +1,5 @@
 /* Vault pure data core (no DOM) — shared by app.js in the browser and the node tests in tests/. */
+(function (root) {
 const TYPES = ['cloud', 'hdd', 'ssd', 'sdcard', 'nas', 'object', 'tape', 'optical', 'other'];
 const ROLES = ['primary', 'secondary', 'offsite'];
 const TYPE_LABEL = { cloud: 'Cloud drive', hdd: 'HDD', ssd: 'SSD', sdcard: 'SD Card', nas: 'NAS', object: 'Object Storage', tape: 'Magnetic Tape', optical: 'Optical Disc', other: 'Lainnya' };
@@ -163,5 +164,6 @@ function complianceFor(copies) {
 }
 
 const VaultCore = { TYPES, ROLES, TYPE_LABEL, uid, sid, now, parseTags, generalPath, emptyState, migrateV2, normalizeState, migrateV3, mergeData, normPathKey, complianceFor };
-if (typeof window !== 'undefined') window.VaultCore = VaultCore;
+if (root) root.VaultCore = VaultCore;
 if (typeof module !== 'undefined' && module.exports) module.exports = VaultCore;
+})(typeof window !== 'undefined' ? window : globalThis);

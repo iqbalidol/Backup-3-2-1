@@ -1,9 +1,10 @@
-const CACHE = 'vault-v24';
+const CACHE = 'vault-v25';
 const ASSETS = [
   './',
   'index.html',
   'manifest.webmanifest',
   'assets/app.css',
+  'assets/vault-core.js',
   'assets/app.js',
   'assets/charts.js',
   'assets/icon.svg'

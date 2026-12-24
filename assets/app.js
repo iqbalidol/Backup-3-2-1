@@ -274,6 +274,7 @@ function demoData() {
 }
 
 /* ---------- helpers ---------- */
+function getStorage(id) { return data.storage.find(s => s.id === id) || null; }
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
